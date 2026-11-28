@@ -1,0 +1,16 @@
+# Keep the build context small. Content, docker/ and the Dockerfile must stay.
+**/.git
+**/.github
+**/node_modules
+**/dist
+**/.astro
+**/.content-src
+**/.content-backup
+**/artifacts
+**/tests
+**/.vscode
+**/.agents
+**/Benchmark.webp
+**/playwright.config.ts
+**/lighthouserc.cjs
+**/*.log

@@ -1,0 +1,13 @@
+# 博主资料：侧栏 Profile 卡片 / 页脚 / RSS 作者都会用到
+# 注意：links 是数组，采用整体替换，需要把要展示的全部写全
+avatar: "assets/images/demo-avatar.webp"
+name: "SpaceDo"
+bio: "记录一些想法、笔记和反复回来看的东西。"
+
+links:
+  - name: GitHub
+    icon: "fa7-brands:github"
+    url: "https://github.com/Self-Command"
+  - name: RSS
+    icon: "fa7-solid:rss"
+    url: "/rss.xml"

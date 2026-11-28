@@ -1,0 +1,41 @@
+# 站点基本信息 —— 只写要改的项，未写的自动继承主题默认值
+site: "https://blog.spacedo.org"
+base: "/"
+
+title: "SpaceDo Blog"
+subtitle: "Writing, notes and things I keep coming back to"
+lang: "zh_CN"
+timeZone: "Asia/Shanghai"
+
+topAppBar:
+  contentAlign: center
+
+# 主题色：HCT 动态取色，访客可在「显示设置」里自行调整
+themeColor:
+  hue: 262            # 0-360。262 紫 / 315 粉紫（主题默认）/ 345 粉
+  fixed: false        # false = 允许访客自己调色相
+  # TonalSpot / Vibrant / Content / Expressive / Rainbow
+  # FruitSalad / Monochrome / Neutral / Fidelity
+  style: tonalSpot
+  # "2021" = Material Design 3 原始规范
+  # "2025" = Material 3 Expressive
+  spec: "2025"
+
+# 访客可见的显示设置项
+displaySettings:
+  colorStyle: true
+  colorSpec: true
+  wallpaperMode: true
+  layoutMode: true
+  reduceMotion: true
+  texture: true
+
+wallpaperMode:
+  defaultMode: banner  # banner = 壁纸横幅 / none = 主题纯色
+
+# 背景纹理：none / starlight / cyber-dots / topography / geometric / sakura
+texture:
+  enable: true
+  defaultPreset: starlight
+  defaultOpacity: 0.12
+  allowMotion: true
