@@ -1,6 +1,6 @@
 # 站点基本信息 —— 只写要改的项，未写的自动继承主题默认值
-site: "https://blog.spacedo.org"
-base: "/"
+site: "https://self-command.github.io"
+base: "/Shirone"
 
 title: "SpaceDo Blog"
 subtitle: "Writing, notes and things I keep coming back to"
