@@ -115,6 +115,8 @@ pnpm content:sync
 静态主机即可。构建与质量检查以 GitHub Actions 为准：
 
 - `.github/workflows/ci.yml`：类型诊断、结构与内容测试
+- `.github/workflows/docker.yml`：构建并推送 `ghcr.io/self-command/inkbloom`
+- `deploy/docker-compose.yml`：服务器宿主机 Nginx 反向代理的持久化容器
 - `dist/`：生产构建输出，不提交到仓库
 
 写作台依赖本地文件系统和 Git，只存在于开发环境。线上静态站点不会暴露写作台后端、

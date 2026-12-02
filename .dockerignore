@@ -8,8 +8,14 @@
 **/.content-backup
 **/artifacts
 **/tests
-**/.vscode
+**/tools
+**/docs
+**/.references
 **/.agents
+**/.vscode
+**/.tmp
+**/.studio-ai
+**/research
 **/Benchmark.webp
 **/playwright.config.ts
 **/lighthouserc.cjs

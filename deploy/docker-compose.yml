@@ -1,0 +1,25 @@
+name: inkbloom
+
+services:
+  web:
+    image: ghcr.io/self-command/inkbloom:${INKBLOOM_IMAGE_TAG:-latest}
+    container_name: inkbloom
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18088:80"
+    environment:
+      TZ: Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
