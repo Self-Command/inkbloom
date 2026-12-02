@@ -92,7 +92,7 @@ test.describe("encrypted moments", () => {
 		await expect(card.locator(".moment-card__content")).toHaveCount(0);
 
 		// Correct password swaps in the normal card with body, gallery, location and tags.
-		await gate.getByRole("textbox").fill("shirone-probe");
+		await gate.getByRole("textbox").fill("inkbloom-probe");
 		await gate.getByRole("button", { name: "Unlock moment" }).click();
 		await expect(gate).toHaveCount(0);
 		await expect(card.locator(".moment-card__content")).toContainText(
@@ -107,7 +107,7 @@ test.describe("encrypted moments", () => {
 		// No plaintext survives in session storage: every visit re-locks.
 		const sessionKeys = await page.evaluate(() =>
 			Object.keys(sessionStorage).filter((key) =>
-				key.startsWith("shirone:protected"),
+				key.startsWith("inkbloom:protected"),
 			),
 		);
 		expect(sessionKeys).toEqual([]);

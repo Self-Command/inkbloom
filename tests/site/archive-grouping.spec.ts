@@ -91,7 +91,7 @@ test.describe("archive grouping switch", () => {
 		expect(tagTitles[0]).toBe("#Accessibility");
 		expect(tagTitles).toContain("#Blogging");
 		expect(tagTitles).toContain("#Guide");
-		expect(tagTitles).toContain("#Shirone");
+		expect(tagTitles).toContain("#Inkbloom");
 	});
 
 	test("arrow keys move selection within the radio group", async ({ page }) => {

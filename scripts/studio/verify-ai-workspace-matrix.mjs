@@ -1,6 +1,6 @@
 /**
- * Real-model CRUD matrix for the ShiRone workspace MCP.
- * Requires the local ShiRone and AI services on 4321/3080/27017.
+ * Real-model CRUD matrix for the Inkbloom workspace MCP.
+ * Requires the local Inkbloom and AI services on 4321/3080/27017.
  */
 
 import { existsSync } from "node:fs";
@@ -145,13 +145,13 @@ try {
 	await ask(
 		chat,
 		input,
-		"使用 shirone-workspace 的 list_files 工具列出 docs 目录第一层最多 10 个文件，只执行一次工具，不要修改任何文件。",
+		"使用 inkbloom-workspace 的 list_files 工具列出 docs 目录第一层最多 10 个文件，只执行一次工具，不要修改任何文件。",
 	);
 
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 create_file 工具创建 ${path}，内容必须严格为以下 Markdown，不要增减内容，不要执行其他工具：\n\n${initial}`,
+		`使用 inkbloom-workspace 的 create_file 工具创建 ${path}，内容必须严格为以下 Markdown，不要增减内容，不要执行其他工具：\n\n${initial}`,
 		async () => {
 			const source = await readFile(absolute, "utf8");
 			if (source !== initial) throw Error("create_file content mismatch");
@@ -161,7 +161,7 @@ try {
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 read_file 工具读取 ${path}，只执行一次，并在回答中确认看到 AI_WORKSPACE_MATRIX_SENTINEL。不要修改文件。`,
+		`使用 inkbloom-workspace 的 read_file 工具读取 ${path}，只执行一次，并在回答中确认看到 AI_WORKSPACE_MATRIX_SENTINEL。不要修改文件。`,
 		async ({ text }) => {
 			if (!text.includes("AI_WORKSPACE_MATRIX_SENTINEL"))
 				throw Error("read_file response did not contain sentinel");
@@ -192,7 +192,7 @@ try {
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 rename_file 把 ${path} 重命名为 ${renamed}，不要修改内容。`,
+		`使用 inkbloom-workspace 的 rename_file 把 ${path} 重命名为 ${renamed}，不要修改内容。`,
 		async () => {
 			if (existsSync(absolute) || !existsSync(renamedAbsolute))
 				throw Error("rename_file filesystem state mismatch");
@@ -202,7 +202,7 @@ try {
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 delete_file 删除 ${renamed}，并在回答中保留返回的 trashId。`,
+		`使用 inkbloom-workspace 的 delete_file 删除 ${renamed}，并在回答中保留返回的 trashId。`,
 		async ({ text }) => {
 			if (existsSync(renamedAbsolute))
 				throw Error("delete_file did not remove the file");
@@ -214,7 +214,7 @@ try {
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 restore_file 恢复上一步删除的文件，必须使用上一步返回的 trashId。`,
+		`使用 inkbloom-workspace 的 restore_file 恢复上一步删除的文件，必须使用上一步返回的 trashId。`,
 		async () => {
 			if (!existsSync(renamedAbsolute))
 				throw Error("restore_file did not restore the file");
@@ -224,7 +224,7 @@ try {
 	await ask(
 		chat,
 		input,
-		"使用 shirone-workspace 的 search_files 在 docs 目录搜索 AI_WORKSPACE_MATRIX_FINAL，只执行一次，不要修改文件。",
+		"使用 inkbloom-workspace 的 search_files 在 docs 目录搜索 AI_WORKSPACE_MATRIX_FINAL，只执行一次，不要修改文件。",
 		async ({ text }) => {
 			if (!text.includes("AI_WORKSPACE_MATRIX_FINAL"))
 				throw Error("search_files response did not contain final sentinel");
@@ -234,7 +234,7 @@ try {
 	await ask(
 		chat,
 		input,
-		`使用 shirone-workspace 的 read_file 读取恢复后的 ${renamed}，确认正文包含 AI_WORKSPACE_MATRIX_FINAL，不要修改文件。`,
+		`使用 inkbloom-workspace 的 read_file 读取恢复后的 ${renamed}，确认正文包含 AI_WORKSPACE_MATRIX_FINAL，不要修改文件。`,
 		async ({ text }) => {
 			if (!text.includes("AI_WORKSPACE_MATRIX_FINAL"))
 				throw Error("restored content was not readable");

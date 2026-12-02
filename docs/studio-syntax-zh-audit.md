@@ -1,4 +1,4 @@
-# ShiRone 语法手册中文化与原生预览审计
+# Inkbloom 语法手册中文化与原生预览审计
 
 审计时间：2026-11-29
 审计范围：写作台侧边语法手册、全屏语法库、斜杠命令、语法目录数据、预览适配和现有测试。
@@ -30,7 +30,7 @@
 - 侧边语法手册、全屏语法库和斜杠命令共用同一份 `syntaxCatalog`。
 - 三处预览都请求 `/__studio/preview/`，没有另写 Markdown/MDX/代码/公式渲染器。
 - 斜杠菜单仍保留 183 条、分组、方向键、Enter/Tab 插入和选中项原生预览。
-- 浅色/深色、字体和主题变量由 ShiRone 根页面传给预览 iframe。
+- 浅色/深色、字体和主题变量由 Inkbloom 根页面传给预览 iframe。
 
 但“全部中文”还没有做到字面意义上的 100%：
 
@@ -121,7 +121,7 @@
 syntaxCatalog[].source
   → POST /__studio/preview/
   → createSiteMarkdownProcessor() / Astro MDX 虚拟模块
-  → ShiRone Markdown 插件、Expressive Code、KaTeX、Mermaid、组件覆盖
+  → Inkbloom Markdown 插件、Expressive Code、KaTeX、Mermaid、组件覆盖
   → <html> + 原生 iframe
 ```
 

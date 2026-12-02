@@ -488,7 +488,7 @@ enum I18nKey {
 	asETbToneConcise = "asETbToneConcise",
 	asETbQuickAi = "asETbQuickAi",
 	asETbMoreAi = "asETbMoreAi",
-	asETbInsertShirone = "asETbInsertShirone",
+	asETbInsertInkbloom = "asETbInsertInkbloom",
 	asETags = "asETags",
 	asETemplate = "asETemplate",
 	asETitle = "asETitle",

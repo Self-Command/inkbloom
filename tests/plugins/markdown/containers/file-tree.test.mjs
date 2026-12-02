@@ -11,7 +11,7 @@ async function render(markdown) {
 }
 
 test("renders a nested directive tree with diff states, comments and build-time icons", async () => {
-	const html = await render(`:::file-tree{title="Shirone structure"}
+	const html = await render(`:::file-tree{title="Inkbloom structure"}
 - src
   - components/
     - ++ Button.svelte # added component
@@ -21,7 +21,7 @@ test("renders a nested directive tree with diff states, comments and build-time 
 :::`);
 
 	assert.match(html, /class="m3-file-tree not-prose"/);
-	assert.match(html, /aria-label="Shirone structure"/);
+	assert.match(html, /aria-label="Inkbloom structure"/);
 	assert.match(html, /class="m3-file-tree__root" role="tree"/);
 	assert.equal(html.match(/role="treeitem"/g)?.length, 6);
 	assert.equal(html.match(/<details/g)?.length, 2);

@@ -93,8 +93,8 @@ customSections:
   - title: Open Source
     description: 作者维护的开源项目
     items:
-      - title: Shirone
-        url: https://github.com/LyraVoid/Shirone
+      - title: Inkbloom
+        url: https://github.com/Self-Command/inkbloom
         description: Astro 的 M3E 博客主题
 ```
 
@@ -104,7 +104,7 @@ customSections:
 
 ## 智能配置纠错与类型安全检查
 
-在日常编辑 YAML 配置文件时，难免会遇到类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Shirone 对**已知字段**提供严格的自动类型体检；同时保留当前版本尚未建模的字段，避免内容仓升级后必须等待 CMS/主题同步发版。
+在日常编辑 YAML 配置文件时，难免会遇到类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Inkbloom 对**已知字段**提供严格的自动类型体检；同时保留当前版本尚未建模的字段，避免内容仓升级后必须等待 CMS/主题同步发版。
 
 ### 1. 已知字段类型检查与上游字段兼容
 

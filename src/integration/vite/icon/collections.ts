@@ -1,7 +1,7 @@
 /**
  * Icon collection generation.
  *
- * `Icon.svelte` imports `virtual:shirone-icons`, a tree-shaken subset of the
+ * `Icon.svelte` imports `virtual:inkbloom-icons`, a tree-shaken subset of the
  * installed `@iconify-json/*` sets. Tree-shaking is the point:
  * the full sets are 30407 icons / 14.4 MB, while a typical theme uses ~200 of
  * them. The alternative — loading the Iconify API at runtime — would put a
@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
  * Locate an installed `@iconify-json/<prefix>/icons.json`.
  *
  * Resolution starts from this module so the theme's own icon sets are found
- * whether the project runs from source or installs `shirones` from npm. Walks
+ * whether the project runs from source or installs `inkbloom` from npm. Walks
  * up the directory tree because pnpm's symlinked layout puts the real
  * directory outside any obvious `node_modules/<pkg>` prefix.
  */
@@ -201,7 +201,7 @@ function collectLocalIconsFrom(
 }
 
 /** The virtual module `Icon.svelte` imports; `regeneration.ts` serves it. */
-export const ICON_COLLECTIONS_ID = "virtual:shirone-icons";
+export const ICON_COLLECTIONS_ID = "virtual:inkbloom-icons";
 
 const SOURCE_EXTENSIONS: ReadonlySet<string> = new Set<string>([
 	".astro",
@@ -219,7 +219,7 @@ const ICON_PATTERN = /\b(?<prefix>[a-z][a-z0-9-]*):(?<name>[a-z0-9-]+)\b/g;
  * List the scannable files under a root.
  *
  * A root is usually a directory, but may be a single file: an explicit
- * component override (`ShironesOptions.components`) can live anywhere in the
+ * component override (`InkbloomOptions.components`) can live anywhere in the
  * project, and scanning its whole parent directory would pull in files the
  * theme never renders.
  */
@@ -256,7 +256,7 @@ export interface IconCollectionsOptions {
 }
 
 export interface IconCollections {
-	/** Source of the `virtual:shirone-icons` module. */
+	/** Source of the `virtual:inkbloom-icons` module. */
 	code: string;
 	/** Names that are in no installed set, with a file that mentions each. */
 	unknown: { icon: string; file: string }[];

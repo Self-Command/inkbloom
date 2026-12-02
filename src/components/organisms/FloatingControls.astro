@@ -93,7 +93,7 @@ const isHomeItemVisible = homeItem
 			size={fabConfig.size}
 			targetSelector={commentItem.targetSelector}
 			class={(!isWidgetVisibleOnPage(commentItem.pages, page) || !isCommentActiveOnPage) ? "is-page-hidden" : ""}
-			onclick="window.__shironeFab?.scrollToComment()"
+			onclick="window.__inkbloomFab?.scrollToComment()"
 		>
 			<Icon icon="material-symbols:chat-bubble-outline-rounded" class="text-xl" />
 		</FloatingActionButton>
@@ -110,7 +110,7 @@ const isHomeItemVisible = homeItem
 			size={fabConfig.size}
 			onlySubPages={homeItem.onlySubPages}
 			class={!isHomeItemVisible ? "is-page-hidden" : ""}
-			onclick="window.__shironeFab?.navigateToHome()"
+			onclick="window.__inkbloomFab?.navigateToHome()"
 		>
 			<Icon icon="material-symbols:home-outline-rounded" class="text-xl" />
 		</FloatingActionButton>
@@ -127,7 +127,7 @@ const isHomeItemVisible = homeItem
 			size={fabConfig.size}
 			thresholdRatio={topItem.scrollThresholdRatio}
 			class:list={["is-hidden", { "is-page-hidden": !isWidgetVisibleOnPage(topItem.pages, page) }]}
-			onclick="window.__shironeFab?.scrollToTop()"
+			onclick="window.__inkbloomFab?.scrollToTop()"
 		>
 			<Icon icon="material-symbols:keyboard-arrow-up-rounded" class="text-2xl" />
 		</FloatingActionButton>

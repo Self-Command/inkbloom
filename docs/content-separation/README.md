@@ -1,6 +1,6 @@
 # 内容分离：独立内容仓库与双仓架构总览
 
-> 本文介绍 Shirone 博客主题的「代码仓」与「内容仓」分离解耦架构、目录映射规范、同步机制与日常开发指南。
+> 本文介绍 Inkbloom 博客主题的「代码仓」与「内容仓」分离解耦架构、目录映射规范、同步机制与日常开发指南。
 > 详细子模块：[配置覆盖机制与合并规则](config-overlay.md) · [CLI 工具链与核心工作流](cli-workflows.md) · [双仓自动化构建部署与迁移指南](dual-repo-ci.md)
 > 静态资源分类与构建期处理见 `docs/asset-pipeline.md`；原生配置定义见 `src/config/README.md`。
 
@@ -12,8 +12,8 @@
 1. **主题更新极其困难**：当上游主题发布了新功能或修复了问题时，拉取更新容易与本地文章或自定义配置产生严重的 Git 冲突；
 2. **私密性难以保障**：如果你想把博客代码开源，就不得不将自己的私人日记、草稿、好友联系方式一同公开；如果设为私有，又无法享受开源社区带来的便利。
 
-**Shirone 的内容分离架构**将博客拆分为两个独立的仓库：
-- **代码仓库（公开/Fork）**：存放 Shirone 主题源码、组件库与构建引擎，随时可以一键同步拉取上游主题的最新更新；
+**Inkbloom 的内容分离架构**将博客拆分为两个独立的仓库：
+- **代码仓库（公开/Fork）**：存放 Inkbloom 主题源码、组件库与构建引擎，随时可以一键同步拉取上游主题的最新更新；
 - **内容仓库（私有）**：仅存放你自己的文章、说说、相册照片、友链数据和个性化配置文件。平时只在内容仓写作，每次提交自动触发代码仓拉取构建并发布上线。
 
 > [!TIP]
@@ -27,7 +27,7 @@
 | 模式 | 适用场景与触发条件 | 行为与特性 |
 | --- | --- | --- |
 | `local`（默认单仓模式） | 未配置任何外部内容源时默认生效 | 直接使用代码仓自带的示例文章与配置。`pnpm content:sync` 为完全静默的空操作，日常开发与普通主题完全一致，克隆即用 |
-| `external`（双仓解耦模式） | 配置了本地目录（`CONTENT_DIR`）或远端 Git 内容仓（`CONTENT_REPO_URL` / `shirone.content.json`） | 真正的“文章只在内容仓写”。在本地预览或线上构建前，系统会自动将外部内容仓的数据安全同步至代码仓标准路径 |
+| `external`（双仓解耦模式） | 配置了本地目录（`CONTENT_DIR`）或远端 Git 内容仓（`CONTENT_REPO_URL` / `inkbloom.content.json`） | 真正的“文章只在内容仓写”。在本地预览或线上构建前，系统会自动将外部内容仓的数据安全同步至代码仓标准路径 |
 
 > **平滑切换**：新克隆主题默认为单仓模式。当你想要将现有博客升级为双仓解耦时，只需运行 `pnpm content:eject --yes` 即可一键完成环境初始化与解耦迁出，详见 [从单仓向双仓模式迁移指南](dual-repo-ci.md#从单仓向双仓模式迁移指南)。
 
@@ -49,8 +49,8 @@
 一个标准的内容仓库结构如下所示，各个目录在同步时会自动映射到代码仓的对应位置：
 
 ```text
-shirone-content/
-├── shirone.content.json        # 可选：内容仓自定义元数据与挂载配置
+inkbloom-content/
+├── inkbloom.content.json        # 可选：内容仓自定义元数据与挂载配置
 ├── config/                     # 站点配置覆盖（编译为 src/user/user-config.ts）
 │   ├── site.yaml  profile.yaml  sidebar.yaml  nav-bar.yaml  ...
 │   └── footer.html             # 自定义页脚注入 HTML（映射至 src/config/FooterConfig.html）
@@ -102,7 +102,7 @@ shirone-content/
 
 ### 3. 代码仓自有文件白名单 (`keep`)
 
-如果你在代码仓的某个挂载目录中放置了属于代码仓自己的特殊文件，可以在 `shirone.content.json` 中配置 `keep` 白名单，同步时将跳过对这些文件的处理：
+如果你在代码仓的某个挂载目录中放置了属于代码仓自己的特殊文件，可以在 `inkbloom.content.json` 中配置 `keep` 白名单，同步时将跳过对这些文件的处理：
 
 ```json
 {
@@ -118,9 +118,9 @@ shirone-content/
 
 ## 清单文件与环境变量支持
 
-### 1. 清单文件 (`shirone.content.json`)
+### 1. 清单文件 (`inkbloom.content.json`)
 
-位于代码仓根目录的配置文件（配置项参考 `shirone.content.example.json`）：
+位于代码仓根目录的配置文件（配置项参考 `inkbloom.content.example.json`）：
 
 | 字段 | 说明 |
 | --- | --- |
@@ -134,14 +134,14 @@ shirone-content/
 
 ### 2. 环境变量与 `.env` 支持
 
-系统会自动读取代码仓根目录下的 `.env` 与 `.env.local` 文件，配置优先级为：`进程环境变量` > `.env.local` > `.env` > `shirone.content.json`。
+系统会自动读取代码仓根目录下的 `.env` 与 `.env.local` 文件，配置优先级为：`进程环境变量` > `.env.local` > `.env` > `inkbloom.content.json`。
 
 | 环境变量 | 作用与说明 |
 | --- | --- |
 | `CONTENT_DIR` | 本地内容仓库绝对或相对路径。本地开发推荐直接写在 `.env` 中；CI 环境中配合仓库拉取使用 |
 | `CONTENT_REPO_URL` | 远端 Git 内容仓库地址（私有仓库可配合访问令牌使用，日志中会自动脱敏） |
 | `CONTENT_REPO_REF` | 指定内容仓分支、标签或 Commit SHA（默认为 `main`） |
-| `SHIRONE_CONTENT_SYNC` | 设为 `0` 或 `false` 时可强制关闭同步，临时回到单仓模式 |
+| `INKBLOOM_CONTENT_SYNC` | 设为 `0` 或 `false` 时可强制关闭同步，临时回到单仓模式 |
 | `CONTENT_SYNC_PULL` | 设为 `false` 时离线复用已存在的本地临时缓存副本，不主动联网拉取 |
 
 ---
@@ -153,7 +153,7 @@ shirone-content/
 1. **配置本地路径**：在代码仓根目录新建 `.env` 文件，指定你的外部内容仓路径：
    ```bash
    # .env
-   CONTENT_DIR="G:/Code/Blog/shirone-content"
+   CONTENT_DIR="G:/Code/Blog/inkbloom-content"
    ```
 2. **启动本地开发**：打开终端 1，正常启动博客预览：
    ```powershell

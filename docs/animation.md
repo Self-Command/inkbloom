@@ -1,4 +1,4 @@
-# 动效库规范（M3E）— Shirone 主题
+# 动效库规范（M3E）— Inkbloom 主题
 
 > 记录站内动效令牌、动画插件与降级约定。新增动效先读本文档，
 > 动画插件放在 `src/utils/motion.ts`，回归测试放在 `tests/site/motion.spec.ts`。

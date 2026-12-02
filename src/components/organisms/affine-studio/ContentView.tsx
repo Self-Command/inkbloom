@@ -4,7 +4,7 @@
  * all-page-header}.tsx; components/explorer/docs-view/{doc-list-item.tsx,
  * doc-list-item.css.ts}; components/explorer/display-menu/view-toggle.css.ts.
  * Keeps the flat explorer rows, document preview, metadata and list/grid controls.
- * Replaces WorkbenchService/LiveData/collection queries with supplied Shirone
+ * Replaces WorkbenchService/LiveData/collection queries with supplied Inkbloom
  * documents and React state. No cloud, permission, collaboration or Git mutation.
  * Upstream frontend MIT notice is retained in the shared AFFiNE vendor notice.
  */

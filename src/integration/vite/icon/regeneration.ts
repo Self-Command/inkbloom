@@ -1,5 +1,5 @@
 /**
- * Serve the icon collection as the virtual module `virtual:shirone-icons`.
+ * Serve the icon collection as the virtual module `virtual:inkbloom-icons`.
  *
  * The collection used to be a file: written into the project's
  * `src/generated/`, with a second copy shipped in the package and a redirect
@@ -15,7 +15,7 @@
 import { extname, join } from "node:path";
 import type { Plugin, ViteDevServer } from "vite";
 import { normalisePath } from "../../resolve/paths.ts";
-import type { ResolvedShironesPaths } from "../../types.ts";
+import type { ResolvedInkbloomPaths } from "../../types.ts";
 import {
 	buildIconCollections,
 	ICON_COLLECTIONS_ID,
@@ -44,12 +44,12 @@ const DEBOUNCE_MS = 150;
  */
 const pending = new Map<string, ReturnType<typeof setTimeout>>();
 
-export function shironesIconRegeneration(
-	paths: ResolvedShironesPaths,
+export function inkbloomIconRegeneration(
+	paths: ResolvedInkbloomPaths,
 	logger?: { warn: (message: string) => void },
 	/**
 	 * Extra files or directories to scan, as absolute paths. The integration
-	 * passes the targets of `ShironesOptions.components` here: an explicit
+	 * passes the targets of `InkbloomOptions.components` here: an explicit
 	 * override may live outside every directory listed below.
 	 */
 	extraSources: string[] = [],
@@ -57,7 +57,7 @@ export function shironesIconRegeneration(
 	// Everywhere an icon name can be written and end up rendered. No mode
 	// check, so both modes scan the same places: in source mode the project's
 	// `src/` is `packageSrc` and contains the other three; in package mode they
-	// default to `shirones/`, and `options.paths` can move them anywhere.
+	// default to `inkbloom/`, and `options.paths` can move them anywhere.
 	const roots = [
 		paths.packageSrc,
 		join(paths.projectRoot, "src"),
@@ -95,7 +95,7 @@ export function shironesIconRegeneration(
 			code = result.code;
 			return changed;
 		} catch (error) {
-			const message = `[shirone] icon collection generation failed: ${
+			const message = `[inkbloom] icon collection generation failed: ${
 				error instanceof Error ? error.message : String(error)
 			}`;
 			// What is left to throw is a broken install (a missing icon set),
@@ -118,7 +118,7 @@ export function shironesIconRegeneration(
 	};
 
 	return {
-		name: "shirone:icon-regeneration",
+		name: "inkbloom:icon-regeneration",
 		// `pre` so the legacy specifier is answered here even where a stale
 		// generated file is still on disk for Vite's own resolver to find.
 		enforce: "pre",

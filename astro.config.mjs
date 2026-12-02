@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
-import shirones from "./src/integration/index.ts";
+import inkbloom from "./src/integration/index.ts";
 
-const publicDir = process.env.SHIRONE_PUBLIC_ROOT?.trim() || "public";
+const publicDir = process.env.INKBLOOM_PUBLIC_ROOT?.trim() || "public";
 
 // The integration drives every mode, this repository included: integrations,
 // fonts, markdown, vite aliases/plugins, trailingSlash and the image endpoint
@@ -10,5 +10,5 @@ const publicDir = process.env.SHIRONE_PUBLIC_ROOT?.trim() || "public";
 // stay in lockstep (see `src/config/README.md`).
 export default defineConfig({
 	publicDir,
-	integrations: [shirones()],
+	integrations: [inkbloom()],
 });

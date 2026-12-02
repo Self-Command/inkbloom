@@ -21,7 +21,7 @@ export function createListHistory(options: {
 	const remember = () => {
 		if (window.location.pathname !== pathname) return;
 		history.replaceState(
-			{ ...history.state, shironeListScroll: window.scrollY },
+			{ ...history.state, inkbloomListScroll: window.scrollY },
 			"",
 		);
 	};
@@ -40,10 +40,10 @@ export function createListHistory(options: {
 		const state = {
 			...history.state,
 			url: url.pathname + url.search + url.hash,
-			shironeListPath: pathname,
-			shironeListScroll: push
+			inkbloomListPath: pathname,
+			inkbloomListScroll: push
 				? window.scrollY
-				: (history.state?.shironeListScroll ?? window.scrollY),
+				: (history.state?.inkbloomListScroll ?? window.scrollY),
 		};
 		if (push) history.pushState(state, "", url);
 		else history.replaceState(state, "", url);
@@ -79,7 +79,7 @@ export function createListHistory(options: {
 			options.read(new URLSearchParams(window.location.search));
 			const isLocalEntry = (event: PopStateEvent) =>
 				window.location.pathname === pathname &&
-				event.state?.shironeListPath === pathname &&
+				event.state?.inkbloomListPath === pathname &&
 				Boolean(options.element()?.isConnected);
 			let releaseSwup = () => {};
 			const bindSwup = () => {
@@ -116,9 +116,9 @@ export function createListHistory(options: {
 				cancelAnimationFrame(frame);
 				frame = requestAnimationFrame(() => {
 					restoring = false;
-					if (typeof event.state?.shironeListScroll === "number")
+					if (typeof event.state?.inkbloomListScroll === "number")
 						window.scrollTo({
-							top: event.state.shironeListScroll,
+							top: event.state.inkbloomListScroll,
 							behavior: "instant",
 						});
 					update();

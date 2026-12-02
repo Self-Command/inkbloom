@@ -1,6 +1,6 @@
 # 视觉回归管理规范
 
-> Shirone 真实页面的视觉回归（黄金截图）约定。
+> Inkbloom 真实页面的视觉回归（黄金截图）约定。
 > 锁定首页 / 归档 / 关于 / 文章页在 light/dark 双模式下的布局、圆角、阴影。
 > 配套：`tests/site/visual.spec.ts`、`playwright.config.ts`。
 

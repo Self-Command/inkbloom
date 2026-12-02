@@ -14,7 +14,7 @@ function runCli(args = [], { cwd } = {}) {
 	const result = spawnSync(process.execPath, [CLI_SCRIPT, ...args], {
 		cwd,
 		encoding: "utf8",
-		env: { ...process.env, SHIRONE_CONTENT_SYNC: "0" },
+		env: { ...process.env, INKBLOOM_CONTENT_SYNC: "0" },
 	});
 	return {
 		status: result.status,
@@ -29,7 +29,7 @@ describe("content CLI 总入口与帮助指令", () => {
 		for (const flag of [[], ["--help"], ["-h"], ["help"]]) {
 			const res = runCli(flag);
 			assert.equal(res.status, 0);
-			assert.match(res.stdout, /Shirone Content Separation CLI/i);
+			assert.match(res.stdout, /Inkbloom Content Separation CLI/i);
 			assert.match(res.stdout, /sync/);
 			assert.match(res.stdout, /clean/);
 			assert.match(res.stdout, /export/);
@@ -65,7 +65,7 @@ describe("content CLI 总入口与帮助指令", () => {
 	});
 
 	it("子命令分发：status 诊断输出", () => {
-		const root = mkdtempSync(join(tmpdir(), "shirone-content-cli-"));
+		const root = mkdtempSync(join(tmpdir(), "inkbloom-content-cli-"));
 		try {
 			const userDirectory = join(root, "src/user");
 			mkdirSync(userDirectory, { recursive: true });
@@ -75,7 +75,7 @@ describe("content CLI 总入口与帮助指令", () => {
 			);
 			const res = runCli(["status"], { cwd: root });
 			assert.equal(res.status, 0);
-			assert.match(res.stdout, /Shirone Content Separation Status & Connectivity Report/);
+			assert.match(res.stdout, /Inkbloom Content Separation Status & Connectivity Report/);
 			assert.match(res.stdout, /Runtime Mode & Decision Provenance/);
 			assert.match(res.stdout, /Content Source Connectivity & Git Status/);
 			assert.match(res.stdout, /Code Repository Materialized State, Lock File & Freshness/);

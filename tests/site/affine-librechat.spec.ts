@@ -167,7 +167,7 @@ test.describe("LibreChat Studio integration", () => {
 		await expect(html).toHaveAttribute("lang", "zh-Hans", {
 			timeout: 30_000,
 		});
-		await expect(html).toHaveAttribute("data-shirone-embedded", "true", {
+		await expect(html).toHaveAttribute("data-inkbloom-embedded", "true", {
 			timeout: 30_000,
 		});
 		const tokens = await html.evaluate(() => {
@@ -245,7 +245,7 @@ test.describe("LibreChat Studio integration", () => {
 	test("mobile welcome wraps without horizontal clipping", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.addInitScript(() =>
-			localStorage.removeItem("shirone:librechat:route"),
+			localStorage.removeItem("inkbloom:librechat:route"),
 		);
 		await page.goto("/studio/ai/", { waitUntil: "domcontentloaded" });
 		const chat = page.frameLocator(".as-librechat-host > iframe");
@@ -376,8 +376,8 @@ test.describe("LibreChat Studio integration", () => {
 			promptPrefix?: string;
 			text?: string;
 		};
-		expect(payload.promptPrefix).toContain("[SHIRONE_STUDIO_DOCUMENT_METADATA");
-		expect(payload.promptPrefix).toContain("Shirone Authoring & Usage Guide");
+		expect(payload.promptPrefix).toContain("[INKBLOOM_STUDIO_DOCUMENT_METADATA");
+		expect(payload.promptPrefix).toContain("Inkbloom Authoring & Usage Guide");
 		expect(payload.promptPrefix).toMatch(/"sourceHash":"[a-f0-9]{64}"/);
 		expect(payload.promptPrefix).toContain("current-selection.md");
 		expect(payload.promptPrefix).toContain("LIVE_CONTEXT_MATRIX_SENTINEL");

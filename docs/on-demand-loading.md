@@ -106,7 +106,7 @@ frontmatter，构建期用项目已有的 `stylus` 依赖编译成 CSS 字符串
 import stylus from "stylus";
 
 const twikooStylus = `
-	.shirone-twikoo-wrapper
+	.inkbloom-twikoo-wrapper
 		--tk-color-primary: var(--primary)
 		...
 `;
@@ -147,7 +147,7 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
   表情启用时，表情模块与表情包 `info.json` 和 JS/CSS 并行加载，同受 8 秒超时约束；
   取得的表情包以内联对象交给 Waline，Waline 不再重复请求。单个表情包失败时保留其 URL
   交给 Waline 自行重试，不阻断评论区初始化。`emoji: false` 时既不加载模块也不请求表情包。
-- **Waline 的页面生命周期**：`<shirone-waline>` 通过 `connectedCallback()` /
+- **Waline 的页面生命周期**：`<inkbloom-waline>` 通过 `connectedCallback()` /
   `disconnectedCallback()` 覆盖直接加载与 Swup 容器替换；离开页面时销毁实例、
   断开观察器、取消页面监听及样式等待，并移除该实例的 CSS。共享 SDK 脚本保留复用，
   异步结果用页面代际和连接状态校验，避免脚本晚到时初始化已离开的页面。

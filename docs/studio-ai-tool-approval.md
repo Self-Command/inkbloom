@@ -7,13 +7,13 @@
 
 ## 接线
 
-- Agent：`ShiRone 写作助理（审批）`
+- Agent：`Inkbloom 写作助理（审批）`
 - Agent ID：`agent_e0TAGhUEJ7r5SJqZ9-mam`
 - 模型：DeepSeek `deepseek-flash`
 - 工具：`list_files`、`read_file`、`search_files`、`create_file`、`write_file`、
   `apply_file_patch`、`rename_file`、`delete_file`、`restore_file`
 - 默认 model spec：`tools/librechat/librechat.yaml` 的
-  `shirone-writer-approved`
+  `inkbloom-writer-approved`
 - 审批策略：`endpoints.agents.toolApproval`
 - 持久暂停：`endpoints.agents.checkpointer`，MongoDB，TTL 86400 秒
 

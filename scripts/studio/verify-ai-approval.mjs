@@ -15,7 +15,7 @@ const context = await browser.newContext({
 
 const probes = [];
 const internalPattern =
-	/create_file|write_file|apply_file_patch|rename_file|delete_file|restore_file|shirone-workspace|\bMCP\b|"path"\s*:|"content"\s*:|"oldText"\s*:|工具调用|只执行一次|未使用其他工具|已执行\s*\d+\s*个操作/i;
+	/create_file|write_file|apply_file_patch|rename_file|delete_file|restore_file|inkbloom-workspace|\bMCP\b|"path"\s*:|"content"\s*:|"oldText"\s*:|工具调用|只执行一次|未使用其他工具|已执行\s*\d+\s*个操作/i;
 
 async function run(decision) {
 	const relative = `docs/ai-approval-${decision}-${Date.now()}.md`;

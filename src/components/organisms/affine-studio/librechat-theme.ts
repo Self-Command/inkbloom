@@ -10,7 +10,7 @@ export interface LibreChatTarget {
 	url: string;
 }
 
-const LIBRECHAT_ROUTE_STORAGE_KEY = "shirone:librechat:route";
+const LIBRECHAT_ROUTE_STORAGE_KEY = "inkbloom:librechat:route";
 
 function normalizeLibreChatRoute(value: unknown): string | null {
 	if (typeof value !== "string" || value.length > 256) return null;
@@ -77,7 +77,7 @@ export function getLibreChatTarget(): LibreChatTarget {
 }
 
 export interface LibreChatThemeSnapshot {
-	type: "shirone:librechat-theme";
+	type: "inkbloom:librechat-theme";
 	variables: Record<string, string>;
 	fontFamily: string;
 	monoFontFamily: string;
@@ -109,7 +109,7 @@ function collectFontCss(): string {
 					);
 			}
 		} catch {
-			/* Cross-origin sheets cannot be inspected; ShiRone fonts are local. */
+			/* Cross-origin sheets cannot be inspected; Inkbloom fonts are local. */
 		}
 	}
 	return rules.join("\n");
@@ -295,7 +295,7 @@ export function collectLibreChatTheme(): LibreChatThemeSnapshot {
 	};
 	probe.remove();
 	return {
-		type: "shirone:librechat-theme",
+		type: "inkbloom:librechat-theme",
 		variables,
 		fontFamily: bodyStyle.fontFamily,
 		monoFontFamily:

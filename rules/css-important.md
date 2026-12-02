@@ -28,7 +28,7 @@
 
 适用于 Tailwind Typography、Expressive Code、Fancybox、OverlayScrollbars 等外部库生成的规则，或库写入的内联样式。必须同时满足：
 
-- Shirone 无法在上游源码中修正；
+- Inkbloom 无法在上游源码中修正；
 - 覆盖范围限定在拥有该集成的组件根节点内；
 - 只覆盖必要属性，不复制整组第三方声明；
 - 有浏览器计算样式或 Playwright 回归断言。
@@ -67,7 +67,7 @@
 - 对应回归测试；
 - 可移除条件或上游版本信息（若已知）。
 
-此场景不适用于 Shirone 自己拥有的组件。
+此场景不适用于 Inkbloom 自己拥有的组件。
 
 ---
 
@@ -84,7 +84,7 @@
 7. 在一个声明块中给多个无关属性统一添加 important；
 8. 覆盖测试失败或视觉回归，而没有先确认实际计算样式与所有权；
 9. 与另一个 `!important` 继续竞赛；出现 important 对 important 时必须重构边界；
-10. 复制参考项目的优先级写法，而未验证 Shirone 的 DOM、scope 和 token 契约。
+10. 复制参考项目的优先级写法，而未验证 Inkbloom 的 DOM、scope 和 token 契约。
 
 ---
 
@@ -93,13 +93,13 @@
 新增 `!important` 必须使用能够说明所有权的最窄选择器，并在相邻位置写英文边界注释：
 
 ```css
-/* !important boundary: <external owner>; <Shirone owner and invariant>. */
+/* !important boundary: <external owner>; <Inkbloom owner and invariant>. */
 ```
 
 注释必须回答：
 
 - 谁产生了被覆盖的声明；
-- Shirone 的哪个组件拥有最终值；
+- Inkbloom 的哪个组件拥有最终值；
 - 为什么普通级联或组件 API 不能可靠表达。
 
 同一注释可以覆盖紧邻的一组同源声明，但不能为整个文件中的 important 提供笼统豁免。历史声明在被修改时必须补齐说明。

@@ -1,5 +1,5 @@
 /**
- * Local authoring service for Shirone's TypeScript data modules.
+ * Local authoring service for Inkbloom's TypeScript data modules.
  *
  * The service never edits free-form source. It replaces only the array
  * initializer of the fixed `export const <module>Data = [...]` declarations,

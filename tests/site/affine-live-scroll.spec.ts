@@ -35,12 +35,12 @@ test("virtualized live preview keeps iframe height after scrolling away and back
 		element.scrollTop = 300;
 	});
 	await expect
-		.poll(async () => page.locator(".as-live-shi-rone-block").count(), {
+		.poll(async () => page.locator(".as-live-inkbloom-block").count(), {
 			timeout: 20_000,
 		})
 		.toBeGreaterThan(0);
 	await expect
-		.poll(async () => page.locator(".as-live-shi-rone-frame").count(), {
+		.poll(async () => page.locator(".as-live-inkbloom-frame").count(), {
 			timeout: 20_000,
 		})
 		.toBeGreaterThan(0);
@@ -59,7 +59,7 @@ test("virtualized live preview keeps iframe height after scrolling away and back
 				page.evaluate(() => {
 					const visible = [
 						...document.querySelectorAll<HTMLElement>(
-							".as-live-shi-rone-block",
+							".as-live-inkbloom-block",
 						),
 					].filter((block) => {
 						const rect = block.getBoundingClientRect();
@@ -81,7 +81,7 @@ test("virtualized live preview keeps iframe height after scrolling away and back
 		)
 		.toBe(true);
 
-	await expect(page.locator(".as-live-shi-rone-state:visible")).toHaveCount(0);
+	await expect(page.locator(".as-live-inkbloom-state:visible")).toHaveCount(0);
 });
 
 test("a range selection never reveals every advanced block", async ({ page }) => {
@@ -109,23 +109,23 @@ Third
 End.`,
 	);
 	await page.getByTestId("as-mode-live").click();
-	await expect(page.locator(".as-live-shi-rone-block")).toHaveCount(3);
+	await expect(page.locator(".as-live-inkbloom-block")).toHaveCount(3);
 
 	const editor = page.getByTestId(EDITOR);
 	await editor.click();
 	await page.keyboard.press("ControlOrMeta+A");
-	await expect(page.locator(".as-live-shi-rone-block")).toHaveCount(3);
+	await expect(page.locator(".as-live-inkbloom-block")).toHaveCount(3);
 	await expect(editor).not.toContainText(":::tip");
 
 	await page.keyboard.press("ArrowRight");
-	await expect(page.locator(".as-live-shi-rone-block")).toHaveCount(3);
+	await expect(page.locator(".as-live-inkbloom-block")).toHaveCount(3);
 
-	const first = page.locator(".as-live-shi-rone-block").first();
+	const first = page.locator(".as-live-inkbloom-block").first();
 	await first.scrollIntoViewIfNeeded();
 	const box = await first.boundingBox();
 	expect(box).not.toBeNull();
 	await page.mouse.dblclick(box!.x + 24, box!.y + 24);
-	await expect(page.locator(".as-live-shi-rone-block")).toHaveCount(2);
+	await expect(page.locator(".as-live-inkbloom-block")).toHaveCount(2);
 	const content = await editor.textContent();
 	expect(content).toContain(":::tip");
 	expect(content).not.toContain(":::note");

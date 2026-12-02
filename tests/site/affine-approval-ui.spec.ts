@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ trace: "off" });
 
-test.describe("ShiRone workspace approval UI", () => {
+test.describe("Inkbloom workspace approval UI", () => {
 	test.describe.configure({ timeout: 120_000 });
 
 	test("pending file creation shows native activity and a user-facing change summary", async ({
@@ -41,7 +41,7 @@ test.describe("ShiRone workspace approval UI", () => {
 
 		const body = await chat.locator("body").innerText();
 		const approvalSummary = chat
-			.getByTestId("shirone-tool-approval-summary")
+			.getByTestId("inkbloom-tool-approval-summary")
 			.last();
 		await expect(approvalSummary).toContainText("创建文件");
 		await expect(approvalSummary).toContainText(
@@ -52,7 +52,7 @@ test.describe("ShiRone workspace approval UI", () => {
 				/正在(理解你的需求|处理你的请求|准备修改建议|读取工作区内容)/,
 			),
 		).toHaveCount(0);
-		expect(body).not.toContain("create_file_mcp_shirone-workspace");
+		expect(body).not.toContain("create_file_mcp_inkbloom-workspace");
 		expect(body).not.toContain('"path"');
 		expect(body).not.toContain('"content"');
 		expect(body).toContain("创建文件");

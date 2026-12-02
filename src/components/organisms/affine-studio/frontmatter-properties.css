@@ -300,7 +300,7 @@
 }
 
 /* Editable property table. Layout and interaction geometry follow AFFiNE's
- * property table/property-value components; colours are ShiRone tokens. */
+ * property table/property-value components; colours are Inkbloom tokens. */
 .as-fp-affine-table {
 	background: transparent;
 	border-color: color-mix(in srgb, var(--outline-variant) 72%, transparent);

@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Shirone
+name: Inkbloom
 description: A soft, anime-oriented personal blog theme built on Material 3 Expressive (M3E) foundations with dynamic HCT theming, adaptive reading layouts, and token-driven architecture.
 colors:
   primary: "oklch(42% 0.16 315)"
@@ -401,7 +401,7 @@ components:
 
 ## Overview
 
-Shirone is a personal anime blog that treats reading as the primary interaction. Its visual language is **soft material editorial**: expressive enough to feel personal, restrained enough to keep long-form writing comfortable. Material 3 Expressive (MD3/M3E) supplies the interaction grammar and architectural backbone, while the anime character comes from the chosen wallpaper, dynamic hue, rounded geometry, and gentle typography rather than decorative UI chrome.
+Inkbloom is a personal anime blog that treats reading as the primary interaction. Its visual language is **soft material editorial**: expressive enough to feel personal, restrained enough to keep long-form writing comfortable. Material 3 Expressive (MD3/M3E) supplies the interaction grammar and architectural backbone, while the anime character comes from the chosen wallpaper, dynamic hue, rounded geometry, and gentle typography rather than decorative UI chrome.
 
 The design philosophy aligns directly with Google Material Design 3:
 - **Personal**: Dynamic color adapts the UI to the configured seed hue, style, color specification, and light/dark mode via the client-side HCT engine (`mc-utils.ts`). Theming is individual and algorithmic rather than a static swatch book.
@@ -449,12 +449,12 @@ Color usage must adhere to strict WCAG 2.1 AA contrast requirements across both 
 
 ## Typography
 
-Shirone uses a refined typography hierarchy calibrated for bilingual editorial comfort. The default configuration pairs **Outfit** for Latin UI text, **Yozai Medium** for CJK text, and **JetBrains Mono** for code.
+Inkbloom uses a refined typography hierarchy calibrated for bilingual editorial comfort. The default configuration pairs **Outfit** for Latin UI text, **Yozai Medium** for CJK text, and **JetBrains Mono** for code.
 
 The system adopts the complete Material Design 3 15-scale baseline hierarchy organized into five categories (Display, Headline, Title, Body, Label) across three sizes (Large, Medium, Small), supplemented by Emphasized variants and a dedicated Code scale:
 
 - **Display (Large 57sp / Medium 45sp / Small 36sp)**: Reserved strictly for the home banner, prominent hero typography, and major page brand statements. Never leak display styles into compact panels, sidebars, or utility controls.
-- **Headline (Large 32sp / Medium 28sp / Small 24sp)**: Establishes section and article hierarchy. Shirone favors typographic rhythm and generous measure over aggressive marketing headlines.
+- **Headline (Large 32sp / Medium 28sp / Small 24sp)**: Establishes section and article hierarchy. Inkbloom favors typographic rhythm and generous measure over aggressive marketing headlines.
 - **Title (Large 22sp / Medium 16sp / Small 14sp)**: Used for card headers, dialog titles, sidebar widget headers, and post card titles. Title Medium is the standard heading for content cards.
 - **Body (Large 16sp / Medium 14sp / Small 12sp)**: The primary long-form reading style. Body Large (16px / 1.5 line-height) ensures comfortable reading in articles, with generous line height and paragraph spacing. Body Medium serves card descriptions and excerpts; Body Small serves secondary footnotes and supporting metadata.
 - **Label (Large 14sp / Medium 12sp / Small 11sp)**: Controls, buttons, navigation items, chips, and metadata badges. Labels maintain rapid scannability without visual noise.
@@ -464,7 +464,7 @@ Emphasized variants apply a medium/semi-bold weight to baseline tokens for activ
 
 ## Layout
 
-Shirone implements an expressive adaptive reading layout built upon MD3 window size classes and an 8dp spacing system:
+Inkbloom implements an expressive adaptive reading layout built upon MD3 window size classes and an 8dp spacing system:
 
 ### Window Size Classes
 - **Compact (<600dp / <640px)**: Single vertical reading column. The top app bar simplifies to a compact 64dp header with drawer/menu trigger; bottom navigation bar or modal sheets manage navigation; sidebar widgets stack below the content or tuck into drawers; touch targets expand to at least 48dp.
@@ -504,7 +504,7 @@ Shadows are calculated dynamically against `--mc-shadow` with low-opacity multi-
 
 ## Shapes
 
-Shirone employs a rounded, disciplined shape language reflecting both Material 3 Expressive and gentle anime aesthetics. Shapes range from sharp corners to full pill capsules:
+Inkbloom employs a rounded, disciplined shape language reflecting both Material 3 Expressive and gentle anime aesthetics. Shapes range from sharp corners to full pill capsules:
 
 - **None (0dp)**: Fullscreen search views, edge-to-edge banners.
 - **Extra-small (4dp, `--shape-corner-xs`)**: Tooltips, snackbars, code inline tags.

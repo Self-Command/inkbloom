@@ -7,7 +7,7 @@ export async function ensureLibreChatSession(
 		const response = await fetch(url("/__studio/ai-session/"), {
 			method: "POST",
 			cache: "no-store",
-			headers: { "X-Shirone-AI-Session": "1" },
+			headers: { "X-Inkbloom-AI-Session": "1" },
 			signal,
 		});
 		await response.body?.cancel();

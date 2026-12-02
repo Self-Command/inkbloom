@@ -41,36 +41,36 @@ test("resolvePageKey handles root deployment", () => {
 });
 
 test("resolvePageKey handles subpath deployment with base override", () => {
-	const base = "/Shirone/";
+	const base = "/Inkbloom/";
 	assert.equal(
-		resolvePageKey(new URL("https://example.com/Shirone/"), base),
+		resolvePageKey(new URL("https://example.com/Inkbloom/"), base),
 		"home",
 	);
 	assert.equal(
-		resolvePageKey(new URL("https://example.com/Shirone/friends/"), base),
+		resolvePageKey(new URL("https://example.com/Inkbloom/friends/"), base),
 		"friends",
 	);
 	assert.equal(
-		resolvePageKey(new URL("https://example.com/Shirone/games/"), base),
+		resolvePageKey(new URL("https://example.com/Inkbloom/games/"), base),
 		"games",
 	);
 	assert.equal(
 		resolvePageKey(
-			new URL("https://example.com/Shirone/albums/AcgExample/"),
+			new URL("https://example.com/Inkbloom/albums/AcgExample/"),
 			base,
 		),
 		"albums",
 	);
 	assert.equal(
 		resolvePageKey(
-			new URL("https://example.com/Shirone/archive/?category=Guides"),
+			new URL("https://example.com/Inkbloom/archive/?category=Guides"),
 			base,
 		),
 		"categories",
 	);
 	assert.equal(
 		resolvePageKey(
-			new URL("https://example.com/Shirone/archive/?tag=Accessibility"),
+			new URL("https://example.com/Inkbloom/archive/?tag=Accessibility"),
 			base,
 		),
 		"tags",

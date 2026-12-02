@@ -1,4 +1,4 @@
-name: Shirone CI
+name: Inkbloom CI
 
 on:
   push:
@@ -361,8 +361,8 @@ jobs:
           fi
           echo "Style regression check passed (suite selected: $SHOULD_RUN)."
 
-  shirones-pipeline-tests:
-    name: Shirones full package validation
+  inkbloom-pipeline-tests:
+    name: Inkbloom full package validation
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -383,5 +383,5 @@ jobs:
         with:
           node-version: 26.13.0
 
-      - name: Run full Shirones package validation
-        run: node scripts/ci/test-shirones-pipeline.mjs
+      - name: Run full Inkbloom package validation
+        run: node scripts/ci/test-inkbloom-pipeline.mjs

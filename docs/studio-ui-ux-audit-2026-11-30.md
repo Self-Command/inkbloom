@@ -1,4 +1,4 @@
-# ShiRone Studio 全站 UI/UX 审计
+# Inkbloom Studio 全站 UI/UX 审计
 
 审计日期：2026-11-30
 仓库快照：`main` / `971ddd4` + 当前未提交工作区
@@ -10,7 +10,7 @@
 
 ## 一、结论
 
-当前 Studio 已经具备企业级写作台的主体能力：独立路由、AFFiNE 语义主题、Payload 文件/历史结构、完整的 Chat UI donor、真实 ShiRone Markdown/MDX 渲染和内嵌侧栏。
+当前 Studio 已经具备企业级写作台的主体能力：独立路由、AFFiNE 语义主题、Payload 文件/历史结构、完整的 Chat UI donor、真实 Inkbloom Markdown/MDX 渲染和内嵌侧栏。
 
 但还不能称为“企业级完成态”。本轮确认了 3 个应优先阻断发布的体验问题：
 
@@ -70,7 +70,7 @@
 - `src/components/organisms/affine-studio/chatui-view.css:4` 把 iframe 初始设为 `opacity: 0`。
 - `chatui-view.css:5` 只有 `.as-chatui-frame.is-ready > iframe` 才设为 `opacity: 1`。
 - `src/components/organisms/affine-studio/ChatUiView.tsx:51-57` 始终渲染 `<div className="as-chatui-frame">`，没有根据 `ready` 写入 `is-ready`。
-- `ready` 只控制 `<p>Shirone AI</p>` 是否卸载，无法改变 iframe 透明度。
+- `ready` 只控制 `<p>Inkbloom AI</p>` 是否卸载，无法改变 iframe 透明度。
 - 对照实现 `ChatUiPanel.tsx:91` 正确使用了 `${ready ? "is-ready" : "is-loading"}`。
 - 现有测试 `tests/site/affine-chatui.spec.ts:6-18` 只检查 iframe 的 `body` 可见和尺寸，Playwright 不会把 `opacity: 0` 判为不可见，因此未捕获此问题。
 
@@ -105,7 +105,7 @@
 
 - 引入统一 dirty 模型：`albumMetaDirty`、`photoMetaDirty`、`uploadQueueDirty`。
 - 切换相册、新建相册、关闭弹窗、按 Esc、关闭浏览器均走同一个 `useUnsavedGuard`。
-- 使用 ShiRone/AFFiNE 风格的三选一对话框：“保存并继续 / 放弃修改 / 取消”。
+- 使用 Inkbloom/AFFiNE 风格的三选一对话框：“保存并继续 / 放弃修改 / 取消”。
 - 把相册元数据和照片信息明确分成两个保存作用域，并显示“本区域有未保存修改”。
 - 移动端提供 sticky 保存栏，避免长表单必须滚回顶部。
 
@@ -179,10 +179,10 @@
 
 建议方案：
 
-- “插入”菜单只保留会写入新语法的命令：链接、图片、表格、代码块、脚注、分隔线、ShiRone 语法库。
+- “插入”菜单只保留会写入新语法的命令：链接、图片、表格、代码块、脚注、分隔线、Inkbloom 语法库。
 - 光标位于表格内时，显示上下文表格工具条；离开表格即消失。
 - 选中图片时，显示图片浮动工具条或独立“图片设置”popover；不要从插入菜单进入编辑表单。
-- 参考 TipTap BubbleMenu/FloatingMenu、BlockNote contextual toolbar、Vditor 的格式栏分组，但最终控件仍使用 AFFiNE/ShiRone 结构。
+- 参考 TipTap BubbleMenu/FloatingMenu、BlockNote contextual toolbar、Vditor 的格式栏分组，但最终控件仍使用 AFFiNE/Inkbloom 结构。
 - 菜单必须支持 APG 的 roving focus、方向键、Home/End、Esc 关闭并将焦点还给触发按钮；当前只有 `role="menu"`，没有完整键盘行为，见 `MarkdownToolbar.tsx:197-210`、`348-364`、`488-623`。
 
 ### UX-007 内容中心的筛选重置和批量选择行为不真实
@@ -245,7 +245,7 @@
 
 影响：
 
-- 原生对话框不继承 ShiRone 主题、字体与可访问性，视觉上像另一个应用。
+- 原生对话框不继承 Inkbloom 主题、字体与可访问性，视觉上像另一个应用。
 - 刷新会丢失筛选、滚动、分页、选中状态和焦点。
 - 用户看不到稳定的成功/失败状态，只能依赖短暂的底部文案。
 
@@ -381,7 +381,7 @@
 | 媒体库 | 批量上传、相册元数据、封面、照片元数据/排序、回收站完整 | 未保存数据可丢失；管理和选择模式混杂；两个保存作用域不明确；错误语义不当 | UX-003、UX-009、UX-023、UX-024 |
 | 发布面板 | 保存、选择路径、提交、显式 upstream、无 force push，安全边界清楚 | 三步流程没有视觉分段；未提交/未保存状态提醒不足；缺少 diff 预审 | UX-022 |
 | Chat UI | 完整 donor 功能、真实 provider、工作区工具、主题桥接、桌面侧栏 | 全屏页面透明；侧聊上下文只发送一次；移动端无返回；两套 AI 配置 | UX-002、UX-005、UX-012 |
-| 顶栏与预览层 | 只读预览走原生 ShiRone 渲染；主题变量回传完整 | 顶栏入口只有图标；预览失败时部分场景没有重试 | UX-028 |
+| 顶栏与预览层 | 只读预览走原生 Inkbloom 渲染；主题变量回传完整 | 顶栏入口只有图标；预览失败时部分场景没有重试 | UX-028 |
 
 ## 七、跨切面设计问题
 
@@ -450,13 +450,13 @@ Studio CSS 未发现硬编码十六进制/RGB 主题色，整体使用 `--surfac
 
 - 独立页面路由，内容/数据/写作/文件/历史/设置不是抽屉；
 - 写作标题在 CodeMirror 文档内，没有外置标题压住正文；
-- 所有 ShiRone 语法通过同一 catalog，侧栏、全屏和斜杠菜单共享；
+- 所有 Inkbloom 语法通过同一 catalog，侧栏、全屏和斜杠菜单共享；
 - 预览统一走 `/__studio/preview/` 和原生 Markdown/MDX 管线；
 - 编辑器 AI 具备流式、停止、重试、diff、hunk 应用与旧快照保护；
 - 文件/历史基于 Payload 结构，历史恢复有 hash 保护；
 - 设置写回使用最小 patch 和 hash 冲突保护；
 - 媒体上传、格式/尺寸校验、相册和回收站均为真实实现；
-- Studio 主样式使用 ShiRone/AFFiNE 语义 token，没有第二套主题；
+- Studio 主样式使用 Inkbloom/AFFiNE 语义 token，没有第二套主题；
 - 移动端写作、语法、文件、历史、设置、数据和媒体都有 390px 基础布局与无横向溢出测试。
 
 ## 九、给调研代理的成熟方案参考
@@ -480,7 +480,7 @@ Studio CSS 未发现硬编码十六进制/RGB 主题色，整体使用 `--surfac
 - **Vditor**：Markdown 原生工具的完整覆盖；
 - **MDXEditor**：raw Markdown 与格式化控制并存的组织方式。
 
-必须保留 ShiRone 的原始 Markdown 语义，不引入第二套富文本真相。
+必须保留 Inkbloom 的原始 Markdown 语义，不引入第二套富文本真相。
 
 ### 文件、历史、批量操作
 
@@ -616,7 +616,7 @@ Studio CSS 未发现硬编码十六进制/RGB 主题色，整体使用 `--surfac
 
 ## 十三、最终判断
 
-ShiRone Studio 不应再重做页面结构。现有 AFFiNE/Payload/Chat UI 的布局基础可以保留，下一步应做的是：
+Inkbloom Studio 不应再重做页面结构。现有 AFFiNE/Payload/Chat UI 的布局基础可以保留，下一步应做的是：
 
 1. 修复 3 个 P0；
 2. 建立一套浮动层、菜单、表单、状态和破坏性操作的共享交互规范；
@@ -624,4 +624,4 @@ ShiRone Studio 不应再重做页面结构。现有 AFFiNE/Payload/Chat UI 的�
 4. 按“全局目的地 / 页面内分区”重整移动导航；
 5. 用真实交互测试替代“元素存在”测试。
 
-完成这些后，才符合当前用户要求的“企业级、高保真、原生感、移动端完整、完全跟随 ShiRone 主题”的标准。
+完成这些后，才符合当前用户要求的“企业级、高保真、原生感、移动端完整、完全跟随 Inkbloom 主题”的标准。

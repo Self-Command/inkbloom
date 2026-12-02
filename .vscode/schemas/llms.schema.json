@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "llms configuration override",
-  "description": "Shirone llms config schema generated from @/types/llmsConfig.LlmsConfig",
+  "description": "Inkbloom llms config schema generated from @/types/llmsConfig.LlmsConfig",
   "type": "object",
   "properties": {
     "enable": {

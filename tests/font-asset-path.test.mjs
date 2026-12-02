@@ -4,11 +4,11 @@ import { resolveFontAssetPath } from "../scripts/fonts/asset-path.mjs";
 
 test("font checker strips the Astro base path before resolving dist assets", () => {
 	assert.equal(
-		resolveFontAssetPath("/Shirone/_astro/fonts/font.woff2", "/Shirone/"),
+		resolveFontAssetPath("/Inkbloom/_astro/fonts/font.woff2", "/Inkbloom/"),
 		"_astro/fonts/font.woff2",
 	);
 	assert.equal(
-		resolveFontAssetPath("/Shirone/_astro/fonts/font.woff2", "/Shirone"),
+		resolveFontAssetPath("/Inkbloom/_astro/fonts/font.woff2", "/Inkbloom"),
 		"_astro/fonts/font.woff2",
 	);
 });
@@ -19,14 +19,14 @@ test("font checker preserves root-base and already-relative assets", () => {
 		"_astro/fonts/font.woff2",
 	);
 	assert.equal(
-		resolveFontAssetPath("_astro/fonts/font.woff2", "/Shirone/"),
+		resolveFontAssetPath("_astro/fonts/font.woff2", "/Inkbloom/"),
 		"_astro/fonts/font.woff2",
 	);
 });
 
 test("font checker removes query strings before resolving assets", () => {
 	assert.equal(
-		resolveFontAssetPath("/Shirone/_astro/fonts/font.woff2?v=1", "/Shirone/"),
+		resolveFontAssetPath("/Inkbloom/_astro/fonts/font.woff2?v=1", "/Inkbloom/"),
 		"_astro/fonts/font.woff2",
 	);
 });

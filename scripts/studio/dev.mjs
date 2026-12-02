@@ -28,7 +28,7 @@ ai.once("exit", (code) => {
 	if (stopping) return;
 	if (code && code !== 0) {
 		console.error(
-			`[studio] AI service exited with code ${code}; ShiRone remains available without AI.`,
+			`[studio] AI service exited with code ${code}; Inkbloom remains available without AI.`,
 		);
 	}
 });

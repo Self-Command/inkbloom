@@ -1,6 +1,6 @@
-# 右下角悬浮控制流（FAB）与移动端目录系统规范 — Shirone 主题
+# 右下角悬浮控制流（FAB）与移动端目录系统规范 — Inkbloom 主题
 
-> 本文档定义 Shirone M3E 博客主题的右下角悬浮操作体系（Floating Action Button, FAB）与移动端大纲目录系统（Floating TOC）：
+> 本文档定义 Inkbloom M3E 博客主题的右下角悬浮操作体系（Floating Action Button, FAB）与移动端大纲目录系统（Floating TOC）：
 > 架构定位、原子化分层、细粒度设备受控矩阵、零额外负担原则、Swup 导航同步与无障碍标准。
 > 适用版本：Astro 7 + Svelte 5 + Tailwind CSS 4。
 > 配套文档：`docs/atomic-structure.md`（分层规范）、`docs/m3e-standard.md`（M3E 令牌与组件规范）、`docs/sidebar-system.md`（侧栏编排）、`src/config/README.md`（配置契约）。
@@ -9,7 +9,7 @@
 
 ## 1. 系统定位与设计愿景
 
-Shirone 作为偏二次元现代风格的 **M3E（Material 3 Expressive 2025）** 博客主题，右下角悬浮控制流承担着关键的全局交互体验：
+Inkbloom 作为偏二次元现代风格的 **M3E（Material 3 Expressive 2025）** 博客主题，右下角悬浮控制流承担着关键的全局交互体验：
 
 1. **按设备精细化呈现（Per-Device Granular Targeting）**：
    - 桌面端（≥ 1024px）：侧边栏已有粘性目录（`SidebarTOC`），默认隐藏 FAB-TOC，避免视觉冗余与遮挡；
@@ -57,7 +57,7 @@ src/
 
 ### 3.1 响应式断点映射
 
-Shirone 对齐 Tailwind CSS 4 响应式标准断点：
+Inkbloom 对齐 Tailwind CSS 4 响应式标准断点：
 
 | 语义标识 (`FabDeviceTarget`) | 断点区间 | 典型设备 | 适用说明 |
 |---|---|---|---|

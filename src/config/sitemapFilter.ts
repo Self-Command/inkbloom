@@ -36,7 +36,7 @@ export function getDisabledPages(): string[] {
 export function isSitemapPageAllowed(pageUrl: string): boolean {
 	if (
 		/\/studio(?:\/|$)/.test(
-			new URL(pageUrl, "https://shirone.invalid").pathname,
+			new URL(pageUrl, "https://inkbloom.invalid").pathname,
 		)
 	)
 		return false;

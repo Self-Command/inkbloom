@@ -120,7 +120,7 @@ export async function generateMomentThumbnails({
 	cachePath: cachePathOption,
 }: MomentThumbnailOptions): Promise<MomentThumbnailResult> {
 	const publicRoot =
-		process.env.SHIRONE_PUBLIC_ROOT?.trim() || path.join(projectRoot, "public");
+		process.env.INKBLOOM_PUBLIC_ROOT?.trim() || path.join(projectRoot, "public");
 	const sourceRoot = path.resolve(
 		projectRoot,
 		sourceDir ?? path.join(publicRoot, "images", "moments"),

@@ -72,7 +72,7 @@ test.describe("文章内系列块", () => {
 				"Markdown Example Part 1 of 3 Previous in series",
 			);
 			await expect(next).toHaveAccessibleName(
-				"Shirone Markdown Enhancements Part 3 of 3 Next in series",
+				"Inkbloom Markdown Enhancements Part 3 of 3 Next in series",
 			);
 			await expect(prev).toContainText("Part 1 of 3");
 			await expect(next).toContainText("Part 3 of 3");
@@ -160,7 +160,7 @@ test("系列详情页按 seriesOrder 排序并标注篇号", async ({ page }) =>
 	await expect(page.locator(".series-detail__title")).toHaveText([
 		"Markdown Example",
 		"Markdown Extended Features",
-		"Shirone Markdown Enhancements",
+		"Inkbloom Markdown Enhancements",
 	]);
 	await expect(page.locator(".series-detail__index")).toHaveText([
 		"01",

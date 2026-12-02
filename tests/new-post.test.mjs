@@ -41,7 +41,7 @@ function dateInTimeZone(instant, timeZone) {
 }
 
 function makeProject({ siteTimeZone, overlayTimeZone } = {}) {
-	const root = mkdtempSync(join(tmpdir(), "shirone-new-post-"));
+	const root = mkdtempSync(join(tmpdir(), "inkbloom-new-post-"));
 	mkdirSync(join(root, "src", "config"), { recursive: true });
 	if (siteTimeZone) {
 		writeFileSync(
@@ -61,7 +61,7 @@ function makeProject({ siteTimeZone, overlayTimeZone } = {}) {
 
 function scaffold(root, { name = "post", env = {} } = {}) {
 	const childEnv = { ...process.env };
-	delete childEnv.SHIRONE_TZ;
+	delete childEnv.INKBLOOM_TZ;
 	execFileSync(process.execPath, [SCRIPT, name], {
 		cwd: root,
 		env: { ...childEnv, ...env },
@@ -139,7 +139,7 @@ describe("scripts/new-post.js 的时区契约", () => {
 		);
 	});
 
-	it("SHIRONE_TZ 覆盖配置与覆盖层", () => {
+	it("INKBLOOM_TZ 覆盖配置与覆盖层", () => {
 		withProject(
 			{
 				siteTimeZone: "Asia/Shanghai",
@@ -148,7 +148,7 @@ describe("scripts/new-post.js 的时区契约", () => {
 			(root) => {
 				const { published, publishedAt } = scaffold(root, {
 					name: "override",
-					env: { TZ: "UTC", SHIRONE_TZ: "Europe/Berlin" },
+					env: { TZ: "UTC", INKBLOOM_TZ: "Europe/Berlin" },
 				});
 				// 柏林夏令时 +02:00 / 冬令时 +01:00
 				assert.match(publishedAt, /\+0[12]:00$/);

@@ -1,6 +1,6 @@
 import type { Plugin } from "vite";
 
-const ANNOUNCE_EVENT = "shirone:studio-authoring";
+const ANNOUNCE_EVENT = "inkbloom:studio-authoring";
 
 /**
  * Astro invalidates its content data store after a Markdown write and asks
@@ -12,9 +12,9 @@ const ANNOUNCE_EVENT = "shirone:studio-authoring";
  * SSR/content invalidation still runs normally: the file watcher, module graph
  * and preview endpoint are untouched.
  */
-export function shironesStudioAuthoringReloadGuard(): Plugin {
+export function inkbloomStudioAuthoringReloadGuard(): Plugin {
 	return {
-		name: "shirones:studio-authoring-reload-guard",
+		name: "inkbloom:studio-authoring-reload-guard",
 		apply: "serve",
 		configureServer(server) {
 			const hot = server.environments.client.hot;

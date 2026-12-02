@@ -69,7 +69,7 @@ test.describe("LibreChat native conversation restore", () => {
 		});
 		await page.evaluate(
 			([key, value]) => localStorage.setItem(key, value),
-			["shirone:librechat:route", `/c/${conversation.id}`] as const,
+			["inkbloom:librechat:route", `/c/${conversation.id}`] as const,
 		);
 		await page.reload({ waitUntil: "domcontentloaded" });
 		await expect(page.getByTestId("affine-markdown-editor")).toBeVisible();

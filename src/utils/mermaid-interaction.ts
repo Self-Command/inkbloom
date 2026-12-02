@@ -96,12 +96,12 @@ function cloneSvgForFullscreen(source: SVGElement) {
 		for (const [index, [id]] of references.entries()) {
 			value = value.replaceAll(
 				`#${id}`,
-				`#__shirone_mermaid_reference_${sequence}_${index}__`,
+				`#__inkbloom_mermaid_reference_${sequence}_${index}__`,
 			);
 		}
 		for (const [index, [, nextId]] of references.entries()) {
 			value = value.replaceAll(
-				`#__shirone_mermaid_reference_${sequence}_${index}__`,
+				`#__inkbloom_mermaid_reference_${sequence}_${index}__`,
 				`#${nextId}`,
 			);
 		}

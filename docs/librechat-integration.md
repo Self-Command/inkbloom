@@ -8,7 +8,7 @@
 - 提交：`4700c44`
 - 许可：MIT
 
-LibreChat 负责完整聊天界面和工作流，ShiRone 不另外实现聊天控件。宿主只提供：
+LibreChat 负责完整聊天界面和工作流，Inkbloom 不另外实现聊天控件。宿主只提供：
 
 1. 全屏 `/studio/ai/` iframe。
 2. 写作页右侧同源 iframe。
@@ -29,10 +29,10 @@ npm run build:client
 pnpm dev
 ```
 
-`pnpm dev` 会同时启动 ShiRone、MongoDB 和 LibreChat。用户只访问
+`pnpm dev` 会同时启动 Inkbloom、MongoDB 和 LibreChat。用户只访问
 `http://127.0.0.1:4321/studio/`；AI 页面统一走同源
 `http://127.0.0.1:4321/studio/ai-app/`。内部 LibreChat `3080` 不是用户入口，
-只由 ShiRone 网关代理页面、静态资源、API 和 SSE。`pnpm studio:ai` 保留为
+只由 Inkbloom 网关代理页面、静态资源、API 和 SSE。`pnpm studio:ai` 保留为
 单独诊断/维护命令。
 
 `start-librechat.mjs` 会比较 `client/dist/index.html` 与 3080 实际返回的入口资源。
@@ -53,11 +53,11 @@ Workspace MCP 是 LibreChat 管理的 stdio 子进程，不监听 `3012`。
 
 ## 模型规格
 
-`librechat.yaml` 的默认规格为「ShiRone 写作助理（审批）」：
+`librechat.yaml` 的默认规格为「Inkbloom 写作助理（审批）」：
 
 - 端点：LibreChat 原生 Agent（底层 DeepSeek OpenAI-compatible）
 - 模型：通过 `/models` 自动发现，当前本机使用 `deepseek-flash`
-- MCP：`shirone-workspace`
+- MCP：`inkbloom-workspace`
 - 输出语言：简体中文
 - 标题：使用单独的中文标题提示词，不会覆盖正文指令
 - 写操作：六个写工具通过原生 `toolApproval` 在磁盘修改前暂停
@@ -89,25 +89,25 @@ LibreChat 关闭开放注册。用户无需登录：宿主在 `/__studio/ai-sess
 127.0.0.1/localhost 的 host-only 规则保存，不会暴露给页面脚本，也不会发送到
 外部域。会话桥先验证已有 `refreshToken`；过期时自动重建本机会话，并用
 single-flight 合并并发刷新。只有 loopback Host、same-origin 且带
-`X-Shirone-AI-Session: 1` 的 POST 才能调用会话桥。
+`X-Inkbloom-AI-Session: 1` 的 POST 才能调用会话桥。
 
 ## 嵌入协议
 
-宿主与 iframe 只接受 ShiRone 自身 origin。LibreChat 使用子目录 base href，
+宿主与 iframe 只接受 Inkbloom 自身 origin。LibreChat 使用子目录 base href，
 iframe 不再跨端口访问 `3080`，因此不存在 `localhost` 与 `127.0.0.1` 的
 SameSite Cookie 分裂。
 
 | 消息 | 方向 | 作用 |
 | --- | --- | --- |
-| `shirone:librechat-ready` | iframe → 宿主 | 应用壳已加载 |
-| `shirone:librechat-host-ping` | 宿主 → iframe | 建立可信 origin 并请求 ready |
-| `shirone:librechat-theme` | 宿主 → iframe | M3 色板、字体、明暗、语言 |
-| `shirone:librechat-theme-applied` | iframe → 宿主 | 主题已写入，连接完成 |
-| `shirone:librechat-theme-request` | iframe → 宿主 | 保留上游主题切换动作 |
-| `shirone:librechat-context` | 宿主 → iframe | 当前文稿与选区 |
+| `inkbloom:librechat-ready` | iframe → 宿主 | 应用壳已加载 |
+| `inkbloom:librechat-host-ping` | 宿主 → iframe | 建立可信 origin 并请求 ready |
+| `inkbloom:librechat-theme` | 宿主 → iframe | M3 色板、字体、明暗、语言 |
+| `inkbloom:librechat-theme-applied` | iframe → 宿主 | 主题已写入，连接完成 |
+| `inkbloom:librechat-theme-request` | iframe → 宿主 | 保留上游主题切换动作 |
+| `inkbloom:librechat-context` | 宿主 → iframe | 当前文稿与选区 |
 
 主题通过带 `!important` 的根级样式覆盖，不依赖某个内置主题名；字体文件由
-ShiRone 的现有字体声明直接传入。移动端对欢迎标题的分词 span 解除
+Inkbloom 的现有字体声明直接传入。移动端对欢迎标题的分词 span 解除
 `nowrap`，避免长中文标题横向裁切。
 
 ## 当前文稿

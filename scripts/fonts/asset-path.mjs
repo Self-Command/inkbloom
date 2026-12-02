@@ -1,8 +1,8 @@
 /**
  * Convert an Astro-emitted asset URL into a path relative to `dist/`.
  * Astro prefixes emitted URLs with `base`, but `dist/` itself does not contain
- * that URL prefix. For example, `/Shirone/_astro/font.woff2` is stored at
- * `dist/_astro/font.woff2`, not `dist/Shirone/_astro/font.woff2`.
+ * that URL prefix. For example, `/Inkbloom/_astro/font.woff2` is stored at
+ * `dist/_astro/font.woff2`, not `dist/Inkbloom/_astro/font.woff2`.
  */
 export function resolveFontAssetPath(reference, baseUrl = "/") {
 	const clean = reference

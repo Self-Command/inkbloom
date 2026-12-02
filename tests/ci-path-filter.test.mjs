@@ -27,7 +27,7 @@ const DETECTOR = fileURLToPath(
 	new URL("../scripts/ci/detect-browser-suites.sh", import.meta.url),
 );
 const PIPELINE_SCRIPT = fileURLToPath(
-	new URL("../scripts/ci/test-shirones-pipeline.mjs", import.meta.url),
+	new URL("../scripts/ci/test-inkbloom-pipeline.mjs", import.meta.url),
 );
 const CAN_RUN_BASH_PATH_TESTS =
 	process.platform !== "win32" &&
@@ -38,7 +38,7 @@ function git(cwd, ...args) {
 }
 
 function classifyChange({ paths = [], rename, invalidBase = false }) {
-	const temp = mkdtempSync(join(tmpdir(), "shirone-ci-path-filter-"));
+	const temp = mkdtempSync(join(tmpdir(), "inkbloom-ci-path-filter-"));
 	const repo = join(temp, "repo");
 	const output = join(temp, "github-output.txt");
 	mkdirSync(repo);
@@ -113,12 +113,12 @@ test("workflow delegates changed-path outputs to the tested detector", () => {
 		/scripts\/ci\/(?:classifier-change-guard|classify-browser-suites)\.sh/,
 		"workflow must not append either intermediate result directly to GITHUB_OUTPUT",
 	);
-	const packageJob = workflow.jobs["shirones-pipeline-tests"];
+	const packageJob = workflow.jobs["inkbloom-pipeline-tests"];
 	assert.equal(packageJob.needs, undefined);
 	assert.equal(packageJob.if, undefined);
 	assert.ok(
 		packageJob.steps.some(
-			(step) => step.run === "node scripts/ci/test-shirones-pipeline.mjs",
+			(step) => step.run === "node scripts/ci/test-inkbloom-pipeline.mjs",
 		),
 		"full package validation must run unconditionally through the Node runner",
 	);
@@ -137,7 +137,7 @@ function runWorkflowDetector(cwd, detector, base, head, outputFile) {
 	return { result, output: readFileSync(outputFile, "utf8") };
 }
 
-test("cross-repository package validation fetches the pinned Shirones commit", () => {
+test("cross-repository package validation fetches the pinned Inkbloom commit", () => {
 	const source = readFileSync(PIPELINE_SCRIPT, "utf8");
 	const pin = /const PIPELINE_COMMIT = "([0-9a-f]{40})"/.exec(source)?.[1];
 	assert.equal(pin, "4291a59d63b3aa3e4b9a5e954c9b518598573724");
@@ -148,7 +148,7 @@ test("cross-repository package validation fetches the pinned Shirones commit", (
 test("workflow detector keeps guard outputs authoritative after the classifier runs", {
 	skip: !CAN_RUN_BASH_PATH_TESTS,
 }, () => {
-	const temp = mkdtempSync(join(tmpdir(), "shirone-workflow-detector-"));
+	const temp = mkdtempSync(join(tmpdir(), "inkbloom-workflow-detector-"));
 	const repo = join(temp, "repo");
 	const scriptsDir = join(repo, "scripts", "ci");
 	const output = join(temp, "github-output.txt");
@@ -241,7 +241,7 @@ function runWorkflowGuard(cwd, base, head, outputFile) {
 test("classifier guard distinguishes a classifier diff from a git error", {
 	skip: !CAN_RUN_BASH_PATH_TESTS,
 }, () => {
-	const temp = mkdtempSync(join(tmpdir(), "shirone-workflow-guard-"));
+	const temp = mkdtempSync(join(tmpdir(), "inkbloom-workflow-guard-"));
 	const repo = join(temp, "repo");
 	const output = join(temp, "github-output.txt");
 	mkdirSync(repo);
@@ -331,7 +331,7 @@ test("changed-path browser classifier handles Git paths and fails closed", {
 		["Biome config", ["biome.json"], both],
 		["Pagefind config", ["pagefind.yml"], both],
 		["frontmatter config", ["frontmatter.json"], both],
-		["example content config", ["shirone.content.example.json"], both],
+		["example content config", ["inkbloom.content.example.json"], both],
 		["Vercel config", ["vercel.json"], both],
 		["Lighthouse config", ["lighthouserc.cjs"], both],
 		["Astro config", ["astro.config.mjs"], both],

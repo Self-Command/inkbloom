@@ -42,7 +42,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "Create a document to start writing in your workspace.",
 		asCClearFilters: "Clear filters",
 		asCReadOnly:
-			"Loaded from your Shirone content. Editing opens a local draft; repository publishing is not connected.",
+			"Loaded from your Inkbloom content. Editing opens a local draft; repository publishing is not connected.",
 		asFTitle: "Files",
 		asFReadOnly: "Read only",
 		asFFolders: "Folders",
@@ -118,7 +118,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "新建一篇文档，开始在工作区写作。",
 		asCClearFilters: "清除筛选",
 		asCReadOnly:
-			"已载入 Shirone 内容。编辑将在本地草稿中进行，尚未连接仓库发布。",
+			"已载入 Inkbloom 内容。编辑将在本地草稿中进行，尚未连接仓库发布。",
 		asFTitle: "文件",
 		asFReadOnly: "只读",
 		asFFolders: "文件夹",
@@ -191,7 +191,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "新增一篇文件，開始在工作區寫作。",
 		asCClearFilters: "清除篩選",
 		asCReadOnly:
-			"已載入 Shirone 內容。編輯將在本機草稿中進行，尚未連接儲存庫發佈。",
+			"已載入 Inkbloom 內容。編輯將在本機草稿中進行，尚未連接儲存庫發佈。",
 		asFTitle: "檔案",
 		asFReadOnly: "唯讀",
 		asFFolders: "資料夾",
@@ -264,7 +264,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "文書を作成して執筆を始めましょう。",
 		asCClearFilters: "絞り込みを解除",
 		asCReadOnly:
-			"Shirone の内容を表示中。編集はローカル下書きで行い、公開は未接続です。",
+			"Inkbloom の内容を表示中。編集はローカル下書きで行い、公開は未接続です。",
 		asFTitle: "ファイル",
 		asFReadOnly: "読み取り専用",
 		asFFolders: "フォルダー",
@@ -338,7 +338,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "문서를 만들고 작업 공간에서 글을 쓰세요.",
 		asCClearFilters: "필터 지우기",
 		asCReadOnly:
-			"Shirone 콘텐츠입니다. 편집은 로컬 초안으로 열리며 저장소 게시 기능은 연결되지 않았습니다.",
+			"Inkbloom 콘텐츠입니다. 편집은 로컬 초안으로 열리며 저장소 게시 기능은 연결되지 않았습니다.",
 		asFTitle: "파일",
 		asFReadOnly: "읽기 전용",
 		asFFolders: "폴더",
@@ -412,7 +412,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "Crea un documento para empezar.",
 		asCClearFilters: "Quitar filtros",
 		asCReadOnly:
-			"Contenido de Shirone. Se edita un borrador local; la publicación no está conectada.",
+			"Contenido de Inkbloom. Se edita un borrador local; la publicación no está conectada.",
 		asFTitle: "Archivos",
 		asFReadOnly: "Solo lectura",
 		asFFolders: "Carpetas",
@@ -486,7 +486,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "Buat dokumen untuk mulai menulis.",
 		asCClearFilters: "Hapus filter",
 		asCReadOnly:
-			"Konten Shirone. Editor membuka draf lokal; penerbitan belum terhubung.",
+			"Konten Inkbloom. Editor membuka draf lokal; penerbitan belum terhubung.",
 		asFTitle: "Berkas",
 		asFReadOnly: "Hanya baca",
 		asFFolders: "Folder",
@@ -560,7 +560,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "Yazmaya başlamak için belge oluşturun.",
 		asCClearFilters: "Filtreleri temizle",
 		asCReadOnly:
-			"Shirone içeriği yüklendi. Düzenleme yerel taslakta açılır; yayımlama bağlı değil.",
+			"Inkbloom içeriği yüklendi. Düzenleme yerel taslakta açılır; yayımlama bağlı değil.",
 		asFTitle: "Dosyalar",
 		asFReadOnly: "Salt okunur",
 		asFFolders: "Klasörler",
@@ -634,7 +634,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "สร้างเอกสารเพื่อเริ่มเขียน",
 		asCClearFilters: "ล้างตัวกรอง",
 		asCReadOnly:
-			"โหลดเนื้อหา Shirone แล้ว การแก้ไขเป็นฉบับร่างในเครื่อง ยังไม่เชื่อมต่อการเผยแพร่",
+			"โหลดเนื้อหา Inkbloom แล้ว การแก้ไขเป็นฉบับร่างในเครื่อง ยังไม่เชื่อมต่อการเผยแพร่",
 		asFTitle: "ไฟล์",
 		asFReadOnly: "อ่านอย่างเดียว",
 		asFFolders: "โฟลเดอร์",
@@ -707,7 +707,7 @@ export const affineContentCopy = {
 		asCNoDocumentsHint: "Tạo tài liệu để bắt đầu viết.",
 		asCClearFilters: "Xóa bộ lọc",
 		asCReadOnly:
-			"Đã tải nội dung Shirone. Chỉnh sửa bản nháp cục bộ; chưa kết nối xuất bản.",
+			"Đã tải nội dung Inkbloom. Chỉnh sửa bản nháp cục bộ; chưa kết nối xuất bản.",
 		asFTitle: "Tệp",
 		asFReadOnly: "Chỉ đọc",
 		asFFolders: "Thư mục",

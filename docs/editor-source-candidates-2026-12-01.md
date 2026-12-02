@@ -2,9 +2,9 @@
 
 Date: 2026-12-01
 
-Scope: selecting a real open-source donor for the ShiRone writing desk. The
+Scope: selecting a real open-source donor for the Inkbloom writing desk. The
 editor must expose source editing, a live rendered view, and a reading view,
-while keeping ShiRone's Markdown/MDX renderer as the only publishing truth.
+while keeping Inkbloom's Markdown/MDX renderer as the only publishing truth.
 
 Obsidian itself is closed source. The following projects are public source
 donors, not a claim that Obsidian's proprietary client was cloned.
@@ -13,11 +13,11 @@ donors, not a claim that Obsidian's proprietary client was cloned.
 
 | Project | License | Source view | Live view | Reading view | Fit / risk | Interactive demo |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vditor | MIT | `sv` mode | `ir` and `wysiwyg` modes | static `Vditor.preview` renderer | Most complete web editor and active; tied to Lute parser, so ShiRone renderer must remain the final preview truth | [Official demo](https://b3log.org/vditor/demo/index.html) |
+| Vditor | MIT | `sv` mode | `ir` and `wysiwyg` modes | static `Vditor.preview` renderer | Most complete web editor and active; tied to Lute parser, so Inkbloom renderer must remain the final preview truth | [Official demo](https://b3log.org/vditor/demo/index.html) |
 | StackEdit | Apache-2.0 | Side editor | Live side preview | Reader mode toggles the editor away | Closest out-of-box three-view workflow for this requirement; older Vue code and maintenance is slower | [Official demo](https://stackedit.io/app) |
 | MDXEditor | MIT | Source/diff modes | Rich-text editor | `readOnly` rich-text mode | Active React project with mature toolbar and frontmatter plugin; it is WYSIWYG rather than Obsidian marker-hiding live preview | [Official demo](https://mdxeditor.dev/editor/demo) |
 | ByteMD | MIT | Editor panel | Split editor/preview | Preview panel | Lightweight and easy to study; fewer advanced editing capabilities and less active than Vditor | [Official demo](https://bytemd.js.org/playground/) |
-| SilverBullet | MIT | CodeMirror source/read-only paths | CodeMirror live-preview widgets | Read-only page mode | Closest architecture to the existing ShiRone/CodeMirror work and has frontmatter/object properties; no polished hosted editor demo | [Project docs](https://silverbullet.md/) |
+| SilverBullet | MIT | CodeMirror source/read-only paths | CodeMirror live-preview widgets | Read-only page mode | Closest architecture to the existing Inkbloom/CodeMirror work and has frontmatter/object properties; no polished hosted editor demo | [Project docs](https://silverbullet.md/) |
 
 ## Evaluated but not recommended as the primary editor
 
@@ -50,7 +50,7 @@ donors, not a claim that Obsidian's proprietary client was cloned.
 
 ## Strict stack-match review
 
-The current ShiRone editor stack is TypeScript, React 19 for Studio surfaces,
+The current Inkbloom editor stack is TypeScript, React 19 for Studio surfaces,
 Astro/Svelte for the site shell, and CodeMirror 6 for Markdown.
 
 | Project | Stack match | Three-view fit | Modern UI | License / activity |

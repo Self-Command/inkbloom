@@ -84,13 +84,13 @@ test.describe("Site configuration settings", () => {
 			"config/site.yaml",
 		);
 		const title = page.getByLabel("站点标题", { exact: true });
-		await title.fill("SpaceDo Studio");
+		await title.fill("Inkbloom Studio");
 		await expect(page.getByRole("button", { name: "保存配置" })).toBeEnabled();
 		await page.getByRole("button", { name: "保存配置" }).click();
 		await expect(page.getByText("已保存并同步", { exact: true })).toBeVisible();
 		expect(posted.domain).toBe("site");
 		expect(posted.expectedHash).toBe("a".repeat(64));
-		expect(posted.patch).toMatchObject({ title: "SpaceDo Studio" });
+		expect(posted.patch).toMatchObject({ title: "Inkbloom Studio" });
 	});
 
 	test("profile, navigation, comments and music render their real editors", async ({
@@ -173,7 +173,7 @@ test.describe("Site configuration settings", () => {
 		);
 	});
 
-	test("settings remain usable at 390px and follow ShiRone dark tokens", async ({
+	test("settings remain usable at 390px and follow Inkbloom dark tokens", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });

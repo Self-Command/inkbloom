@@ -1,5 +1,5 @@
 /**
- * Shirone FAB 运行时控制器
+ * Inkbloom FAB 运行时控制器
  * 负责：滚动监测、Swup 导航同步、TOC 弹窗开闭与焦点捕获、页面过滤协同。
  */
 import {
@@ -184,7 +184,7 @@ class FabController {
 		});
 
 		// 解密协调器重建侧栏 TOC 后发出通知，刷新悬浮目录（覆盖面板已打开时解密完成的情况）
-		document.addEventListener("shirone:toc-synced", () => {
+		document.addEventListener("inkbloom:toc-synced", () => {
 			this.resetMobileVisibility();
 			this.syncFloatingToc();
 		});
@@ -505,7 +505,7 @@ let controllerInstance: FabController | null = null;
 export function initFabController(): FabController {
 	if (!controllerInstance) {
 		controllerInstance = new FabController();
-		(window as unknown as { __shironeFab: FabController }).__shironeFab =
+		(window as unknown as { __inkbloomFab: FabController }).__inkbloomFab =
 			controllerInstance;
 	} else {
 		controllerInstance.syncPageState();

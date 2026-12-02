@@ -38,7 +38,7 @@ const futureManifest = {
 			name: "Future Container",
 			status: "stable",
 			category: "container",
-			source: "shirone",
+			source: "inkbloom",
 			summary: "A future container supplied by the upstream manifest.",
 			forms: [
 				{
@@ -59,7 +59,7 @@ const futureManifest = {
 			name: "Future Media",
 			status: "stable",
 			category: "leaf-directive",
-			source: "shirone",
+			source: "inkbloom",
 			summary: "A future media directive supplied by the upstream manifest.",
 			forms: [
 				{
@@ -76,7 +76,7 @@ const futureManifest = {
 			status: "stable",
 			category: "container",
 			studioSection: "files",
-			source: "shirone",
+			source: "inkbloom",
 			summary: "A future file container supplied by the upstream manifest.",
 			forms: [
 				{

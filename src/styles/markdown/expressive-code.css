@@ -37,7 +37,7 @@
 	--code-action-top: calc(var(--button-spacing, 0px) + var(--m3e-space-1));
 }
 
-/* !important boundary: Expressive Code owns generated copy-button offsets; Shirone owns control alignment within its frame. */
+/* !important boundary: Expressive Code owns generated copy-button offsets; Inkbloom owns control alignment within its frame. */
 .expressive-code .copy {
 	top: var(--code-action-top) !important;
 	right: var(--m3e-space-3) !important;
@@ -235,7 +235,7 @@
 		right: calc(var(--m3e-space-8) + var(--m3e-space-4));
 	}
 
-	/* !important boundary: Expressive Code owns the generated language label; Shirone hides it in its narrow frame layout. */
+	/* !important boundary: Expressive Code owns the generated language label; Inkbloom hides it in its narrow frame layout. */
 	.expressive-code [data-language]::before {
 		display: none !important;
 	}

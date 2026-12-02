@@ -3,25 +3,25 @@
  *
  * The probe article is restored after the run. The test uses the real local
  * LibreChat account, DeepSeek Flash, the workspace approval gate, and the
- * ShiRone preview endpoint; it never calls the provider directly.
+ * Inkbloom preview endpoint; it never calls the provider directly.
  */
 
 import { createHash } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
-import { auditShiRoneSyntax } from "../../src/integration/studio-syntax-context.ts";
+import { auditInkbloomSyntax } from "../../src/integration/studio-syntax-context.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 const probeSlug = `runtime-rewrite-probe-${Date.now()}`;
 const probePath = resolve(root, "src/content/posts", `${probeSlug}.md`);
 const outputDir = resolve(
-	process.env.SHIRONE_QA_OUTPUT ??
-		"C:/Users/BY9700/AppData/Local/Temp/shirone-ai-rewrite-runtime",
+	process.env.INKBLOOM_QA_OUTPUT ??
+		"C:/Users/BY9700/AppData/Local/Temp/inkbloom-ai-rewrite-runtime",
 );
 const prompt = "用高级语法重新这篇文章，记得要中文。";
 const internalPattern =
-	/read_file|write_file|apply_file_patch|shirone-workspace|mcp|"path"\s*:|"expectedHash"\s*:|工具调用|read_file 一次|只执行一次|执行\s*\d+\s*次/i;
+	/read_file|write_file|apply_file_patch|inkbloom-workspace|mcp|"path"\s*:|"expectedHash"\s*:|工具调用|read_file 一次|只执行一次|执行\s*\d+\s*次/i;
 
 const original = `---
 title: "运行时改写探针"
@@ -43,7 +43,7 @@ draft: false
 ## 目标
 
 - 保持结构清晰，段落自然。
-- 使用 ShiRone 已支持的扩展语法展示重点内容。
+- 使用 Inkbloom 已支持的扩展语法展示重点内容。
 - 写入后能够通过本站原生预览渲染。
 
 ## 验证范围
@@ -176,7 +176,7 @@ try {
 					body: doc.body.textContent ?? "",
 					status: Array.from(
 						doc.querySelectorAll(
-							'[data-testid="shirone-activity-status"], [data-testid="shirone-ai-tool-progress"], [role="status"]',
+							'[data-testid="inkbloom-activity-status"], [data-testid="inkbloom-ai-tool-progress"], [role="status"]',
 						),
 					)
 						.map(
@@ -267,7 +267,7 @@ try {
 		bytes: Buffer.byteLength(finalFile),
 		changed: finalHash !== originalHash,
 	};
-	const syntaxIssues = auditShiRoneSyntax(finalFile);
+	const syntaxIssues = auditInkbloomSyntax(finalFile);
 	if (finalHash === originalHash) {
 		throw new Error(
 			"Approval resumed but the current document did not change.",
@@ -310,7 +310,7 @@ try {
 		typeof previewBody.html === "string" &&
 		previewBody.html.includes("studio-native-preview");
 	if (!result.rendered) {
-		throw new Error(`ShiRone preview failed with status ${preview.status}.`);
+		throw new Error(`Inkbloom preview failed with status ${preview.status}.`);
 	}
 
 	result.transcript = ((await chat.locator("body").textContent()) ?? "").slice(

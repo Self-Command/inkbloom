@@ -2,7 +2,7 @@
 site: "https://blog.spacedo.org"
 base: "/"
 
-title: "SpaceDo's Blog"
+title: "Inkbloom"
 subtitle: "写作、笔记，以及反复回看的东西。"
 ogImage: "/logo/icon.webp"
 lang: "zh_CN"
@@ -11,7 +11,7 @@ timeZone: "Asia/Shanghai"
 topAppBar:
   contentAlign: center
 
-# 主题色：保留 ShiRone 的 HCT 动态取色，访客可自行调整
+# 主题色：保留 Inkbloom 的 HCT 动态取色，访客可自行调整
 themeColor:
   hue: 262
   fixed: false
@@ -30,7 +30,7 @@ displaySettings:
 wallpaperMode:
   defaultMode: none
 
-# 不加载主题演示横幅，避免任何 Shirone 演示素材进入生产页面
+# 不加载主题演示横幅，避免任何 Inkbloom 演示素材进入生产页面
 banner:
   src:
     desktop: []

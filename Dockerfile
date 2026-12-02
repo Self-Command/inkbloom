@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Shirone (Astro static blog) -> nginx, multi-stage build.
+# Inkbloom (Astro static blog) -> nginx, multi-stage build.
 # Upstream repo ships no Dockerfile; this one is maintained in this fork.
 #
 # Site configuration and posts live in ./content at the repo root and are read

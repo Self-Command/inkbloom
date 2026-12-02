@@ -1,4 +1,4 @@
-/** Server/build-only adapter. Source data belongs to Shirone, not to the donor. */
+/** Server/build-only adapter. Source data belongs to Inkbloom, not to the donor. */
 import { createHash } from "node:crypto";
 import { contentCapabilitiesFor } from "./content-models";
 import { metadataFromFrontmatter } from "./post-metadata";

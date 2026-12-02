@@ -1,257 +1,140 @@
 <div align="center">
 
-<img src="./public/logo/icon.webp" width="88" height="88" alt="Shirone logo" />
+<img src="./public/logo/icon.webp" width="96" height="96" alt="Inkbloom" />
 
-# Shirone
+# Inkbloom
 
-**An expressive, anime-inspired blog theme built on Material 3 Expressive.**
+**写作、整理，以及让想法慢慢长成自己的样子。**
 
-A calm reading space for long-form writing, personal collections, and the small details that make a site feel like yours.
+Hua Luo Shen 的个人博客与本地写作台。
 
-[Live demo](https://shirone.mysqil.com/) · [Documentation](https://docs.shirone.mysqil.com/) · [Report an issue](https://github.com/LyraVoid/Shirone/issues)
+[线上站点](https://blog.spacedo.org/) · [写作台文档](./docs/affine-studio.md) · [报告问题](https://github.com/Self-Command/inkbloom/issues)
 
-[English](./README.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md)
-
-![Node.js >= 26.13.0](https://img.shields.io/badge/Node.js-%3E%3D26.13.0-5FA04E?logo=nodedotjs&logoColor=white)
-![pnpm 11](https://img.shields.io/badge/pnpm-11-F69220?logo=pnpm&logoColor=white)
-![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
+![Material 3 Expressive](https://img.shields.io/badge/Material_3-Expressive-6750A4)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)](./LICENSE)
 
 </div>
 
-> [!IMPORTANT]
-> **Start with the [online documentation](https://docs.shirone.mysqil.com/).** It is the primary guide for setup, configuration, content workflows, and deployment.
+## 项目简介
 
-## Start Here
+Inkbloom 不是一套对外分发的博客主题，而是这个个人网站本身。公开站点使用 Astro
+构建为静态页面；写作、内容管理、实时预览、AI 协作和 Git 发布都在本地写作台中完成。
 
-The [online documentation](https://docs.shirone.mysqil.com/) is the main entry point for setup, configuration, content workflows, and deployment. This repository contains the theme source. If tracking it is more maintenance than you want, install the [`shirones` npm package](#use-the-npm-package) instead: your blog stays one small repository and theme updates arrive with `pnpm add shirones@latest`. Use [Shirone-Content](https://github.com/LyraVoid/Shirone-Content) when you would rather keep personal content in a separate repository.
+整个工作流围绕一个原则：**写作台看到的 Markdown，就是站点最终发布的 Markdown**。
+实时预览、阅读模式和正式页面共用同一套 Markdown 渲染管线，不维护第二套语法实现。
 
-## Verified In Practice
+## 核心能力
 
-The current reference run scores 100 for Performance, Accessibility, Best Practices, and SEO, with all three agentic browsing checks passing. The detailed performance metrics also reach 100 in this run; results can vary with hosting, content, and network conditions.
+| 模块 | 能力 |
+| --- | --- |
+| 写作台 | 全屏写作、文章元数据、实时预览、源码模式、阅读模式、自动保存与草稿恢复 |
+| Git CMS | 文件管理、内容检索、修改历史、差异查看、站点配置、发布前检查与 Git 提交 |
+| Markdown | 支持全部站点扩展语法，包括提示块、折叠面板、标签页、文件树、时间线、GitHub 卡片、视频、音乐、Mermaid、KaTeX、MDX 等 |
+| 语法手册 | 中文分类、搜索、侧栏预览、全屏浏览；全部语法可通过 `/` 斜杠命令插入 |
+| AI 协作 | 写作页侧栏与独立工作区共用同一会话能力，可读取当前文稿并检索、修改、创建和整理工作区文件 |
+| 媒体管理 | 图片、视频、音频插入与参数编辑，媒体库选择，安全上传和引用 |
+| 站点配置 | 结构化编辑站点、个人资料、导航、侧栏、公告、评论、媒体等 YAML 配置 |
+| 阅读体验 | Material 3 Expressive、HCT 动态配色、明暗主题、字体继承、响应式布局和移动端适配 |
+| 内容页面 | 文章、归档、分类、标签、系列、动态、相册、番剧、友链、项目、技能、设备、游戏、时间线和关于页 |
 
-![Shirone benchmark](./Benchmark.webp)
+## 技术栈
 
-![Shirone homepage](./public/assets/projects/shirone.webp)
+- **框架**：Astro 7、Svelte 5、TypeScript
+- **样式**：Tailwind CSS 4、Stylus、Material 3 Expressive 设计令牌
+- **内容**：Markdown、MDX、Unified、Remark、Rehype
+- **写作台**：Svelte 编辑器工作区、结构化配置平台、Git 发布流程
+- **AI**：LibreChat 界面、MCP 工作区工具、DeepSeek OpenAI-compatible 接口
+- **构建与部署**：pnpm、GitHub Actions、静态托管
 
-<table>
-  <tr>
-    <td align="center"><strong>Chromatic Spell</strong><br><sub>Dynamic HCT palettes that respond to light, mood, and choice.</sub></td>
-    <td align="center"><strong>Seamless Passage</strong><br><sub>Swup navigation keeps the surrounding world gently in motion.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Story Grimoire</strong><br><sub>Markdown, MDX, math, diagrams, code, and images in one writing flow.</sub></td>
-    <td align="center"><strong>Quiet by Design</strong><br><sub>SSR-first, accessible, and truly weightless when features are disabled.</sub></td>
-  </tr>
-</table>
+## 本地运行
 
-## ✦ A Small Spell for Every Story
+### 环境要求
 
-Shirone is a static personal blog theme built with Astro 7, Svelte 5, Tailwind CSS 4, and Stylus. Its magic is not a layer of spectacle: it lives in colors that shift with light and mood, pages that turn without breaking the atmosphere, and small details that make a personal corner of the web feel alive.
+- Node.js `26.13.0` 或更新版本
+- pnpm `11.x`
 
-Behind that softness is a token-driven Material 3 Expressive component system. Content is rendered server-side, while Swup provides smooth in-site navigation and keeps the surrounding application shell alive between pages.
-
-The theme is designed for long-form writing as well as personal collections such as moments, albums, anime lists, friends, projects, skills, devices, games, series, and timelines.
-
-## ✦ Inside the Grimoire
-
-- Dynamic HCT color palettes with Material 3 and Material 3 Expressive specifications
-- Light and dark themes, banner and solid backgrounds, optional textures, and visitor display preferences
-- Responsive layouts with configurable single or dual sidebars
-- Smooth Swup navigation with a persistent shell, route progress, and reduced-motion support
-- Markdown and MDX content with math, Mermaid, admonitions, enhanced code blocks, and image galleries
-- Full-text search powered by Pagefind, plus RSS and sitemap output
-- Article table of contents, related posts, sharing, optional comments, and password protection for posts, moments, and albums
-- Dedicated pages for archives, categories, tags, friends, moments, anime, albums, projects, skills, devices, games, series, and timelines
-- Ten built-in interface locales
-- SSR-first output, keyboard-friendly interactions, and accessibility testing
-- Optional integrations follow a zero-burden rule: when disabled, they add no external requests, DOM, layout shift, or main-bundle code
-
-## ✦ AI Skills
-
-Shirone ships with [agent skills](./.agents/skills/README.md) in `.agents/skills/`. AI coding assistants that support the Agent Skills standard (Claude Code, Codex, ZCode, and others) discover them automatically after you clone the repository — developer-oriented skills guide theme development, while user-oriented skills help you write posts, use the custom Markdown syntaxes, and configure your site. To package the same skills as one installable Codex plugin, run `pnpm.cmd skills:package -- --zip`.
-
-## Quick Start
-
-If keeping up with theme updates is a chore, or you would rather not maintain a
-separate theme repository at all, use the npm package instead — see
-[Use the npm package](#use-the-npm-package). It keeps your blog in one small
-repository and updates the theme with `pnpm add shirones@latest`.
-
-### Requirements
-
-- [Node.js](https://nodejs.org/) 26.13.0 or newer
-- [pnpm](https://pnpm.io/) 11.x (the repository pins `pnpm@11.28.2`)
-
-### Run locally
+### 启动
 
 ```bash
-git clone https://github.com/LyraVoid/Shirone.git
-cd Shirone
+git clone https://github.com/Self-Command/inkbloom.git
+cd inkbloom
 corepack enable
 pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:4321` in your browser.
+- 公开站点：`http://127.0.0.1:4321/`
+- 写作台：`http://127.0.0.1:4321/studio/write/`
+- AI 工作区：`http://127.0.0.1:4321/studio/ai/`
 
-On Windows PowerShell installations where script execution is restricted, use `pnpm.cmd` and `npx.cmd` instead.
+写作台和 AI 工作区只面向本机开发环境，通过同一个 `4321` 入口访问。AI 的内部服务
+不暴露为第二个用户端口，也不需要单独登录。
 
-### Use the npm package
+## 写作工作流
 
-Prefer not to clone the theme? Install it as the `shirones` npm package and
-scaffold a blog from an empty folder — no Astro starter and no manual installs:
+1. 打开 `http://127.0.0.1:4321/studio/write/`。
+2. 从「文件」选择现有文章，或创建新文章。
+3. 使用工具栏、`/` 斜杠命令或侧边语法手册插入语法。
+4. 在实时、源码和阅读模式之间切换，确认最终渲染结果。
+5. 在「设置」中处理站点与内容配置，在「历史」中检查变更。
+6. 完成检查后通过 Git 发布流程提交并推送。
+
+AI 默认只接收当前文稿的必要上下文和按需检索的语法说明，不会把整个仓库一次性塞进
+提示词。工作区写操作经过审批，批准前不会修改磁盘。
+
+## 内容与配置
+
+```text
+content/config/            站点、资料、导航、侧栏和功能配置
+src/content/posts/         文章与页面内容
+src/assets/                参与构建优化的本地资源
+public/                    原样发布的静态资源
+src/user/user-config.ts    由 content/config 同步生成的配置快照
+```
+
+主要入口：
+
+- `content/config/site.yaml`：站点地址、标题、语言、主题色、横幅与显示设置
+- `content/config/profile.yaml`：作者资料与社交链接
+- `content/config/nav-bar.yaml`：顶部导航
+- `content/config/announcement.yaml`：站点公告
+
+修改 `content/config/` 后运行：
 
 ```bash
-mkdir my-blog
-cd my-blog
-npx shirones init   # writes package.json, installs astro + the theme + peers
-pnpm dev
+pnpm content:sync
 ```
 
-`init` creates `astro.config.mjs`, the typed configuration under `shirones/`,
-example content and static assets; `src/components/` and `src/layouts/` still
-work for overriding theme components. Re-run `npx shirones init` anytime to
-check for drift — it reports without changing anything. Run `npx shirones
-init --update` to restore missing files, or `--force` to re-scaffold from the
-template. `public/` is yours to prune: files you delete there are neither
-reported nor restored, unless you ask for the template assets back with
-`npx shirones init --public`. See the [shirones wiki](https://github.com/yCENzh/shirones/wiki),
-[npm package mode](./docs/npm-package-mode.md) and the
-[shirones repository](https://github.com/yCENzh/shirones) for details.
+不要直接长期维护 `src/user/user-config.ts`；它是 YAML 配置同步后的生成文件。
 
-### Customize your site
+## 构建与部署
 
-1. Set the canonical URL, title, language, theme, banner, and display options in `src/config/siteConfig.ts`.
-2. Update the profile and navigation in `src/config/profileConfig.ts` and `src/config/navBarConfig.ts`.
-3. Review the feature-specific files in `src/config/`; their inline comments document defaults and supported values.
-4. Replace the sample posts, personal data, and media under `src/content/`, `src/data/`, and `public/`.
-5. Create a post with `pnpm new-post <filename>`, then edit it under `src/content/posts/`.
+公开站点是纯静态产物，部署到 GitHub Pages、Cloudflare Pages、Vercel、Netlify 或任意
+静态主机即可。构建与质量检查以 GitHub Actions 为准：
 
-See [`src/config/README.md`](./src/config/README.md) for the complete configuration contract.
+- `.github/workflows/ci.yml`：类型诊断、结构与内容测试
+- `dist/`：生产构建输出，不提交到仓库
 
-## Official Companion Repositories
+写作台依赖本地文件系统和 Git，只存在于开发环境。线上静态站点不会暴露写作台后端、
+AI 网关或本机凭据。
 
-Shirone keeps theme source, personal site content, and npm publishing responsibilities separate. These official repositories serve different workflows:
+## 文档
 
-| Repository | Use it for | What it contains |
-| --- | --- | --- |
-| [Shirone-Content](https://github.com/LyraVoid/Shirone-Content) | Running a blog in the external-content, dual-repository mode | A content template for posts, moments, data, media, and `config/*.yaml` overlays. Fork or clone it into your own repository, normally private, then point this theme repository at it. See the [content-separation guide](./docs/content-separation/README.md). |
-| [shirones](https://github.com/yCENzh/shirones) | Maintaining and publishing the `shirones` npm package | The manual build-and-publish pipeline. It pulls this repository at build time and deliberately contains no theme source; regular blog users install `shirones` rather than working in this repository. See [npm package mode](./docs/npm-package-mode.md). |
+- [写作台架构](./docs/affine-studio.md)
+- [编辑器模式](./docs/studio-editor-modes.md)
+- [Markdown 扩展语法](./docs/markdown-extensions.md)
+- [Markdown 语法清单](./docs/markdown-syntax-manifest.md)
+- [AI 集成](./docs/librechat-integration.md)
+- [AI 工具审批](./docs/studio-ai-tool-approval.md)
+- [Git 发布](./docs/studio-git-publish.md)
+- [媒体库](./docs/studio-media-library.md)
+- [站点设置](./docs/studio-site-settings.md)
+- [内容分离与双仓模式](./docs/content-separation/README.md)
+- [配置参考](./src/config/README.md)
 
-## Main Configuration
+## 许可证
 
-| File | Purpose |
-| --- | --- |
-| `src/config/siteConfig.ts` | Site URL, identity, locale, dynamic color, banner, texture, TOC, and display settings |
-| `src/config/profileConfig.ts` | Author profile and social links |
-| `src/config/navBarConfig.ts` | Main navigation |
-| `src/config/sidebarConfig.ts` | Sidebar layout, widgets, and page filters |
-| `src/config/postListConfig.ts` | Pagination and list/grid presentation |
-| `src/config/articleConfig.ts` | Update notice, related posts, and article sharing |
-| `src/config/commentConfig.ts` | Optional comments via Twikoo/Giscus/Waline |
-| `src/config/musicConfig.ts` | Optional local, custom, Meting, or mixed music source |
-| `src/config/animeConfig.ts` | Anime page and local/Bangumi/Bilibili snapshot source |
-
-## Writing a Post
-
-Posts live in `src/content/posts/` and may be Markdown or MDX. A minimal frontmatter block looks like this:
-
-```yaml
----
-title: My First Post
-published: 2026-08-26
-description: A short summary shown in post lists and metadata.
-image: ./cover.webp
-tags: [Astro, Notes]
-category: Writing
-draft: false
----
-```
-
-Frequently used optional fields include `updated`, `pinned`, `comment`, `lang`, `encrypted`, `password`, `passwordHint`, and `hideHomeContent`. Images may be remote URLs, absolute paths from `public/`, or paths relative to the post file.
-
-## Commands
-
-| Command | Action |
-| --- | --- |
-| `pnpm dev` | Start the development server |
-| `pnpm new-post <filename>` | Create a new post |
-| `pnpm format` | Format source files with Biome (mandatory before commit) |
-| `pnpm check` | Run Astro diagnostics |
-| `pnpm type-check` | Run TypeScript checks |
-| `pnpm check:manifest` | Validate the component manifest |
-| `pnpm test` | Run the Playwright test suite |
-| `pnpm build` | Build the site and Pagefind index into `dist/` |
-| `pnpm preview` | Preview the production build |
-| `pnpm lighthouse` | Run the desktop production audit |
-
-## Deployment
-
-Shirone produces a static `dist/` directory and can be deployed to Vercel, Netlify, GitHub Pages, or any static hosting service.
-
-Before deploying, update `site` and `base` in `src/config/siteConfig.ts` (or in your content repository's `config/site.yaml`):
-
-- If deployed to a domain root (e.g., `https://example.com/` or a custom domain), keep `base` as `"/"`.
-- If deployed to a subpath directory (such as GitHub Pages repository URL `https://username.github.io/Shirone/`), set `base` to the subpath (e.g. `"/Shirone"` or `"/Shirone/"`), and set `site` to `https://username.github.io`. The build pipeline and internal assets will adapt automatically.
-
-Then run:
-
-```bash
-pnpm install --frozen-lockfile
-pnpm check
-pnpm type-check
-pnpm check:manifest
-pnpm build
-```
-
-Use `pnpm build` as the build command and `dist` as the output directory. More details are available in [`INDEX.md`](./INDEX.md).
-
-## Documentation
-
-- [shirones wiki](https://github.com/yCENzh/shirones/wiki) - the user-facing guide: installation, configuration, content, component overrides, the CLI and troubleshooting
-- [`src/config/README.md`](./src/config/README.md) - configuration reference
-- [`docs/m3e-standard.md`](./docs/m3e-standard.md) - design tokens and component standard
-- [`docs/atomic-structure.md`](./docs/atomic-structure.md) - component layers and dependency rules
-- [`docs/markdown-extensions.md`](./docs/markdown-extensions.md) - Markdown plugin, styling, cache, and testing contracts
-- [`docs/markdown-on-demand-loading.md`](./docs/markdown-on-demand-loading.md) - content-driven Markdown asset loading and Swup lifecycle
-- [`docs/sidebar-system.md`](./docs/sidebar-system.md) - sidebar orchestration and Swup synchronization
-- [`docs/on-demand-loading.md`](./docs/on-demand-loading.md) - zero-burden optional features
-- [`docs/font-system.md`](./docs/font-system.md) - font configuration and production subsetting
-- [`docs/npm-package-mode.md`](./docs/npm-package-mode.md) - how the theme also runs as an npm package, and the override system
-- [`docs/packaging-contract.md`](./docs/packaging-contract.md) - rules new theme code must follow to keep working when installed from npm
-
-## Contributing
-
-Issues and pull requests are welcome. For substantial features or visual changes, please open an issue or discussion first. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and the repository rules before submitting code. Always format your changes with `pnpm format` before committing, keep each pull request focused, and use Conventional Commits.
-
-## Acknowledgements
-
-Shirone began as a refactor of [Fuwari](https://github.com/saicaca/fuwari) by [saicaca](https://github.com/saicaca). Its current M3E design system, component architecture, page modules, and orchestration are developed as Shirone. Thanks to the Fuwari project and its contributors for the original foundation.
-
-## Contributors
-
-Every contribution adds a new line to Shirone's spellbook. Thank you to everyone who helps this little world grow.
-
-<div align="center">
-  <a href="https://github.com/LyraVoid/Shirone/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=LyraVoid/Shirone" alt="Shirone contributors" />
-  </a>
-</div>
-
-## Star Trail
-
-<div align="center">
-  <a href="https://star-history.com/#LyraVoid/Shirone&amp;Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=LyraVoid/Shirone&amp;type=Date&amp;theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=LyraVoid/Shirone&amp;type=Date" />
-      <img alt="Shirone Star History chart" src="https://api.star-history.com/svg?repos=LyraVoid/Shirone&amp;type=Date" />
-    </picture>
-  </a>
-  <p><sub>Each star is a spark that helps Shirone shine a little farther.</sub></p>
-</div>
-
-## License
-
-Shirone is released under the [MIT License](./LICENSE). The repository retains the original copyright notice required by that license.
+项目基于 MIT License 发布。第三方代码与设计资源的版权和许可声明保留在各自的
+`NOTICE`、`LICENSE` 或源文件目录中。

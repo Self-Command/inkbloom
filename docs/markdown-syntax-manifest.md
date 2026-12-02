@@ -3,7 +3,7 @@
 
 > 语法命中后的条件样式、动态运行时和 Swup 资源生命周期见 [`markdown-on-demand-loading.md`](./markdown-on-demand-loading.md)。
 
-`src/plugins/markdown/manifest.json` 是 Shirone 已支持的作者级 Markdown 扩展语法的机器可读单一索引。本指南解释清单边界和维护流程；具体 AST、CSS、缓存与测试规则仍以 `docs/markdown-extensions.md` 为准。
+`src/plugins/markdown/manifest.json` 是 Inkbloom 已支持的作者级 Markdown 扩展语法的机器可读单一索引。本指南解释清单边界和维护流程；具体 AST、CSS、缓存与测试规则仍以 `docs/markdown-extensions.md` 为准。
 
 ## 1. 清单解决什么问题
 
@@ -26,7 +26,7 @@
 | `legacy` | 为既有文章保留，但实现不满足当前全部工程标准 | 不扩大使用面，优先选择稳定替代方案 |
 | `deprecated` | 已进入移除流程，条目必须声明 `replacement` | 不得新增 |
 
-`source` 只描述实现来源：`shirone` 表示项目自研，`integration` 表示由已接入的 Markdown/渲染生态能力提供。它不改变兼容级别。
+`source` 只描述实现来源：`inkbloom` 表示项目自研，`integration` 表示由已接入的 Markdown/渲染生态能力提供。它不改变兼容级别。
 
 ## 3. 查询方式
 
@@ -54,7 +54,7 @@ $manifest.syntaxes | Where-Object id -eq "file-tree" | ConvertTo-Json -Depth 10
 | `status` | `stable`、`legacy` 或 `deprecated` |
 | `category` | 语法入口类型，例如 container、fence、text directive 或 fence metadata |
 | `studioSection` | 可选。仅当解析类别不能在写作台中表达正确信息架构时，指定 `inline`、`containers`、`code`、`media`、`files`、`html`、`mdx` 或 `metadata`；新增语法不填时按 `category` 自动归类，无需修改 Studio 组件 |
-| `source` | `shirone` 或 `integration` |
+| `source` | `inkbloom` 或 `integration` |
 | `summary` | 一句话说明作者输入和结果 |
 | `forms` | 每种受支持输入的 `kind`、`pattern` 和可直接理解的 `example` |
 | `attributes` | 参数名、是否必填、允许值和实际默认值；没有参数时为空数组 |

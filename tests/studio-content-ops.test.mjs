@@ -17,7 +17,7 @@ import {
 } from "../src/integration/studio-content-ops.ts";
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-content-ops-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-content-ops-"));
 	const file = join(root, "src", "content", "posts", "hello.md");
 	await mkdir(dirname(file), { recursive: true });
 	await writeFile(

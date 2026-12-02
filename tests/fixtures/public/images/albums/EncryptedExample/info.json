@@ -10,12 +10,12 @@
   "columns": 3,
   "password": "123456",
   "passwordHint": "Six digits",
-  "cover": "https://picsum.photos/seed/shirone-protected-cover/800/600",
+  "cover": "https://picsum.photos/seed/inkbloom-protected-cover/800/600",
   "photos": [
     {
       "id": "protected-1",
-      "src": "https://picsum.photos/seed/shirone-protected-1/1200/800",
-      "thumbnail": "https://picsum.photos/seed/shirone-protected-1/600/400",
+      "src": "https://picsum.photos/seed/inkbloom-protected-1/1200/800",
+      "thumbnail": "https://picsum.photos/seed/inkbloom-protected-1/600/400",
       "alt": "A protected garden landscape",
       "title": "Private landscape",
       "tags": ["garden"],
@@ -24,8 +24,8 @@
     },
     {
       "id": "protected-2",
-      "src": "https://picsum.photos/seed/shirone-protected-2/800/1200",
-      "thumbnail": "https://picsum.photos/seed/shirone-protected-2/400/600",
+      "src": "https://picsum.photos/seed/inkbloom-protected-2/800/1200",
+      "thumbnail": "https://picsum.photos/seed/inkbloom-protected-2/400/600",
       "alt": "A protected vertical photograph",
       "title": "Private memory",
       "tags": ["memory"],

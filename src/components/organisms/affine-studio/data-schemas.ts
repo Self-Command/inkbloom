@@ -1,5 +1,5 @@
 /**
- * Structural contracts for Shirone's TypeScript-backed data modules.
+ * Structural contracts for Inkbloom's TypeScript-backed data modules.
  *
  * This file intentionally contains no user-facing copy. The data workspace owns
  * field labels and help text through the site i18n dictionaries.

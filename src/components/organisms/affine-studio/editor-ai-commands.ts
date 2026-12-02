@@ -1,7 +1,7 @@
 /**
  * Command definitions adapted from Plate's AI menu (MIT, udecode/plate).
  * The interaction model is preserved; commands and prompts are mapped to
- * ShiRone Markdown and the editor's document-only safety boundary.
+ * Inkbloom Markdown and the editor's document-only safety boundary.
  */
 
 import Key from "@i18n/i18nKey";
@@ -57,7 +57,7 @@ export const languageOptions: readonly EditorAiLanguageOption[] = [
 ];
 
 const preserve =
-	"Preserve facts, links, image paths, code, math, frontmatter and every ShiRone Markdown directive. Never invent a syntax.";
+	"Preserve facts, links, image paths, code, math, frontmatter and every Inkbloom Markdown directive. Never invent a syntax.";
 
 export const editorAiCommands: readonly EditorAiCommand[] = [
 	{
@@ -150,7 +150,7 @@ export const editorAiCommands: readonly EditorAiCommand[] = [
 		applyMode: "replace",
 		icon: "code",
 		instruction:
-			"Fix malformed ShiRone Markdown using the authoritative syntax supplied by the system. Preserve prose and author intent. Return corrected Markdown only.",
+			"Fix malformed Inkbloom Markdown using the authoritative syntax supplied by the system. Preserve prose and author intent. Return corrected Markdown only.",
 	},
 	{
 		id: "continue",

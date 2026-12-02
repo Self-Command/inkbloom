@@ -16,10 +16,10 @@ const resolvedLang = config.lang === "auto" ? context.language : config.lang;
 
 const twikooStylus = `/* ==========================================================================
 	   Twikoo 最小化补丁（Minimal Patch）
-	   令牌规范：100% 消费 Shirone M3E 语义令牌，天然支持明暗模式自适应
+	   令牌规范：100% 消费 Inkbloom M3E 语义令牌，天然支持明暗模式自适应
 	   ========================================================================== */
 
-	.shirone-twikoo-wrapper
+	.inkbloom-twikoo-wrapper
 		/* 1. 基础变量映射到 M3E 令牌 */
 		--tk-color-primary: var(--primary)
 		--tk-color-text: var(--on-surface)
@@ -62,29 +62,29 @@ const twikooStylus = `/* =======================================================
 		.tk-comments-container .el-loading-spinner
 			display: none !important
 
-	.shirone-twikoo-wrapper .tk-comments
+	.inkbloom-twikoo-wrapper .tk-comments
 		color: var(--on-surface)
 
-	.shirone-twikoo-wrapper .tk-submit
+	.inkbloom-twikoo-wrapper .tk-submit
 		margin-top: 0
 
 		.tk-avatar
 			display: none !important
 
 	/* 评论内打开的回复框与上方的浏览器/系统行隔开；顶部主编辑区仍然贴齐 */
-	.shirone-twikoo-wrapper .tk-comment .tk-submit
+	.inkbloom-twikoo-wrapper .tk-comment .tk-submit
 		margin-top: var(--m3e-space-3, 0.75rem)
 
 	/* 2. 编辑区：正文优先，身份字段紧随其后 */
-	.shirone-twikoo-wrapper .tk-submit > .tk-row
+	.inkbloom-twikoo-wrapper .tk-submit > .tk-row
 		align-items: stretch
 
-	.shirone-twikoo-wrapper .tk-submit .tk-col
+	.inkbloom-twikoo-wrapper .tk-submit .tk-col
 		min-width: 0
 		flex-direction: column-reverse
 		gap: var(--m3e-space-3, 0.75rem)
 
-	.shirone-twikoo-wrapper .tk-submit .tk-input
+	.inkbloom-twikoo-wrapper .tk-submit .tk-input
 		flex: none
 
 		textarea
@@ -121,7 +121,7 @@ const twikooStylus = `/* =======================================================
 			font: var(--m3e-type-label-small)
 
 	/* 3. 身份输入组：显式网格覆盖 Element UI 的 table 布局 */
-	.shirone-twikoo-wrapper .tk-meta-input
+	.inkbloom-twikoo-wrapper .tk-meta-input
 		display: grid !important
 		grid-template-columns: repeat(3, minmax(0, 1fr))
 		gap: var(--m3e-space-3, 0.75rem)
@@ -188,11 +188,11 @@ const twikooStylus = `/* =======================================================
 					opacity: 0.7
 
 	@media (max-width: 767px)
-		.shirone-twikoo-wrapper .tk-meta-input
+		.inkbloom-twikoo-wrapper .tk-meta-input
 			grid-template-columns: minmax(0, 1fr)
 
 	/* 4. 操作按钮（发送/预览/取消） */
-	.shirone-twikoo-wrapper .tk-row.actions
+	.inkbloom-twikoo-wrapper .tk-row.actions
 		width: 100%
 		margin-left: 0 !important
 		margin-top: var(--m3e-space-3, 0.75rem) !important
@@ -244,7 +244,7 @@ const twikooStylus = `/* =======================================================
 		.el-button + .el-button
 			margin-left: var(--m3e-space-2, 0.5rem)
 
-	.shirone-twikoo-wrapper .tk-submit:has(.tk-input textarea:placeholder-shown)
+	.inkbloom-twikoo-wrapper .tk-submit:has(.tk-input textarea:placeholder-shown)
 		.tk-preview
 			display: none !important
 
@@ -274,7 +274,7 @@ const twikooStylus = `/* =======================================================
 				color: var(--primary)
 
 	/* 5. 评论区标题与动作图标 */
-	.shirone-twikoo-wrapper .tk-comments-title
+	.inkbloom-twikoo-wrapper .tk-comments-title
 		min-height: 2.5rem
 		margin-bottom: 0 !important
 		padding-top: var(--m3e-space-4, 1rem)
@@ -292,7 +292,7 @@ const twikooStylus = `/* =======================================================
 			gap: var(--m3e-space-2, 0.5rem)
 			margin-left: auto
 
-	.shirone-twikoo-wrapper .tk-comments-no
+	.inkbloom-twikoo-wrapper .tk-comments-no
 		min-height: 5rem
 		color: var(--on-surface-variant)
 
@@ -329,11 +329,11 @@ const twikooStylus = `/* =======================================================
 		font-size: 0.75rem
 
 	/* 浏览器/系统行：使用主题次要文字色与正文行高，文字不再溢出 Twikoo 的 1 倍行高 */
-	.shirone-twikoo-wrapper .tk-extras
+	.inkbloom-twikoo-wrapper .tk-extras
 		color: var(--on-surface-variant)
 		font: var(--m3e-type-body-medium)
 
-	.shirone-twikoo-wrapper .tk-extra-text
+	.inkbloom-twikoo-wrapper .tk-extra-text
 		line-height: inherit
 
 	.tk-meta
@@ -460,14 +460,14 @@ const twikooStylus = `/* =======================================================
 				background: var(--surface-container) !important
 
 	/* 13. 交互稳定性与管理面板 */
-	.shirone-twikoo-wrapper .tk-action-icon,
-	.shirone-twikoo-wrapper .tk-owo,
-	.shirone-twikoo-wrapper .tk-submit-action-icon,
-	.shirone-twikoo-wrapper .tk-cancel,
-	.shirone-twikoo-wrapper .tk-preview,
-	.shirone-twikoo-wrapper .tk-admin,
-	.shirone-twikoo-wrapper .tk-delete,
-	.shirone-twikoo-wrapper .tk-edit
+	.inkbloom-twikoo-wrapper .tk-action-icon,
+	.inkbloom-twikoo-wrapper .tk-owo,
+	.inkbloom-twikoo-wrapper .tk-submit-action-icon,
+	.inkbloom-twikoo-wrapper .tk-cancel,
+	.inkbloom-twikoo-wrapper .tk-preview,
+	.inkbloom-twikoo-wrapper .tk-admin,
+	.inkbloom-twikoo-wrapper .tk-delete,
+	.inkbloom-twikoo-wrapper .tk-edit
 		cursor: pointer
 		transition: background-color var(--m3e-duration-short) var(--m3e-easing-standard),
 		            color var(--m3e-duration-short) var(--m3e-easing-standard),
@@ -489,7 +489,7 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 ---
 
 <div
-	class="shirone-twikoo-wrapper relative min-h-[160px] w-full"
+	class="inkbloom-twikoo-wrapper relative min-h-[160px] w-full"
 	data-twikoo-env-id={config.envId}
 	data-twikoo-script-url={config.scriptUrl}
 	data-twikoo-path={context.path}
@@ -588,7 +588,7 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 					skeleton?.classList.add("hidden");
 				}
 			} catch (err) {
-				console.error("[Shirone Comments] Twikoo initialization failed:", err);
+				console.error("[Inkbloom Comments] Twikoo initialization failed:", err);
 				skeleton?.classList.add("hidden");
 				errorBox?.classList.remove("hidden");
 			}
@@ -612,7 +612,7 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 
 	function setupAllTwikoo() {
 		const wrappers = document.querySelectorAll<HTMLElement>(
-			".shirone-twikoo-wrapper",
+			".inkbloom-twikoo-wrapper",
 		);
 		wrappers.forEach(initTwikooInstance);
 	}

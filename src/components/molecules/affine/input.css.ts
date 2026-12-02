@@ -1,5 +1,5 @@
 /** Adapted from AFFiNE 92fa9106, packages/frontend/component/src/ui/input/style.css.ts; MIT. See LICENSE.affine.
- * Changes: removed application build flags/services; mapped theme to Shirone. */
+ * Changes: removed application build flags/services; mapped theme to Inkbloom. */
 
 import { style } from "@vanilla-extract/css";
 import { cssVar, cssVarV2 } from "./theme";

@@ -5,7 +5,7 @@
 
 ## 实施结果
 
-- 站点身份已切换为 `SpaceDo's Blog` / `Hua Luo Shen` / `blog.spacedo.org`。
+- 站点身份已切换为 `Inkbloom` / `Hua Luo Shen` / `blog.spacedo.org`。
 - 演示文章、动态、系列和演示片段已移出 `src/content`，作为 E2E 测试夹具
   保存在 `tests/fixtures/content`。
 - 首页、归档、分类、标签、关于保留；音乐、公告、友链、动态、番剧、相册、
@@ -17,7 +17,7 @@
 
 ## 目标
 
-清空当前 Shirone 演示内容，把站点改造成用户自己的博客。保留主题能力、CMS
+清空当前 Inkbloom 演示内容，把站点改造成用户自己的博客。保留主题能力、CMS
 写作台、Markdown/MDX 渲染、AI、历史和发布链路，但不保留演示文章、动态、系列、
 示例数据和示例品牌素材。
 
@@ -94,7 +94,7 @@ content/config/site.yaml + profile.yaml
 - `content/config/site.yaml`
   - `title`、`subtitle`、`site`、语言、时区。
   - `banner.src`：当前默认仍使用主题横幅。
-  - `banner.homeText`：当前默认包含 `Shirone` 和日文动漫文案，必须替换或关闭。
+  - `banner.homeText`：当前默认包含 `Inkbloom` 和日文动漫文案，必须替换或关闭。
   - `favicon`：当前指向 `/logo/icon.webp` 主题图标。
 - `content/config/profile.yaml`
   - `avatar`：当前是 `assets/images/demo-avatar.webp`。
@@ -106,7 +106,7 @@ content/config/site.yaml + profile.yaml
 
 - `src/config/navBarConfig.ts` 默认仍包含 Friends、Moments、Anime、Compass、
   Albums、Timeline、Projects、Devices、Games、Skills 以及指向
-  `LyraVoid/Shirone` 的 GitHub 入口。
+  `Self-Command/inkbloom` 的 GitHub 入口。
 - 当前没有 `content/config/nav-bar.yaml`；需要新增最小导航，例如：
   Home、Archive、Categories、Tags、About，以及确认要保留的栏目。
 - `src/config/sidebarConfig.ts` 默认启用 Profile、Music、Announcement、
@@ -159,7 +159,7 @@ content/config/site.yaml + profile.yaml
 - `src/components/organisms/affine-studio/repository.ts:214` 特判 `guide`
   排在最前；必须删除该特判。
 - `src/components/organisms/affine-studio/site-config-model.ts:388`
-  的 permalink 预览占位是 `shirone-guide`；改为个人博客示例。
+  的 permalink 预览占位是 `inkbloom-guide`；改为个人博客示例。
 - `src/components/organisms/affine-studio/syntax-catalog.ts` 的
   `mdx-showcase.mdx` 实现链接指向演示文章；需要替换为通用说明或删除展示链接。
 - `src/utils/project-images.ts` 的注释仍引用 `content/posts/guide`，只是文档

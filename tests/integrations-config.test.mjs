@@ -17,7 +17,7 @@ import {
  *
  * 共享模块只是把重复收敛到一处；如果收敛后的值本身是错的（比如尾斜杠配对
  * 写歪、图标集漏了一个），两份配置会**一致地**错下去，而
- * `shirones` 仓 `scripts/validate.mjs` 里的配置一致性检查只比形状、不比值，
+ * `inkbloom` 仓 `scripts/validate.mjs` 里的配置一致性检查只比形状、不比值，
  * 抓不到这类问题。所以值本身要在这里钉住。
  */
 describe("shared integrations config", () => {
@@ -143,7 +143,7 @@ describe("shared integrations config", () => {
 	});
 
 	it("matches the music bundle files both modes prune", () => {
-		assert.equal(MUSIC_SIDEBAR_VIRTUAL_ID, "virtual:shirone-music-sidebar");
+		assert.equal(MUSIC_SIDEBAR_VIRTUAL_ID, "virtual:inkbloom-music-sidebar");
 		assert.equal(isMusicBundleFile("MusicSidebarClient.js"), true);
 		assert.equal(isMusicBundleFile("_astro/music.abc123.js"), true);
 		assert.equal(isMusicBundleFile("chunks/music.def456.js"), true);

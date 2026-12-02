@@ -756,7 +756,7 @@ async function uploadEditorImage(view: EditorView, file: File): Promise<void> {
 		const preferred =
 			typeof localStorage === "undefined"
 				? null
-				: localStorage.getItem("shirone:editor-upload-album");
+				: localStorage.getItem("inkbloom:editor-upload-album");
 		albumId =
 			targets.find(
 				(target) =>
@@ -774,7 +774,7 @@ async function uploadEditorImage(view: EditorView, file: File): Promise<void> {
 		return;
 	}
 
-	const token = `shirone-upload-${crypto.randomUUID()}`;
+	const token = `inkbloom-upload-${crypto.randomUUID()}`;
 	const placeholder = `<!-- ${token} -->`;
 	const insertion = view.state.selection.main;
 	view.dispatch({

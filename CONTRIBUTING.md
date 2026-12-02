@@ -1,6 +1,6 @@
-# Contributing to Shirone
+# Contributing to Inkbloom
 
-Thank you for your interest in Shirone. Contributions of all sizes are welcome, including bug reports, documentation improvements, translations, accessibility fixes, performance work, and new features that benefit the theme as a whole.
+Thank you for your interest in Inkbloom. Contributions of all sizes are welcome, including bug reports, documentation improvements, translations, accessibility fixes, performance work, and new features that benefit the theme as a whole.
 
 ## Ways to Contribute
 
@@ -8,7 +8,7 @@ Thank you for your interest in Shirone. Contributions of all sizes are welcome, 
 - Improve documentation or translations.
 - Fix accessibility, responsive layout, or browser compatibility issues.
 - Add tests for existing behavior.
-- Propose a feature that fits Shirone's direction as an expressive, content-focused blog theme.
+- Propose a feature that fits Inkbloom's direction as an expressive, content-focused blog theme.
 
 If you are planning a large feature, visual redesign, breaking configuration change, new dependency, or third-party integration, please open an issue or discussion first. This gives maintainers and contributors a chance to agree on the direction before implementation begins.
 
@@ -19,8 +19,8 @@ Changes that only replace the demo profile, posts, links, or artwork for one per
 You will need Node.js 26.13.0 or newer and pnpm 11.x. The repository currently pins `pnpm@11.28.2`.
 
 ```bash
-git clone https://github.com/<your-name>/Shirone.git
-cd Shirone
+git clone https://github.com/<your-name>/Inkbloom.git
+cd Inkbloom
 corepack enable
 pnpm install --frozen-lockfile
 pnpm dev
@@ -32,11 +32,11 @@ On Windows PowerShell, use `pnpm.cmd` and `npx.cmd` if the script execution poli
 
 ## Project Guidelines
 
-Please keep changes focused and follow the patterns already used in the surrounding code. The following guidelines cover the parts of Shirone that most often affect contributions.
+Please keep changes focused and follow the patterns already used in the surrounding code. The following guidelines cover the parts of Inkbloom that most often affect contributions.
 
 ### Components and data
 
-Shirone uses an atomic component structure:
+Inkbloom uses an atomic component structure:
 
 ```text
 atoms -> molecules -> organisms -> layouts -> pages
@@ -52,7 +52,7 @@ See [`docs/atomic-structure.md`](./docs/atomic-structure.md) and [`rules/compone
 
 Static content should remain useful without client-side JavaScript. Hydrate an Astro component only when its interaction requires browser code, and render every icon through `atoms/display/Icon.svelte`, which emits server-side SVG from a build-time tree-shaken collection — including on pure SSR paths, so no hydration island is needed for an icon.
 
-Shirone uses Swup for in-site navigation. Elements outside `#swup-container` remain mounted between pages, so route-dependent behavior must work both on a direct page load and after client navigation.
+Inkbloom uses Swup for in-site navigation. Elements outside `#swup-container` remain mounted between pages, so route-dependent behavior must work both on a direct page load and after client navigation.
 
 When editing Svelte components, follow the syntax already used by that file and do not mix runes with legacy reactive syntax. Stylus selectors should also follow the existing structure to avoid accidental selector concatenation.
 

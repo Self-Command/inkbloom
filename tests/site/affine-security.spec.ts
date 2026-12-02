@@ -28,8 +28,8 @@ test.describe("authoring security boundaries", () => {
 		const payload = [
 			"# Security boundary",
 			"",
-			"<script>parent.__shironePreviewEscaped = true;</script>",
-			'<img src="x" onerror="parent.__shironeImageEscaped = true">',
+			"<script>parent.__inkbloomPreviewEscaped = true;</script>",
+			'<img src="x" onerror="parent.__inkbloomImageEscaped = true">',
 		].join("\n");
 		await page.goto("/studio/write/?new=1", {
 			waitUntil: "domcontentloaded",
@@ -47,8 +47,8 @@ test.describe("authoring security boundaries", () => {
 				}),
 			});
 			const { html } = (await response.json()) as { html: string };
-			window.__shironePreviewEscaped = false;
-			window.__shironeImageEscaped = false;
+			window.__inkbloomPreviewEscaped = false;
+			window.__inkbloomImageEscaped = false;
 			const frame = document.createElement("iframe");
 			frame.id = "security-preview";
 			frame.sandbox = "allow-scripts allow-same-origin";
@@ -60,8 +60,8 @@ test.describe("authoring security boundaries", () => {
 				status: response.status,
 				hasCsp: html.includes('http-equiv="Content-Security-Policy"'),
 				hasNonce: Boolean(nonce),
-				scriptRan: window.__shironePreviewEscaped,
-				imageRan: window.__shironeImageEscaped,
+				scriptRan: window.__inkbloomPreviewEscaped,
+				imageRan: window.__inkbloomImageEscaped,
 			};
 		}, payload);
 		expect(result).toEqual({
@@ -122,7 +122,7 @@ test.describe("authoring security boundaries", () => {
 
 declare global {
 	interface Window {
-		__shironePreviewEscaped: boolean;
-		__shironeImageEscaped: boolean;
+		__inkbloomPreviewEscaped: boolean;
+		__inkbloomImageEscaped: boolean;
 	}
 }

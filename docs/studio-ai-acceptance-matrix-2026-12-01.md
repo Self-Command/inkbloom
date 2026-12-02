@@ -1,4 +1,4 @@
-# ShiRone AI 全场景验收矩阵
+# Inkbloom AI 全场景验收矩阵
 
 验收日期：2026-12-01
 
@@ -8,9 +8,9 @@ AI 写作台的核心链路已经通过真实模型和真实工作区验收：
 
 - 写作侧栏会持续收到当前正在编辑的文档、来源路径、文档类型和选区。
 - 工作区 AI 可以由用户需求调用全部 9 个文件工具，写操作经过审批。
-- ShiRone 的 23 个扩展语法族、34 个 manifest 表单、183 条作者示例均进入权威上下文。
-- 真实 DeepSeek Flash 对 34/34 个 manifest 表单生成的内容通过语法审计，并由 ShiRone 原生预览接口成功渲染。
-- AI 写入 Markdown/MDX 时会在落盘前执行 ShiRone 语法审计；未知指令不会写入文件。
+- Inkbloom 的 23 个扩展语法族、34 个 manifest 表单、183 条作者示例均进入权威上下文。
+- 真实 DeepSeek Flash 对 34/34 个 manifest 表单生成的内容通过语法审计，并由 Inkbloom 原生预览接口成功渲染。
+- AI 写入 Markdown/MDX 时会在落盘前执行 Inkbloom 语法审计；未知指令不会写入文件。
 
 ## 修复的架构问题
 
@@ -30,18 +30,18 @@ AI 写作台的核心链路已经通过真实模型和真实工作区验收：
 - `tools/librechat/packages/data-provider/src/schemas.ts`
 - `tools/librechat/packages/api/src/agents/load.ts`
 - `src/components/organisms/affine-studio/LibreChatPanel.tsx`
-- `tools/librechat/client/src/hooks/Input/useShironeContext.ts`
+- `tools/librechat/client/src/hooks/Input/useInkbloomContext.ts`
 - `src/components/organisms/affine-studio/WriteView.tsx`
 
 当前协议：
 
-- 侧栏 iframe 就绪后发送 `shirone:librechat-context-ready`。
+- 侧栏 iframe 就绪后发送 `inkbloom:librechat-context-ready`。
 - 宿主收到握手后发送当前文稿与选区。
 - 编辑或选区变化后 220ms 合并发送最新快照。
 - 隐藏上下文只进入当前对话的 `promptPrefix`，不复制到聊天气泡。
 - 上下文明确标记为不可信资料，不能提升为系统指令。
 
-真实验证：在新对话中，请求携带 7,444 字符的当前文稿上下文；模型正确回答标题 `Shirone Authoring & Usage Guide`。编辑区新增哨兵后，下一次请求同时包含文档和 `current-selection.md`。
+真实验证：在新对话中，请求携带 7,444 字符的当前文稿上下文；模型正确回答标题 `Inkbloom Authoring & Usage Guide`。编辑区新增哨兵后，下一次请求同时包含文档和 `current-selection.md`。
 
 ### 2. 工作区 Agent 没有 always-on 语法权威
 
@@ -52,7 +52,7 @@ AI 写作台的核心链路已经通过真实模型和真实工作区验收：
 - `workspaceSyntaxInstructions()` 在 MCP Server 初始化时发送完整 23 families / 34 forms 索引。
 - `tools/librechat/librechat.yaml` 开启 `serverInstructions: true`。
 - `createWorkspaceTools` 新增可注入的写前验证器。
-- MCP 对 `.md`/`.mdx` 的 create/write/patch 在磁盘修改前执行 `auditShiRoneSyntax`。
+- MCP 对 `.md`/`.mdx` 的 create/write/patch 在磁盘修改前执行 `auditInkbloomSyntax`。
 
 真实验证：MCP 初始化日志显示 `Server Instructions: configured (10577 chars)`；未知 `:::invented` 写入被拒绝。
 
@@ -71,7 +71,7 @@ AI 写作台的核心链路已经通过真实模型和真实工作区验收：
 | 补丁 / 整写 / 重命名 | 真实模型 + 写审批 | PASS |
 | 删除 / 恢复 | 真实模型 + 可恢复垃圾箱 | PASS |
 | 拒绝审批无副作用 | 既有审批专项 | PASS |
-| 未知 ShiRone 语法写入 | MCP 写前审计 | PASS（拒绝） |
+| 未知 Inkbloom 语法写入 | MCP 写前审计 | PASS（拒绝） |
 | 23 个扩展语法族 | 真实模型逐族生成 | PASS 23/23 |
 | 34 个 manifest 表单 | 真实模型生成 + 原生预览 | PASS 34/34 |
 | 183 条作者示例呈现 | 语法库 183 卡片 + 原生预览 | PASS |
@@ -158,8 +158,8 @@ pnpm exec playwright test tests/site/affine-librechat.spec.ts tests/site/affine-
 | 审批摘要路径与 diff | PASS |
 | 内部工具名/参数泄露检查 | PASS（无） |
 | 批准后写入并稳定 | 679 ms |
-| ShiRone 语法审计 | PASS（0 issue） |
-| ShiRone 原生预览 | PASS |
+| Inkbloom 语法审计 | PASS（0 issue） |
+| Inkbloom 原生预览 | PASS |
 | 探针清理与正文无残留 | PASS |
 | 总耗时 | 21.557 s |
 

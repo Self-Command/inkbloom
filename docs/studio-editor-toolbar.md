@@ -1,7 +1,7 @@
 # 写作台编辑器工具栏与 AI
 
-ShiRone 继续使用 CodeMirror 6 作为源码编辑器。没有切换到 TipTap/ProseMirror
-富文本模型，因为 ShiRone 的 183 条 Markdown/MDX 扩展、frontmatter、MDX JSX、
+Inkbloom 继续使用 CodeMirror 6 作为源码编辑器。没有切换到 TipTap/ProseMirror
+富文本模型，因为 Inkbloom 的 183 条 Markdown/MDX 扩展、frontmatter、MDX JSX、
 指令和原生 Astro 预览都必须保持原始源码语义。
 
 ## 设计调研
@@ -13,7 +13,7 @@ ShiRone 继续使用 CodeMirror 6 作为源码编辑器。没有切换到 TipTap
 - 许可证：Apache-2.0
 - 保留：`Toolbar` / `ToolbarRight` / `MenuBase` / `HookCenter` 的紧凑图标栏、
   下拉菜单、搜索面板、分组、hover/active、快捷键和“更多”交互
-- 不引入：Cherry 编辑器内核、Lute、Cherry 预览器或不可被 ShiRone 渲染的私有语法
+- 不引入：Cherry 编辑器内核、Lute、Cherry 预览器或不可被 Inkbloom 渲染的私有语法
 - 适配声明：`src/components/organisms/affine-studio/donors/cherry-markdown/`
 
 候选比较：
@@ -35,9 +35,9 @@ ShiRone 继续使用 CodeMirror 6 作为源码编辑器。没有切换到 TipTap
 - 引用、无序列表、有序列表、任务列表；
 - 插入菜单：链接、媒体库、视频、音频、6×6 表格选择器、代码块语言网格、
   脚注、分隔线、提示块、折叠面板、选项组、步骤流、字段卡片、Mermaid 和
-  ShiRone 语法手册；
+  Inkbloom 语法手册；
 - `全部语法（实时目录数量）` 命令面板从 `syntaxCatalog` 直接生成，支持中文搜索和完整插入；
-- 媒体库与 ShiRone 语法手册各自还有工具栏一键入口；
+- 媒体库与 Inkbloom 语法手册各自还有工具栏一键入口；
 - 查找/替换和编辑器 AI 保持为独立工具，不在主工具栏常驻输入表单。
 
 所有按钮只插入或切换 Markdown 源码。链接直接插入可编辑占位文本，表格用
@@ -87,11 +87,11 @@ ShiRone 继续使用 CodeMirror 6 作为源码编辑器。没有切换到 TipTap
 - 语气和翻译使用二级命令列表。
 
 命令包括润色、修正语法与拼写、改写、简化语言、继续写、总结、翻译、精简、
-扩写、生成大纲、解释正文、编辑点评、添加少量表情、调整语气、修复 ShiRone
+扩写、生成大纲、解释正文、编辑点评、添加少量表情、调整语气、修复 Inkbloom
 语法和自定义指令。语气可选专业、亲切、自信、生动、学术和简洁。
 
 AI 建议支持真实 SSE 流式生成、停止、重试、复制、插入、替换和放弃。结果可在
-ShiRone 原生渲染预览、逐行 diff 和 Markdown 源文之间切换；文档在请求后发生
+Inkbloom 原生渲染预览、逐行 diff 和 Markdown 源文之间切换；文档在请求后发生
 变化时禁止应用旧结果。编辑器 AI 不携带 Workspace 文件工具。
 
 语法上下文采用 always index + auto-attached + retrieved + output guard 四层，
@@ -100,7 +100,7 @@ ShiRone 原生渲染预览、逐行 diff 和 Markdown 源文之间切换；文�
 ## 主题
 
 工具栏、下拉、插入网格、语言网格、表格选择器、搜索、选区 Bubble 和 diff 只使用
-ShiRone/AFFiNE 语义变量：
+Inkbloom/AFFiNE 语义变量：
 `--surface`、`--on-surface`、`--primary`、`--primary-container`、
 `--outline-variant`、`--m3e-elevation-*`、`--m3e-type-*` 以及站点字体。
 明暗主题切换时不维护第二套调色板。

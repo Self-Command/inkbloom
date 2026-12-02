@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "postList configuration override",
-  "description": "Shirone postList config schema generated from @/types/postListConfig.PostListConfig",
+  "description": "Inkbloom postList config schema generated from @/types/postListConfig.PostListConfig",
   "type": "object",
   "properties": {
     "pageSize": {

@@ -1,3 +1,3 @@
-declare module "@shirone/iconify-offline-functions" {
+declare module "@inkbloom/iconify-offline-functions" {
 	export function addCollection(collection: unknown): void;
 }

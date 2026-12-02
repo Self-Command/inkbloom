@@ -36,7 +36,7 @@ test.describe("Markdown interactive code trees", () => {
 		await expect(firstTree).toHaveClass(/\bnot-prose\b/);
 		await expect(firstTree).toHaveAttribute(
 			"aria-label",
-			"Shirone Component Demo",
+			"Inkbloom Component Demo",
 		);
 
 		const treeRoot = firstTree.locator(".m3-code-tree__tree-root");

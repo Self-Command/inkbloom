@@ -1,6 +1,6 @@
 # Markdown 插件顺序规范
 
-本规范约束 Shirone 的 Markdown 处理链顺序，适用于 `src/utils/markdown-processor.mjs` 中的 `siteRemarkPlugins`、`siteRehypePlugins`，以及所有会读取或写入 Markdown AST、HAST 和 `remarkPluginFrontmatter` 的插件。
+本规范约束 Inkbloom 的 Markdown 处理链顺序，适用于 `src/utils/markdown-processor.mjs` 中的 `siteRemarkPlugins`、`siteRehypePlugins`，以及所有会读取或写入 Markdown AST、HAST 和 `remarkPluginFrontmatter` 的插件。
 
 语法字段和样式包归属以 [`markdown-syntax-manifest.md`](./markdown-syntax-manifest.md) 为准，按需资源生命周期以 [`markdown-on-demand-loading.md`](./markdown-on-demand-loading.md) 为准。
 
@@ -45,7 +45,7 @@
 
 ### 2.3 脚本插件的插入点
 
-`shirones/scripts/` 里的脚本可以向本链登记 remark 插件（见 [`plugin-scripts.md`](./plugin-scripts.md)）。它们不写进 `siteRemarkPlugins`，而是由 `extendMarkdownPlugins()` 在构造处理器时插入两个固定位置：
+`inkbloom/scripts/` 里的脚本可以向本链登记 remark 插件（见 [`plugin-scripts.md`](./plugin-scripts.md)）。它们不写进 `siteRemarkPlugins`，而是由 `extendMarkdownPlugins()` 在构造处理器时插入两个固定位置：
 
 | 插入点 | 位置 | 理由 |
 | --- | --- | --- |

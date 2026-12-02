@@ -3,7 +3,7 @@
  * (Apache-2.0, commit 4155c2a00e9033e5904bce2c081274de935fffd9).
  *
  * Cherry's toolbar information architecture, button geometry, dropdown,
- * searcher and bubble/float principles are retained. ShiRone supplies the
+ * searcher and bubble/float principles are retained. Inkbloom supplies the
  * CodeMirror command layer, the complete authoring catalog and M3 theme
  * tokens. No Cherry editor kernel or renderer is used here.
  */
@@ -835,7 +835,7 @@ export function MarkdownToolbar({
 								</button>
 							</div>
 							<div className="cherry-dropdown-group">
-								<span>ShiRone</span>
+								<span>Inkbloom</span>
 								<button
 									type="button"
 									role="menuitem"
@@ -1244,12 +1244,12 @@ export function MarkdownToolbar({
 						className="as-cherry-palette"
 						role="dialog"
 						aria-modal="true"
-						aria-label="全部 ShiRone 语法"
+						aria-label="全部 Inkbloom 语法"
 						data-testid="as-toolbar-syntax-palette"
 					>
 						<header>
 							<div>
-								<strong>全部 ShiRone 语法</strong>
+								<strong>全部 Inkbloom 语法</strong>
 								<span>
 									{filteredSyntax.length} / {syntaxCatalog.length}
 								</span>
@@ -1265,7 +1265,7 @@ export function MarkdownToolbar({
 							className="as-cherry-palette-input"
 							value={query}
 							placeholder="搜索语法、中文说明或 ID"
-							aria-label="搜索 ShiRone 语法"
+							aria-label="搜索 Inkbloom 语法"
 							spellCheck={false}
 							onChange={(event) => {
 								setQuery(event.target.value);

@@ -1,6 +1,6 @@
 /**
  * 游戏展示页配置类型定义。
- * 遵循 Shirone 配置契约：配置放在 src/config/gamesConfig.ts，
+ * 遵循 Inkbloom 配置契约：配置放在 src/config/gamesConfig.ts，
  * 数据放在 src/data/games.ts，类型放在本文件；页面总开关关闭时 /games/ 重定向 404 且导航隐藏。
  *
  * 与设备/番剧页的区别：游戏封面是横屏的（胶囊图），卡片以横向封面为主视觉，

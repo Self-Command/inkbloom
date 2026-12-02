@@ -88,7 +88,7 @@ const options = {
 	apply: args.includes("--yes") && !args.includes("--dry-run"),
 	force: args.includes("--force"),
 	help: args.includes("--help") || args.includes("-h"),
-	out: "../shirone-content",
+	out: "../inkbloom-content",
 };
 
 if (options.help) {
@@ -98,7 +98,7 @@ if (options.help) {
 			"",
 			"  (no args)/--dry-run  Dry-run mode: print plan without modifying any files",
 			"  --yes                Execute migration (--dry-run takes precedence)",
-			"  --out <dir>          Specify export destination directory (default: ../shirone-content)",
+			"  --out <dir>          Specify export destination directory (default: ../inkbloom-content)",
 			"  --force              Force export (allow non-empty directory or dirty working tree)",
 		].join("\n"),
 	);
@@ -278,9 +278,9 @@ function writeStarterFiles(outAbsolute, plan) {
 	writeFileSync(
 		join(outAbsolute, "README.md"),
 		[
-			"# Shirone Content",
+			"# Inkbloom Content",
 			"",
-			"这是 Shirone 站点的内容仓库，只保存文章、说说、页面数据实体、站点配置和用户图片。",
+			"这是 Inkbloom 站点的内容仓库，只保存文章、说说、页面数据实体、站点配置和用户图片。",
 			"主题实现、依赖、构建与部署由代码仓库负责。",
 			"",
 			"## 目录边界",
@@ -347,7 +347,7 @@ function writeStarterFiles(outAbsolute, plan) {
 			'      - "data/**"',
 			'      - "assets/**"',
 			'      - "public/**"',
-			'      - "shirone.content.json"',
+			'      - "inkbloom.content.json"',
 			"  workflow_dispatch: {}",
 			"",
 			"concurrency:",
@@ -496,7 +496,7 @@ function main() {
 	log(
 		"  3. In code repository, copy .github/workflows/deploy.yml.example to deploy.yml and fill in deployment steps",
 	);
-	log("  4. In code repository, commit .gitignore, shirone.content.json, and index changes");
+	log("  4. In code repository, commit .gitignore, inkbloom.content.json, and index changes");
 }
 
 try {

@@ -418,7 +418,7 @@ export function createSvelteMarkWorkspaceExtensions(
 				options.onFormatState?.(readEditorFormatState(update.state));
 		}),
 		EditorView.contentAttributes.of({
-			"data-shi-rone-document": options.documentId,
+			"data-inkbloom-document": options.documentId,
 		}),
 	];
 }

@@ -1,4 +1,4 @@
-# ShiRone Studio UI/UX 设计规格独立审查（最终复审 v3）
+# Inkbloom Studio UI/UX 设计规格独立审查（最终复审 v3）
 
 复审日期：2026-11-30
 复审对象：`docs/studio-ui-ux-design-spec-2026-11-30.md`（规格 v3）

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "contextMenu configuration override",
-  "description": "Shirone contextMenu config schema generated from @/types/contextMenuConfig.ContextMenuConfig",
+  "description": "Inkbloom contextMenu config schema generated from @/types/contextMenuConfig.ContextMenuConfig",
   "type": "object",
   "properties": {
     "enable": {

@@ -12,7 +12,7 @@ import path from "node:path";
  * 若用「机器本地日期 + 固定偏移」，机器时区与站点时区不在同一天时
  * （例如 UTC 机器在 16:00–24:00 之间，此时站点时区已是次日）就会写出必然失败的文章。
  *
- * 优先级：`SHIRONE_TZ` 环境变量 → 内容仓覆盖层 → `src/config/siteConfig.ts` → 机器时区。
+ * 优先级：`INKBLOOM_TZ` 环境变量 → 内容仓覆盖层 → `src/config/siteConfig.ts` → 机器时区。
  */
 const SITE_TIME_ZONE_FILES = [
 	// 内容分离模式：由内容仓 config/site.yaml 生成，site 领域下可能有 timeZone
@@ -33,7 +33,7 @@ function readTimeZoneLiteral(file, { onlySiteDomain = false } = {}) {
 }
 
 function resolveSiteTimeZone() {
-	const override = process.env.SHIRONE_TZ?.trim();
+	const override = process.env.INKBLOOM_TZ?.trim();
 	if (override) return override;
 	for (const [index, file] of SITE_TIME_ZONE_FILES.entries()) {
 		const literal = readTimeZoneLiteral(file, { onlySiteDomain: index === 0 });
@@ -106,7 +106,7 @@ try {
 	zonedNow = getZonedNow(timeZone);
 } catch {
 	console.error(
-		`Error: invalid time zone "${timeZone}" (fix siteConfig.timeZone or set SHIRONE_TZ)`,
+		`Error: invalid time zone "${timeZone}" (fix siteConfig.timeZone or set INKBLOOM_TZ)`,
 	);
 	process.exit(1);
 }

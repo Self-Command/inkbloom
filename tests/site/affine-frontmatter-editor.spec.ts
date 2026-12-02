@@ -43,11 +43,11 @@ test("date, link, image, rename, delete, reorder and secret boundaries stay in-p
 		.fill("2026-12-12");
 	await page
 		.locator('[data-property-key="website"] textarea')
-		.fill("https://shirone.dev");
+		.fill("https://inkbloom.dev");
 	await page.locator('[data-property-key="website"] textarea').blur();
 	await expect(
 		page.locator('[data-property-key="website"] textarea'),
-	).toHaveValue("https://shirone.dev");
+	).toHaveValue("https://inkbloom.dev");
 	await page
 		.locator('[data-property-key="image"] input[type="url"]')
 		.fill("./cover.webp");
@@ -88,7 +88,7 @@ test("date, link, image, rename, delete, reorder and secret boundaries stay in-p
 	const source = await page.evaluate(
 		(id) =>
 			JSON.parse(
-				localStorage.getItem(`shirone.affine.document.v1.${id}`) ?? "null",
+				localStorage.getItem(`inkbloom.affine.document.v1.${id}`) ?? "null",
 			),
 		new URL(page.url()).searchParams.get("draft"),
 	);

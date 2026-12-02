@@ -1,4 +1,4 @@
-# ShiRone Git 发布闭环
+# Inkbloom Git 发布闭环
 
 实现快照：2026-11-30。此功能只在本地开发服务器注册，生产构建不包含发布路由。
 
@@ -67,7 +67,7 @@
 - upstream 缺失时显式确认设置；
 - 提交/推送结果和错误提示。
 
-样式实现：`publish-panel.css`，只消费 ShiRone AFFiNE 语义 token。
+样式实现：`publish-panel.css`，只消费 Inkbloom AFFiNE 语义 token。
 
 ## 验证
 
@@ -97,7 +97,7 @@ pnpm.cmd astro check
 
 1. 从 `main` 的 `971ddd4` 创建 `test/studio-publish-smoke-20261130`；
 2. 创建空提交 `17817ac`，不包含工作区未提交改动；
-3. 推送到 `https://github.com/Self-Command/Shirone.git`；
+3. 推送到 `https://github.com/Self-Command/inkbloom.git`；
 4. 用 `git ls-remote` 确认远端 SHA 与本地完全一致；
 5. 删除远端临时分支，切回 `main` 并删除本地临时分支；
 6. 确认 `main` 仍为 `971ddd4`，工作区改动仍在。

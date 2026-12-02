@@ -94,7 +94,7 @@ test.describe("Structured data workspace", () => {
 		await expect(page.locator('[data-field="source"]')).toBeVisible();
 	});
 
-	test("fits the mobile viewport and follows the ShiRone dark theme", async ({
+	test("fits the mobile viewport and follows the Inkbloom dark theme", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });

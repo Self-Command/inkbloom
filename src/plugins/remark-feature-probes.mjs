@@ -23,7 +23,7 @@ function getDirectiveLabel(children = []) {
 export function remarkFeatureProbes() {
 	return (tree, { data }) => {
 		const syntaxes = new Set();
-		if (tree.data?.shironeIncludes) syntaxes.add("include");
+		if (tree.data?.inkbloomIncludes) syntaxes.add("include");
 
 		visit(tree, (node, index, parent) => {
 			if (node.type === "math" || node.type === "inlineMath") {

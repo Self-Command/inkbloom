@@ -106,7 +106,7 @@ function assertAllowedKeys(
 	path: string,
 ): void {
 	// The allowlist documents fields with first-class editors. It is deliberately
-	// not a write allowlist: ShiRone upgrades may add fields before Studio ships a
+	// not a write allowlist: Inkbloom upgrades may add fields before Studio ships a
 	// matching control, and silently rejecting those fields would make the CMS
 	// version-coupled. Unknown JSON/YAML values remain safe because they are
 	// checked structurally below and patched through the YAML document API.
@@ -1814,7 +1814,7 @@ function arrayEntryIdentity(value: unknown): string | null {
  * Array patches represent the user-visible ordered list, not the complete YAML
  * payload. Match existing object entries by stable identity (or index when no
  * identity exists) and merge known fields into them so fields introduced by a
- * newer ShiRone release are not deleted just because this Studio version has
+ * newer Inkbloom release are not deleted just because this Studio version has
  * not exposed them yet.
  */
 function mergeArrayPatch(
@@ -1862,7 +1862,7 @@ function mergeObjectPatch(
 }
 
 async function contentRootFor(projectRoot: string): Promise<string> {
-	const configured = process.env.SHIRONE_CONTENT_ROOT?.trim();
+	const configured = process.env.INKBLOOM_CONTENT_ROOT?.trim();
 	if (configured)
 		return isAbsolute(configured)
 			? configured
@@ -2063,7 +2063,7 @@ export function createStudioSiteConfig(
 		const definition = siteConfigDomainDefinition(input.domain);
 		let candidate = document.toString({ lineWidth: 0 });
 		if (!existed)
-			candidate = `# ${definition.label.zh_CN} —— 由 Shirone 写作台维护\n${candidate}`;
+			candidate = `# ${definition.label.zh_CN} —— 由 Inkbloom 写作台维护\n${candidate}`;
 		if (!candidate.endsWith("\n")) candidate += "\n";
 		const check = parseDocument(candidate).toJS();
 		if (!isRecord(check)) fail("写回后的配置顶层必须是映射");

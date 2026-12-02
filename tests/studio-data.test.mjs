@@ -16,7 +16,7 @@ import {
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-studio-data-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-studio-data-"));
 	for (const definition of studioDataModules) {
 		const destination = join(root, ...definition.sourcePath.split("/"));
 		await mkdir(dirname(destination), { recursive: true });
@@ -32,7 +32,7 @@ async function fixture() {
 	return root;
 }
 
-test("data service loads every fixed Shirone data module with fields and hashes", async () => {
+test("data service loads every fixed Inkbloom data module with fields and hashes", async () => {
 	const root = await fixture();
 	const modules = await createStudioData(root).load();
 	assert.deepEqual(
@@ -62,7 +62,7 @@ test("AST write changes only the data initializer and preserves imports, types a
 		"utf8",
 	);
 	const nextItems = structuredClone(projects.items);
-	nextItems[0].title = "Shirone Studio";
+	nextItems[0].title = "Inkbloom Studio";
 	const result = await service.write({
 		id: "projects",
 		items: nextItems,
@@ -72,13 +72,13 @@ test("AST write changes only the data initializer and preserves imports, types a
 		join(root, "src", "data", "projects.ts"),
 		"utf8",
 	);
-	assert.equal(result.items[0].title, "Shirone Studio");
+	assert.equal(result.items[0].title, "Inkbloom Studio");
 	assert.match(after, /import type \{ ProjectItem \}/);
 	assert.match(after, /export function getProjectsList\(\): ProjectItem\[\]/);
 	assert.match(after, /项目页数据源（纯内容）/);
 	const marker = "export const projectsData: ProjectItem[] = ";
 	assert.equal(after.slice(0, after.indexOf(marker)), original.slice(0, original.indexOf(marker)));
-	assert.match(after, /"title": "Shirone Studio"/);
+	assert.match(after, /"title": "Inkbloom Studio"/);
 	assert.notEqual(result.hash, projects.hash);
 });
 
@@ -217,7 +217,7 @@ test("hash conflicts, unknown modules and prototype keys are rejected", async ()
 	);
 });
 
-test("unknown fields survive a round trip so future ShiRone schema additions are not destroyed", async () => {
+test("unknown fields survive a round trip so future Inkbloom schema additions are not destroyed", async () => {
 	const root = await fixture();
 	const service = createStudioData(root);
 	const skills = (await service.load()).find(

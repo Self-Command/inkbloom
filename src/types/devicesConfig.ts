@@ -1,6 +1,6 @@
 /**
  * 设备展示页配置类型定义。
- * 遵循 Shirone 配置契约：配置放在 src/config/devicesConfig.ts，
+ * 遵循 Inkbloom 配置契约：配置放在 src/config/devicesConfig.ts，
  * 数据放在 src/data/devices.ts，类型放在本文件；页面总开关关闭时 /devices/ 重定向 404 且导航隐藏。
  */
 

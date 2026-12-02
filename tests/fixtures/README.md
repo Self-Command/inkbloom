@@ -6,7 +6,7 @@ These files are mounted only while Playwright is running.
 - `user-config.ts` replaces `src/user/user-config.ts` with empty overrides so
   tests use the theme defaults rather than production personalization.
 - `public/` is merged into a temporary public root and exposed through
-  `SHIRONE_PUBLIC_ROOT`.
+  `INKBLOOM_PUBLIC_ROOT`.
 
 The real site never reads this directory. The teardown restores production
 content even when the dev server is killed unexpectedly.

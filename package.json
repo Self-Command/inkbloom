@@ -1,27 +1,27 @@
 {
-	"name": "shirone",
+	"name": "inkbloom",
 	"type": "module",
 	"version": "2.0.0",
-	"description": "An expressive, anime-inspired blog theme built on Material 3 Expressive, Astro 7, and Svelte 5",
+	"description": "Inkbloom — a personal blog and writing studio built with Astro, Svelte, and Material 3 Expressive",
 	"license": "MIT",
-	"author": "matsuzaka-yuki",
-	"homepage": "https://shirone.mysqil.com/",
+	"author": "Hua Luo Shen",
+	"homepage": "https://blog.spacedo.org/",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/LyraVoid/Shirone.git"
+		"url": "https://github.com/Self-Command/inkbloom.git"
 	},
 	"bugs": {
-		"url": "https://github.com/LyraVoid/Shirone/issues"
+		"url": "https://github.com/Self-Command/inkbloom/issues"
 	},
 	"keywords": [
 		"astro",
-		"astro-theme",
-		"blog-theme",
+		"personal-blog",
+		"writing-studio",
+		"cms",
+		"markdown",
 		"material-design-3",
-		"material-3-expressive",
-		"m3e",
-		"svelte-5",
-		"tailwindcss-4"
+		"svelte",
+		"tailwindcss"
 	],
 	"scripts": {
 		"dev": "node scripts/studio/generate-authoring-index.mjs && node scripts/content/sync.mjs && node scripts/studio/dev.mjs",

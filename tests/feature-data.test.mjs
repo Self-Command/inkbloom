@@ -31,7 +31,7 @@ describe("Feature Data & Resolver Tests", () => {
 			disabledKeys: ["folkpatch"],
 		};
 		const resolved = resolveProjectsData(config);
-		assert.ok(resolved.some((p) => p.key === "shirone"));
+		assert.ok(resolved.some((p) => p.key === "inkbloom"));
 		assert.ok(resolved.some((p) => p.key === "kernelpatch"));
 		assert.ok(!resolved.some((p) => p.key === "folkpatch"));
 	});

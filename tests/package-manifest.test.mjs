@@ -12,7 +12,7 @@ const SCRIPT = fileURLToPath(
 
 /** Runs the check in a throwaway theme root: it reads package.json and src/ from the cwd. */
 function checkManifest(sources, extraDependencies = {}) {
-	const root = mkdtempSync(join(tmpdir(), "shirone-package-manifest-"));
+	const root = mkdtempSync(join(tmpdir(), "inkbloom-package-manifest-"));
 	try {
 		const files = {
 			"package.json": JSON.stringify({ dependencies: { astro: "^7.0.0" } }),

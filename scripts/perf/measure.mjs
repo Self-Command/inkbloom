@@ -1,5 +1,5 @@
 /**
- * Shirone Performance Measurement Tool (P3 Observability)
+ * Inkbloom Performance Measurement Tool (P3 Observability)
  * Measures LCP, CLS, FCP, TTFB, and DOM ready times across key pages.
  */
 import { chromium } from "@playwright/test";

@@ -19,7 +19,7 @@
 ## 来源
 
 - 字段模型与 Object Form 交互来源：SilverBullet `90f93c4ae74d47176beae0d3e9d6efa01326816f`（MIT）。
-- ShiRone 侧为兼容适配组件，复用现有 `StudioDocument`、公开 frontmatter 逻辑和
+- Inkbloom 侧为兼容适配组件，复用现有 `StudioDocument`、公开 frontmatter 逻辑和
   结构化属性检查器；没有启动第二套 YAML 编辑器或第二套 Markdown 渲染器。
 
 ## 已验证
@@ -38,7 +38,7 @@
 | 源码模式敏感值脱敏 | PASS |
 | 损坏 YAML | PASS；显示“属性格式有误”，提示切到源代码模式修复，不吞掉区块 |
 | 390px 移动端 | PASS；无水平溢出 |
-| 明暗主题继承 | PASS；使用 ShiRone token/字体 |
+| 明暗主题继承 | PASS；使用 Inkbloom token/字体 |
 
 ## 实测命令
 
@@ -64,11 +64,11 @@ node --experimental-strip-types --test `
 
 ## 证据
 
-- 明色实时预览：`C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-live-fixed-light.png`
-- 暗色实时预览：`C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-live-fixed-dark.png`
-- 阅读模式：`C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-reading-fixed-light.png`
-- 相对封面缩略图：`C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-verify-cover.png`
-- 移动端：`C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-verify-mobile.png`
+- 明色实时预览：`C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-live-fixed-light.png`
+- 暗色实时预览：`C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-live-fixed-dark.png`
+- 阅读模式：`C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-reading-fixed-light.png`
+- 相对封面缩略图：`C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-verify-cover.png`
+- 移动端：`C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-verify-mobile.png`
 
 ## 未声称完成
 

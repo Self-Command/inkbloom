@@ -151,7 +151,7 @@ export function registerStudioAiSession(
 			if (
 				!isLoopbackStudioRequest(req) ||
 				!isSameLoopbackOrigin(req, req.headers.origin) ||
-				req.headers["x-shirone-ai-session"] !== "1"
+				req.headers["x-inkbloom-ai-session"] !== "1"
 			) {
 				res.statusCode = 403;
 				res.end("Origin is not allowed");

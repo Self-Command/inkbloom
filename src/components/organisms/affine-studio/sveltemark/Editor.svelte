@@ -485,8 +485,8 @@
 	]);
 
 	// The upstream component owns the editor behaviour. Only its colour surface
-	// is adapted here so the Studio keeps exactly one ShiRone theme and font.
-	const shiRoneEditorTheme = EditorView.theme({
+	// is adapted here so the Studio keeps exactly one Inkbloom theme and font.
+	const inkbloomEditorTheme = EditorView.theme({
 		'&': {
 			height: '100%',
 			fontSize: 'inherit',
@@ -629,7 +629,7 @@
 		}
 	});
 
-	const shiRoneHighlightStyle = HighlightStyle.define([
+	const inkbloomHighlightStyle = HighlightStyle.define([
 		{ tag: tags.keyword, color: 'var(--tertiary)' },
 		{
 			tag: [tags.name, tags.deleted, tags.character, tags.propertyName, tags.macroName],
@@ -1178,13 +1178,13 @@
 				regexp: false
 			}),
 
-			// ShiRone owns the visual tokens; the upstream behaviour is unchanged.
-			themeCompartment.of([shiRoneEditorTheme, syntaxHighlighting(shiRoneHighlightStyle)]),
+			// Inkbloom owns the visual tokens; the upstream behaviour is unchanged.
+			themeCompartment.of([inkbloomEditorTheme, syntaxHighlighting(inkbloomHighlightStyle)]),
 
 			// Word wrap (dynamic)
 			wordWrapCompartment.of(wordWrap ? EditorView.lineWrapping : []),
 
-			// ShiRone integration: slash commands, selection reporting, live preview
+			// Inkbloom integration: slash commands, selection reporting, live preview
 			// decorations and media drop handling are supplied by the host.
 			externalExtensionsCompartment.of(externalExtensions),
 
@@ -1890,7 +1890,7 @@
 	});
 
 	// Integration-facing methods. The editing implementation above remains the
-	// upstream SvelteMark component; these only let the ShiRone host feed the
+	// upstream SvelteMark component; these only let the Inkbloom host feed the
 	// current Markdown document and mode-specific extensions into it.
 	export function getView(): EditorView | null {
 		return view;

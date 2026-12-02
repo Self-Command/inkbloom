@@ -1,12 +1,12 @@
 # AI Skills 功能维护手册
 
-本手册说明如何为 Shirone 增加、修改、废弃 AI skills，以及如何把 skills 与项目文档拆成两份提交。硬性约束见 `rules/ai-skills.md`。
+本手册说明如何为 Inkbloom 增加、修改、废弃 AI skills，以及如何把 skills 与项目文档拆成两份提交。硬性约束见 `rules/ai-skills.md`。
 
 ## 目录模型
 
 ```text
 .agents/skills/                 # 唯一源目录，Agent 会自动发现
-├── shirone-<domain>/
+├── inkbloom-<domain>/
 │   ├── SKILL.md                # 必需：frontmatter + 技能正文
 │   └── agents/openai.yaml      # 可选：Codex 展示元数据
 └── README.md                   # 人类可读索引
@@ -17,7 +17,7 @@
 ## 增加技能
 
 1. 先确认现有技能无法覆盖新任务，并确定它属于开发者向还是用户向。
-2. 创建 `.agents/skills/shirone-<domain>/SKILL.md`，填写英文 `name` 和 `description` frontmatter。
+2. 创建 `.agents/skills/inkbloom-<domain>/SKILL.md`，填写英文 `name` 和 `description` frontmatter。
 3. 正文只保留触发入口、阅读顺序、红线和验证命令；详细规则写入 `rules/` 或 `docs/` 后引用。
 4. 在 `.agents/skills/README.md` 增加一行索引，并在需要时补充 `agents/openai.yaml`。
 5. 运行 `pnpm.cmd check:manifest` 和该技能的 `quick_validate.py`。
@@ -60,7 +60,7 @@ pnpm.cmd skills:package
 pnpm.cmd skills:package -- --zip
 ```
 
-默认产物分别是 `artifacts/shirone-ai-<version>/` 和 `artifacts/shirone-ai-<version>.zip`。需要指定路径时增加 `--output <path>`；覆盖非本工具生成的目录时再增加 `--force`。打包脚本会自动发现所有技能，因此新增技能不需要修改打包清单。
+默认产物分别是 `artifacts/inkbloom-ai-<version>/` 和 `artifacts/inkbloom-ai-<version>.zip`。需要指定路径时增加 `--output <path>`；覆盖非本工具生成的目录时再增加 `--force`。打包脚本会自动发现所有技能，因此新增技能不需要修改打包清单。
 
 ## 完成检查表
 

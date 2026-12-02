@@ -24,12 +24,12 @@ async function git(cwd, args) {
 }
 
 async function setupRepository() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-publish-work-"));
-	const remote = await mkdtemp(join(tmpdir(), "shirone-publish-remote-"));
-	const other = await mkdtemp(join(tmpdir(), "shirone-publish-other-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-publish-work-"));
+	const remote = await mkdtemp(join(tmpdir(), "inkbloom-publish-remote-"));
+	const other = await mkdtemp(join(tmpdir(), "inkbloom-publish-other-"));
 	await git(root, ["init", "-b", "main"]);
-	await git(root, ["config", "user.name", "ShiRone Test"]);
-	await git(root, ["config", "user.email", "shirone-test@example.invalid"]);
+	await git(root, ["config", "user.name", "Inkbloom Test"]);
+	await git(root, ["config", "user.email", "inkbloom-test@example.invalid"]);
 	await mkdir(join(root, "src", "content", "posts"), { recursive: true });
 	await writeFile(
 		join(root, "src", "content", "posts", "guide.md"),
@@ -59,7 +59,7 @@ test("publish service writes selected content, commits only selected paths, and 
 		const initial = await service.status();
 		assert.equal(initial.clean, true);
 		assert.equal(initial.branch, "main");
-		assert.match(initial.remote, /shirone-publish-remote-/);
+		assert.match(initial.remote, /inkbloom-publish-remote-/);
 
 		const guide = await service.readFile("src/content/posts/guide.md");
 		assert.equal(guide.exists, true);

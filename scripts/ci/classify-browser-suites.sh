@@ -37,7 +37,7 @@ while IFS= read -r -d '' path; do
       ;;
     # Source, dependency, runtime/build config, scripts, assets and workflow
     # changes select both browser regression suites.
-    package.json|pnpm-lock.yaml|pnpm-workspace.yaml|.npmrc|tsconfig*.json|biome.json|pagefind.yml|frontmatter.json|shirone.content.example.json|vercel.json|lighthouserc.cjs|astro.config.*|svelte.config.*|src/*|scripts/*|public/*|.github/workflows/*|.github/actions/*|tests/site/*|playwright.config.*)
+    package.json|pnpm-lock.yaml|pnpm-workspace.yaml|.npmrc|tsconfig*.json|biome.json|pagefind.yml|frontmatter.json|inkbloom.content.example.json|vercel.json|lighthouserc.cjs|astro.config.*|svelte.config.*|src/*|scripts/*|public/*|.github/workflows/*|.github/actions/*|tests/site/*|playwright.config.*)
       select_both_suites
       ;;
     # Only explicit documentation and unit-test files are safe browser-suite fast paths.

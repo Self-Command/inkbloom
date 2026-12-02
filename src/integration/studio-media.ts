@@ -49,7 +49,7 @@ const MAX_UPLOAD_BODY = 24 * 1024 * 1024;
 const MAX_PIXELS = 50_000_000;
 
 function publicRoot(root: string): string {
-	return process.env.SHIRONE_PUBLIC_ROOT?.trim() || join(root, "public");
+	return process.env.INKBLOOM_PUBLIC_ROOT?.trim() || join(root, "public");
 }
 
 type RawAlbum = Record<string, unknown>;

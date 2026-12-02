@@ -18,9 +18,9 @@ declare global {
 	interface Window {
 		swup?: Swup;
 		oddmisc?: OddmiscBrowserClient;
-		__shironeUmamiStatsPromises?: Record<string, Promise<OddmiscStatsResult>>;
-		__shironeNavigationBound?: boolean;
-		__shironeSidebarBound?: boolean;
+		__inkbloomUmamiStatsPromises?: Record<string, Promise<OddmiscStatsResult>>;
+		__inkbloomNavigationBound?: boolean;
+		__inkbloomSidebarBound?: boolean;
 		pagefind?: {
 			search: (query: string) => Promise<{
 				results: Array<{

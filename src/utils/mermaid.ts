@@ -547,7 +547,7 @@ async function renderDiagrams() {
 
 			diagram.dataset.mermaidState = "loading";
 			try {
-				const id = `shirone-mermaid-${++renderSequence}`;
+				const id = `inkbloom-mermaid-${++renderSequence}`;
 				const { svg } = await mermaid.render(id, source);
 				if (!diagram.isConnected || readTheme().signature !== theme.signature) {
 					rerenderRequested = true;

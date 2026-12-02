@@ -1,7 +1,7 @@
 import Key from "@i18n/i18nKey";
 
 /**
- * Authoring capability registry. This describes where each ShiRone surface
+ * Authoring capability registry. This describes where each Inkbloom surface
  * belongs; it does not imply that the current Studio UI can write it.
  */
 export const studioModuleSurfaces = [

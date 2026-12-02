@@ -1,4 +1,4 @@
-# Shirone authoring syntax audit
+# Inkbloom authoring syntax audit
 
 Audit snapshot: 2026-11-29. The catalog reads `src/plugins/markdown/manifest.json` directly; the counts below are a measured snapshot, not a second fixed registry. New manifest families **and new forms in an existing family** automatically appear in the catalog.
 

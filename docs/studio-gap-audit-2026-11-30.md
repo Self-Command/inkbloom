@@ -1,4 +1,4 @@
-# ShiRone 写作台缺口审计（2026-11-30）
+# Inkbloom 写作台缺口审计（2026-11-30）
 
 本次为只读代码审计，不启动服务器、不运行浏览器测试。仓库内已有测试结果作为参考，
 但最终合并前仍需由主线程统一回归。
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | 独立工作台路由 | 已完成 | `/studio/`、`/studio/data/`、`/studio/write/`、`/studio/ai/`、`/studio/files/`、`/studio/history/`、`/studio/settings/` |
 | 四类内容 | 已完成 | 文章、动态、系列、页面读取、编辑、专用 frontmatter、发布 |
-| 183 条 ShiRone 语法 | 已完成 | 侧栏、全屏库、斜杠命令、原生 Markdown/MDX 预览共用同一目录 |
+| 183 条 Inkbloom 语法 | 已完成 | 侧栏、全屏库、斜杠命令、原生 Markdown/MDX 预览共用同一目录 |
 | 编辑器格式栏 | 已完成 | 撤销/重做、H1-H6、粗斜体、删除线、行内代码、高亮、引用、三种列表、链接、表格、图片、代码块、分隔线、脚注、清除格式 |
 | 编辑器 AI | 已完成 | 选区浮层；润色、改写、扩写、精简、续写、摘要、翻译、语法、语气、自定义指令、流式、停止、重试、diff |
 | 设置 CMS | 已完成 | 19 个主分区、30 个结构化域，最小补丁与 hash 保护 |
@@ -23,7 +23,7 @@
 | 媒体 | 已完成 | 图片浏览、插入/封面、受限批量上传、格式/像素校验、alt/title/tags、相册内排序、可恢复删除与恢复 |
 | 文件/历史 | 已完成读取层 | Payload CMS 风格真实 Git 文件浏览、历史提交与 diff |
 | Chat UI | 已完成 | 完整 donor UI、会话、附件、Artifacts、MCP、模型、设置、真实流与工具调用 |
-| 主题 | 基本完成 | Studio/AFFiNE/Payload 使用 ShiRone token；Chat UI 已做嵌入式色阶与字体桥接 |
+| 主题 | 基本完成 | Studio/AFFiNE/Payload 使用 Inkbloom token；Chat UI 已做嵌入式色阶与字体桥接 |
 
 ## 2. 内容与写作缺口
 
@@ -118,20 +118,20 @@
 | P1 | 表格行列操作 | 已有 6×6 插入器，但缺少插入/删除行列、对齐、表头切换 |
 | P1 | 链接编辑与检查 | 已有插入链接菜单；缺少无文字链接选择、URL 校验、站内链接选择 |
 | P1 | 图片属性编辑 | alt/title/尺寸/说明缺少独立表单 |
-| P1 | 字数/阅读时间 | 适合放在编辑器底部状态区，并使用 ShiRone 字体 |
+| P1 | 字数/阅读时间 | 适合放在编辑器底部状态区，并使用 Inkbloom 字体 |
 | P2 | AI 分区应用 | 当前结果可 diff 预览；若继续向高级编辑体验发展，应支持逐 hunk 接受/拒绝 |
 | P2 | AI 模板管理 | 自定义指令已有；可增加可复用指令库，但不要做假模型能力 |
 | P2 | 协作/多人光标 | 当前是本地单作者写作台，不建议在没有认证/冲突模型前引入 |
 
 ## 6. 主题与视觉继承缺口
 
-已确认 Studio、AFFiNE、Payload 文件/历史、数据页与设置页基本使用 ShiRone
+已确认 Studio、AFFiNE、Payload 文件/历史、数据页与设置页基本使用 Inkbloom
 semantic token。Chat UI 已从单纯继承 surface/font 扩展为：
 
 - surface/on-surface；
 - 字体族与 font-face；
 - light/dark `color-scheme`；
-- 带 ShiRone 色相的 Tailwind 中性色阶；
+- 带 Inkbloom 色相的 Tailwind 中性色阶；
 - primary/error/tertiary/secondary 派生强调色；
 - 主题应用回执后才显示 iframe，避免默认主题闪烁。
 
@@ -154,7 +154,7 @@ semantic token。Chat UI 已从单纯继承 surface/font 扩展为：
 - 相册永久清除、无确认批量删除；
 - 远程 CDN 同步、图片处理队列、多租户权限；
 - AI 自动 Git commit/push；
-- 页面拖拽搭建器：会绕开 ShiRone Astro 模板和原生 Markdown 管线。
+- 页面拖拽搭建器：会绕开 Inkbloom Astro 模板和原生 Markdown 管线。
 
 ## 8. 建议实施顺序
 

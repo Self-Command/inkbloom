@@ -15,7 +15,7 @@ import {
 } from "../src/integration/studio-site-config.ts";
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-studio-site-config-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-studio-site-config-"));
 	const contentRoot = join(root, "content");
 	await mkdir(join(contentRoot, "config"), { recursive: true });
 	await mkdir(join(root, ".vscode", "schemas"), { recursive: true });
@@ -124,7 +124,7 @@ test("writes a minimal patch, preserves comments and untouched YAML values, then
 	const result = await service.write({
 		domain: "site",
 		patch: {
-			title: "SpaceDo Studio",
+			title: "Inkbloom Studio",
 			themeColor: { hue: 210 },
 		},
 		expectedHash: site.hash,
@@ -134,7 +134,7 @@ test("writes a minimal patch, preserves comments and untouched YAML values, then
 		"utf8",
 	);
 	assert.match(source, /# Keep this header/);
-	assert.match(source, /title: "?SpaceDo Studio"?/);
+	assert.match(source, /title: "?Inkbloom Studio"?/);
 	assert.match(source, /subtitle: "?Preserve me"?/);
 	assert.match(source, /futureSetting:/);
 	assert.match(source, /nested: kept/);
@@ -429,7 +429,7 @@ test("rejects stale hashes and unknown domains while preserving upstream fields"
 
 test("rejects prototype keys and rolls the file back when content sync fails", async () => {
 	const root = await mkdtemp(
-		join(tmpdir(), "shirone-studio-site-config-fail-"),
+		join(tmpdir(), "inkbloom-studio-site-config-fail-"),
 	);
 	const contentRoot = join(root, "content");
 	await mkdir(join(contentRoot, "config"), { recursive: true });

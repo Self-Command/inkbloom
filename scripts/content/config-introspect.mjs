@@ -75,7 +75,7 @@ function runWorker(root, mode) {
 				maxBuffer: 32 * 1024 * 1024,
 				stdio: ["ignore", "pipe", "pipe"],
 				// 内省只读配置模块，不该受内容源解析影响；也避免子进程再触发一次 .env 加载副作用。
-				env: { ...process.env, SHIRONE_CONFIG_INTROSPECT: mode },
+				env: { ...process.env, INKBLOOM_CONFIG_INTROSPECT: mode },
 			},
 		);
 	} catch (error) {

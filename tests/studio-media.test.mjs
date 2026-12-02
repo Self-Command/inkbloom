@@ -21,7 +21,7 @@ import {
 } from "../src/integration/studio-media-assets.ts";
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-media-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-media-"));
 	const album = join(root, "public", "images", "albums", "TestAlbum");
 	await mkdir(album, { recursive: true });
 	await writeFile(
@@ -332,7 +332,7 @@ test("photo metadata and ordering round-trip through album info.json", async () 
 });
 
 test("insert media assets upload images, videos and audio with UUID paths", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-media-assets-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-media-assets-"));
 	const service = createStudioMediaAssetService(root);
 	const png = await sharp({
 		create: {
@@ -383,7 +383,7 @@ test("insert media assets upload images, videos and audio with UUID paths", asyn
 });
 
 test("insert media rejects spoofed MIME, oversized files and invalid payloads", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-media-assets-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-media-assets-"));
 	const service = createStudioMediaAssetService(root, { image: 32 });
 	const mp4 = Buffer.from("00000018667479706d70343200000000", "hex");
 	await assert.rejects(
@@ -437,7 +437,7 @@ test("insert media rejects spoofed MIME, oversized files and invalid payloads", 
 });
 
 test("insert media listing ignores symlinks and directories even with valid names", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-media-assets-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-media-assets-"));
 	const service = createStudioMediaAssetService(root);
 	const png = await sharp({
 		create: {

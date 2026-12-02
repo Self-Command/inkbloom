@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "friends configuration override",
-  "description": "Shirone friends config schema generated from @/types/friendsConfig.FriendsConfig",
+  "description": "Inkbloom friends config schema generated from @/types/friendsConfig.FriendsConfig",
   "type": "object",
   "properties": {
     "pageSize": {

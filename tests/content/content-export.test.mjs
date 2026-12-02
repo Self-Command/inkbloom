@@ -129,7 +129,7 @@ const CONFIG_DEFAULTS = {
 	site: {
 		site: "https://example.com/",
 		base: "/",
-		title: "Shirone",
+		title: "Inkbloom",
 		themeColor: { hue: 315, fixed: false, style: "tonalSpot" },
 		favicon: [],
 	},
@@ -206,11 +206,11 @@ export const userConfigSources = [];
  *
  * @param {object} [options]
  * @param {boolean} [options.contentRepoGit] 内容仓是否 `git init`（用于「非 git 仓库降级告警」）
- * @param {object} [options.manifest] 覆盖写入代码仓的 `shirone.content.json`
+ * @param {object} [options.manifest] 覆盖写入代码仓的 `inkbloom.content.json`
  */
 function createFixture({ contentRepoGit = true, manifest } = {}) {
-	const code = mkdtempSync(join(tmpdir(), "shirone-export-code-"));
-	const content = mkdtempSync(join(tmpdir(), "shirone-export-content-"));
+	const code = mkdtempSync(join(tmpdir(), "inkbloom-export-code-"));
+	const content = mkdtempSync(join(tmpdir(), "inkbloom-export-content-"));
 	fixtures.push(code, content);
 
 	// ── 内容仓 ────────────────────────────────────────────────────────────────
@@ -230,7 +230,7 @@ function createFixture({ contentRepoGit = true, manifest } = {}) {
 	initRepo(code);
 	write(
 		code,
-		"shirone.content.json",
+		"inkbloom.content.json",
 		`${JSON.stringify(
 			manifest ?? { schemaVersion: 1, source: { type: "path", path: content } },
 			null,
@@ -321,7 +321,7 @@ describe("diffConfig：deepMerge 的精确逆运算", () => {
 	});
 
 	it("标量差异整体写出", () => {
-		assert.equal(diffConfig("Shirone", "我的博客"), "我的博客");
+		assert.equal(diffConfig("Inkbloom", "我的博客"), "我的博客");
 		assert.equal(diffConfig(1, 0), 0);
 		assert.equal(diffConfig(true, false), false);
 		assert.equal(diffConfig("x", null), null);
@@ -329,12 +329,12 @@ describe("diffConfig：deepMerge 的精确逆运算", () => {
 
 	it("对象逐键递归，只保留有差异的分支", () => {
 		const defaults = {
-			title: "Shirone",
+			title: "Inkbloom",
 			themeColor: { hue: 315, fixed: false, style: "tonalSpot" },
 			toc: { enable: true, depth: 2 },
 		};
 		const effective = {
-			title: "Shirone",
+			title: "Inkbloom",
 			themeColor: { hue: 262, fixed: false, style: "tonalSpot" },
 			toc: { enable: true, depth: 2 },
 		};
@@ -443,7 +443,7 @@ describe("diffConfig：deepMerge 的精确逆运算", () => {
 
 describe("content:export 安全闸门", () => {
 	it("local 模式拒绝执行，并说明原因", () => {
-		const root = mkdtempSync(join(tmpdir(), "shirone-export-local-"));
+		const root = mkdtempSync(join(tmpdir(), "inkbloom-export-local-"));
 		fixtures.push(root);
 		initRepo(root);
 		write(root, "src/content/posts/mine.md", "# Mine\n");
@@ -459,7 +459,7 @@ describe("content:export 安全闸门", () => {
 		const { code, content } = createFixture();
 		write(
 			code,
-			"shirone.content.json",
+			"inkbloom.content.json",
 			`${JSON.stringify(
 				{
 					schemaVersion: 1,
@@ -534,7 +534,7 @@ describe("content:export 安全闸门", () => {
 			exportRun(code, [
 				"--yes",
 				"--out",
-				join(tmpdir(), "shirone-does-not-exist"),
+				join(tmpdir(), "inkbloom-does-not-exist"),
 			]),
 		);
 
@@ -575,7 +575,7 @@ describe("content:export 安全闸门", () => {
 
 	it("content.lock.json 指向别处时告警，提示可能指错仓库", () => {
 		const { code } = createFixture();
-		const other = mkdtempSync(join(tmpdir(), "shirone-export-other-"));
+		const other = mkdtempSync(join(tmpdir(), "inkbloom-export-other-"));
 		fixtures.push(other);
 		mkdirSync(join(other, "content"), { recursive: true });
 
@@ -743,7 +743,7 @@ describe("content:export 内容文件导出", () => {
 		const { code, content } = createFixture();
 		write(
 			code,
-			"shirone.content.json",
+			"inkbloom.content.json",
 			`${JSON.stringify(
 				{
 					schemaVersion: 1,
@@ -930,14 +930,14 @@ export const userConfigSources = [];
 	it("只增改不删键：已等于默认值的键被保留，--prune-config 才清理", () => {
 		const { code, content } = createFixture();
 		// 用户刻意钉住一个恰好等于主题默认值的键。
-		write(content, "config/site.yaml", "base: /\ntitle: Shirone\n");
+		write(content, "config/site.yaml", "base: /\ntitle: Inkbloom\n");
 		commitAll(content, "chore: pinned config");
 		syncRun(code);
 
 		const kept = exportRun(code, ["--yes", "--config"]);
 		assert.match(kept, /matching theme defaults/i);
 		assert.match(kept, /--prune-config/);
-		assert.match(read(content, "config/site.yaml"), /title: Shirone/);
+		assert.match(read(content, "config/site.yaml"), /title: Inkbloom/);
 
 		const cleaned = exportRun(code, ["--yes", "--config", "--prune-config"]);
 		assert.match(cleaned, /Delete redundant keys/i);
@@ -1029,17 +1029,17 @@ export const userConfigSources = [];
 		);
 	});
 
-	it("绝不改动代码仓的 .gitignore、git 索引与 shirone.content.json", () => {
+	it("绝不改动代码仓的 .gitignore、git 索引与 inkbloom.content.json", () => {
 		const { code } = createFixture();
 		write(code, "src/content/posts/new.md", "# New\n");
 		const gitignore = read(code, ".gitignore");
-		const manifest = read(code, "shirone.content.json");
+		const manifest = read(code, "inkbloom.content.json");
 		const index = git(code, ["diff", "--cached", "--name-only"]);
 
 		exportRun(code, ["--yes"]);
 
 		assert.equal(read(code, ".gitignore"), gitignore);
-		assert.equal(read(code, "shirone.content.json"), manifest);
+		assert.equal(read(code, "inkbloom.content.json"), manifest);
 		assert.equal(git(code, ["diff", "--cached", "--name-only"]), index);
 	});
 });

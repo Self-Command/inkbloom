@@ -1,4 +1,4 @@
-# ShiRone AI 真实供应商验收
+# Inkbloom AI 真实供应商验收
 
 验收日期：2026-11-30
 
@@ -17,9 +17,9 @@
 - 普通流式回复：模型真实回复“连接成功”。
 - Workspace MCP 读取：模型真实调用 `list_files` 并返回 `.agents` 等真实路径。
 - 写作页侧栏：只依据当前文稿正确回答标题
-  `Shirone Authoring & Usage Guide`、`category: Guides`，并生成中文摘要。
-- 中文标题：真实生成“ShiRone博客维护介绍”，不再出现英文或“生成中文标题请求”。
-- 嵌入主题：正文使用 ShiRone 字体与 M3 色板；深色模式在 iframe 内生效。
+  `Inkbloom Authoring & Usage Guide`、`category: Guides`，并生成中文摘要。
+- 中文标题：真实生成“Inkbloom博客维护介绍”，不再出现英文或“生成中文标题请求”。
+- 嵌入主题：正文使用 Inkbloom 字体与 M3 色板；深色模式在 iframe 内生效。
 - 移动端：390×844 下欢迎标题换行、不横向溢出，输入框仍在视口内。
 - MCP 九工具：使用真实 stdio MCP 客户端逐个执行并通过（`tests/studio-mcp-stdio.test.mjs`）：
   `list_files`、`read_file`、`search_files`、`create_file`、`write_file`、
@@ -37,14 +37,14 @@
 - 选区/整篇上下文切换；
 - 选区入口“润色”；
 - 改写、续写、总结、翻译、精简、扩写、大纲；
-- ShiRone 语法修复；
+- Inkbloom 语法修复；
 - 润色、语法拼写、语气调整；
 - 自定义指令；
-- ShiRone 原生预览、diff 和源文视图；
+- Inkbloom 原生预览、diff 和源文视图；
 - 全部 23 个自定义语法族 / 34 个表单的 always-on 索引注入；
 - 当前文档已有语法的 auto-attach；
 - B站视频、折叠、警告提示等请求的完整语法卡检索；
-- 未知 ShiRone 指令的输出审计。
+- 未知 Inkbloom 指令的输出审计。
 
 选区只选了一个短词时，部分操作会返回对应短词的精简结果，这是模型输出而不是协议截断。取消选区后，完整文档操作可返回更长内容。
 
@@ -55,7 +55,7 @@
 - `:spoiler[...]`；
 - ` ```mermaid ` 流程图。
 
-四个结构均由 `/__studio/preview/` 返回的 ShiRone 原生结果渲染，未出现未知语法错误。
+四个结构均由 `/__studio/preview/` 返回的 Inkbloom 原生结果渲染，未出现未知语法错误。
 语法上下文设计见 [`studio-ai-syntax-context.md`](./studio-ai-syntax-context.md)。
 
 第二次真实变体验收要求生成带标题、行号和折叠范围的 JavaScript 代码块。模型返回：

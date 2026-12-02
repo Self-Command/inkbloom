@@ -4,7 +4,7 @@
 
 ## 目标
 
-ShiRone Studio 的结构化编辑必须满足四点：
+Inkbloom Studio 的结构化编辑必须满足四点：
 
 1. 运营字段用中文表单编辑，不让作者直接改 TypeScript。
 2. 上游新增 YAML 字段不能被当前 Studio 拒绝、清空或阻断同步。
@@ -16,7 +16,7 @@ ShiRone Studio 的结构化编辑必须满足四点：
 | 项目 | 采用的机制 | 本项目取舍 |
 | --- | --- | --- |
 | Directus | Collection/Field schema、系统字段、关系字段和权限都由元数据驱动 | 采用“字段 descriptor + 能力”思路；不引入关系数据库 |
-| Strapi | Content-Type schema 描述字段和组件，后台表单由 schema 生成 | 采用字段类型与校验分层；继续以 ShiRone TS 类型为已知字段真源 |
+| Strapi | Content-Type schema 描述字段和组件，后台表单由 schema 生成 | 采用字段类型与校验分层；继续以 Inkbloom TS 类型为已知字段真源 |
 | Decap CMS | 每个 collection 用 `fields` 和 `widget` 声明编辑控件 | 采用媒体能力作为 widget 元数据，不让页面组件自行拼上传逻辑 |
 | Sanity | Schema type 组合、可扩展对象与预览配置 | 采用未知字段保留和独立媒体预览；不引入云端 Studio |
 

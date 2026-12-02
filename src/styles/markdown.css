@@ -62,7 +62,7 @@
       Liberation Mono,
       Courier New,
       monospace;
-    /* !important boundary: Tailwind Typography owns generated code markers; Shirone's Markdown renderer suppresses them. */
+    /* !important boundary: Tailwind Typography owns generated code markers; Inkbloom's Markdown renderer suppresses them. */
     &:before {
       content: none !important;
     }

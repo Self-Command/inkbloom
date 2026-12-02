@@ -1,0 +1,5 @@
+interface:
+  display_name: "Inkbloom Data and Albums"
+  short_description: "Manage albums and data-backed site pages"
+  default_prompt: "Use $inkbloom-data to add or update a Inkbloom album or data-backed page."
+  brand_color: "#5B5BD6"

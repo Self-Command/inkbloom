@@ -1,6 +1,6 @@
-# Shirone 部署分层索引
+# Inkbloom 部署分层索引
 
-本索引用于快速定位 Shirone 从源码到线上站点的部署边界。组件分层的权威定义仍以 [`docs/atomic-structure.md`](docs/atomic-structure.md) 为准；本文件只描述部署相关的目录、配置和验证入口。
+本索引用于快速定位 Inkbloom 从源码到线上站点的部署边界。组件分层的权威定义仍以 [`docs/atomic-structure.md`](docs/atomic-structure.md) 为准；本文件只描述部署相关的目录、配置和验证入口。
 
 ## 分层总览
 

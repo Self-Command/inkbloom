@@ -97,7 +97,7 @@ export function registerStudioPreview(
 							.replaceAll(">", "&gt;")}</h1>${rendered}`;
 				} else
 					rendered = await renderStudioMarkdown(markdown, input.documentId);
-				const previewLabel = String(input.title ?? "Shirone")
+				const previewLabel = String(input.title ?? "Inkbloom")
 					.replaceAll("&", "&amp;")
 					.replaceAll('"', "&quot;")
 					.replaceAll("<", "&lt;")

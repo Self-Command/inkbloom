@@ -7,7 +7,7 @@ import { runAiSession } from "../src/integration/studio-ai.ts";
 import { createWorkspaceTools } from "../src/integration/studio-workspace.ts";
 
 test("workspace tools perform real create/read/search/patch/rename/trash/restore with conflict protection", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-workspace-tools-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-workspace-tools-"));
 	const tools = createWorkspaceTools(root);
 	await tools.execute("create_file", {
 		path: "posts/example.md",
@@ -64,7 +64,7 @@ test("workspace tools perform real create/read/search/patch/rename/trash/restore
 });
 
 test("workspace list accepts every root spelling models commonly emit", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-workspace-root-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-workspace-root-"));
 	await writeFile(join(root, "README.md"), "# fixture\n", "utf8");
 	const workspace = createWorkspaceTools(root);
 	for (const path of [undefined, "", ".", "./", "/", root]) {
@@ -77,7 +77,7 @@ test("workspace list accepts every root spelling models commonly emit", async ()
 });
 test("workspace tools reject traversal, internal paths and ambiguous patches", async () => {
 	const tools = createWorkspaceTools(
-		await mkdtemp(join(tmpdir(), "shirone-workspace-boundary-")),
+		await mkdtemp(join(tmpdir(), "inkbloom-workspace-boundary-")),
 	);
 	for (const path of [
 		"../outside.txt",
@@ -104,7 +104,7 @@ test("workspace tools reject traversal, internal paths and ambiguous patches", a
 	assert.equal((await tools.read("a.txt")).content, "same same");
 });
 test("workspace tools never expose provider keys, env files, package credentials or LibreChat data", async () => {
-	const root = await mkdtemp(join(tmpdir(), "shirone-workspace-secrets-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-workspace-secrets-"));
 	await mkdir(join(root, ".studio-ai"), { recursive: true });
 	await mkdir(join(root, "tools", "librechat", ".data", "mongodb"), {
 		recursive: true,
@@ -179,7 +179,7 @@ const stream = (deltas) =>
 	);
 test("AI stream executes provider tool calls, feeds actual results back, then emits final text", async () => {
 	const tools = createWorkspaceTools(
-		await mkdtemp(join(tmpdir(), "shirone-ai-loop-")),
+		await mkdtemp(join(tmpdir(), "inkbloom-ai-loop-")),
 	);
 	const events = [];
 	let requests = 0;
@@ -230,7 +230,7 @@ test("AI stream executes provider tool calls, feeds actual results back, then em
 });
 test("editor AI has no file tools and preserves supplied selection context", async () => {
 	const tools = createWorkspaceTools(
-		await mkdtemp(join(tmpdir(), "shirone-editor-ai-")),
+		await mkdtemp(join(tmpdir(), "inkbloom-editor-ai-")),
 	);
 	const fake = async (_endpoint, init) => {
 		const body = JSON.parse(init.body);

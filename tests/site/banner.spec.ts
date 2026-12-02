@@ -173,9 +173,9 @@ test.describe("banner wallpaper", () => {
 		expect(response.ok()).toBe(true);
 		const html = await response.text();
 		expect(html).toContain("data-banner-context-title");
-		expect(html).toContain("Shirone Authoring & Usage Guide");
+		expect(html).toContain("Inkbloom Authoring & Usage Guide");
 		expect(html).toContain(
-			"A comprehensive guide to post authoring, frontmatter schema, Markdown extensions, encryption, and media in Shirone.",
+			"A comprehensive guide to post authoring, frontmatter schema, Markdown extensions, encryption, and media in Inkbloom.",
 		);
 		expect(html).toContain('datetime="2026-08-26"');
 	});
@@ -191,12 +191,12 @@ test.describe("banner wallpaper", () => {
 		await expect(stage).toHaveAttribute("data-copy-mode", "context");
 		await expect(context).toBeVisible();
 		await expect(context.locator("[data-banner-context-title]")).toHaveText(
-			"Shirone Authoring & Usage Guide",
+			"Inkbloom Authoring & Usage Guide",
 		);
 		await expect(
 			context.locator("[data-banner-context-description]"),
 		).toHaveText(
-			"A comprehensive guide to post authoring, frontmatter schema, Markdown extensions, encryption, and media in Shirone.",
+			"A comprehensive guide to post authoring, frontmatter schema, Markdown extensions, encryption, and media in Inkbloom.",
 		);
 		await expect(context.locator("time")).toHaveAttribute(
 			"datetime",
@@ -350,7 +350,7 @@ test.describe("banner wallpaper", () => {
 		await page.evaluate(() => {
 			document.documentElement.classList.add("dark");
 			window.dispatchEvent(
-				new CustomEvent("shirone:theme-change", {
+				new CustomEvent("inkbloom:theme-change", {
 					detail: { isDark: true },
 				}),
 			);
@@ -402,7 +402,7 @@ test.describe("banner wallpaper", () => {
 
 		await page.goto("/", { waitUntil: "domcontentloaded" });
 		await waitForBannerState(page, true);
-		await expect(page.locator("#banner-wrapper h1")).toHaveText("Shirone");
+		await expect(page.locator("#banner-wrapper h1")).toHaveText("Inkbloom");
 		await expectSubtitleTyping(page);
 		await expect(page.locator("#navbar")).toHaveClass(
 			/top-app-bar--transparent/,
@@ -686,11 +686,11 @@ test.describe("banner wallpaper", () => {
 				"post",
 		);
 		await expect(page.locator("[data-banner-context-title]")).toHaveText(
-			"Shirone Authoring & Usage Guide",
+			"Inkbloom Authoring & Usage Guide",
 		);
 		await expect(page.locator("#banner-wrapper")).toHaveAttribute(
 			"aria-label",
-			"Shirone Authoring & Usage Guide",
+			"Inkbloom Authoring & Usage Guide",
 		);
 		expect(
 			await page.evaluate(

@@ -189,7 +189,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 			schemaVersion: 1,
 			provider: "bangumi",
 			fetchedAt: "2025-01-01T00:00:00.000Z",
-			accountRef: "shirone",
+			accountRef: "inkbloom",
 			items: [
 				{
 					title: "Clannad",

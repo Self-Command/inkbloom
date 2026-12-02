@@ -2,7 +2,7 @@
  * AFFiNE composition donor at 92fa91066c50a46dda955417de9ab2e27569ed9b:
  * core/src/desktop/pages/workspace/detail-page/{detail-page,detail-page-header}.tsx
  * ViewHeader → mode switch + actions; ViewBody → document canvas + sidebar tabs.
- * This adapter keeps Shirone Markdown as the document format and uses CodeMirror
+ * This adapter keeps Inkbloom Markdown as the document format and uses CodeMirror
  * in place of AFFiNE's BlockSuite/CRDT editor and cloud services.
  */
 
@@ -95,8 +95,8 @@ import type {
 } from "./types";
 import "./write.css";
 
-const DRAFT_PREFIX = "shirone.affine.document.v1.";
-const ACTIVE_DOCUMENT = "shirone.affine.active-document.v1";
+const DRAFT_PREFIX = "inkbloom.affine.document.v1.";
+const ACTIVE_DOCUMENT = "inkbloom.affine.active-document.v1";
 const t = (key: Key, values?: Record<string, string | number>) =>
 	Object.entries(values ?? {}).reduce(
 		(text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
@@ -276,7 +276,7 @@ export default function WriteView({
 			| undefined;
 		if (!hot?.send) return;
 		const announce = (active: boolean) =>
-			hot.send?.("shirone:studio-authoring", { active });
+			hot.send?.("inkbloom:studio-authoring", { active });
 		announce(true);
 		const stop = () => announce(false);
 		window.addEventListener("pagehide", stop);
@@ -547,7 +547,7 @@ export default function WriteView({
 				variables[property] = styles.getPropertyValue(property);
 		previewFrame.current?.contentWindow?.postMessage(
 			{
-				type: "shirone:studio-theme",
+				type: "inkbloom:studio-theme",
 				dark: window.document.documentElement.classList.contains("dark"),
 				variables,
 			},
@@ -637,7 +637,7 @@ export default function WriteView({
 			localStorage.setItem(ACTIVE_DOCUMENT, saved.id);
 			setSaveState("saved");
 			window.dispatchEvent(
-				new CustomEvent("shirone:studio-document", { detail: saved }),
+				new CustomEvent("inkbloom:studio-document", { detail: saved }),
 			);
 		} catch {
 			setSaveState("error");

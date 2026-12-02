@@ -15,7 +15,7 @@ test.describe("LLMs.txt & AI-friendly Content Endpoints", () => {
 		expect(text).toBeDefined();
 
 		// 验证基本元数据与核心章节
-		expect(text).toContain("# Shirone");
+		expect(text).toContain("# Inkbloom");
 		expect(text).toContain("## Core Pages");
 		expect(text).toContain("- [Home](");
 		expect(text).toContain("- [About](");
@@ -49,16 +49,16 @@ test.describe("LLMs.txt & AI-friendly Content Endpoints", () => {
 		expect(text).toBeDefined();
 
 		// 验证全量正文头部
-		expect(text).toContain("# Shirone - Full Content Archive");
+		expect(text).toContain("# Inkbloom - Full Content Archive");
 
 		// 验证公开文章包含完整正文内容
-		expect(text).toContain("## Shirone Markdown Enhancements");
+		expect(text).toContain("## Inkbloom Markdown Enhancements");
 		expect(text).toContain("## File Trees");
 		expect(text).toContain("File Trees turn multi-level project structures");
 
 		// 严格安全隔离验证：密码保护文章的密钥与正文绝对不存在
 		expect(text).not.toContain("Encrypted Post Demo");
 		expect(text).not.toContain("This content is password-protected");
-		expect(text).not.toContain("shirone2026");
+		expect(text).not.toContain("inkbloom2026");
 	});
 });

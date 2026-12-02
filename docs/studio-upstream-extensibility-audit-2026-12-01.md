@@ -2,7 +2,7 @@
 
 日期：2026-12-01
 范围：Studio 路由、导航、内容模型、站点配置、数据模块、Markdown 语法、AI 上下文、媒体字段与测试契约。
-目标：避免写死当前 ShiRone 版本；上游新增字段、集合、模块或语法时，系统应自动发现、保留未知数据，并给出可操作的升级提示。
+目标：避免写死当前 Inkbloom 版本；上游新增字段、集合、模块或语法时，系统应自动发现、保留未知数据，并给出可操作的升级提示。
 
 ## 结论
 
@@ -21,8 +21,8 @@
 证据：`src/components/organisms/affine-studio/LibreChatPanel.tsx`
 
 - `latest.current` 会随 React props 更新。
-- 但 `sendContext()` 只在 iframe 发出 `shirone:librechat-ready` 时调用一次。
-- 文档内容、文档 id 或选区后续变化，没有再次发送 `shirone:librechat-context`。
+- 但 `sendContext()` 只在 iframe 发出 `inkbloom:librechat-ready` 时调用一次。
+- 文档内容、文档 id 或选区后续变化，没有再次发送 `inkbloom:librechat-context`。
 
 影响：AI 可能拿到打开侧栏时的旧快照，而不是“正在编辑文件”的当前内容。文档切换后尤其明显。
 
@@ -36,7 +36,7 @@
 - 每个配置域都手写允许键、类型、枚举和嵌套结构。
 - `src/components/organisms/affine-studio/site-config-model.ts` 手写 32 个配置域定义。
 
-影响：ShiRone 上游新增 `site.yaml`、`comment.yaml` 等字段时，Studio 会把它判为“不受支持”，不是原样保留。表单与后端校验也会发生双层漂移。
+影响：Inkbloom 上游新增 `site.yaml`、`comment.yaml` 等字段时，Studio 会把它判为“不受支持”，不是原样保留。表单与后端校验也会发生双层漂移。
 
 根因修法：从配置类型/schema 生成字段目录；未知字段单独保留；仅对已被表单接管的字段执行强校验，未知字段使用通用 JSON/YAML 值校验和 AST 写回。
 
@@ -91,7 +91,7 @@
 
 证据：`syntax-catalog.ts` 的 `extensionVariants` 和维护型手工条目。
 
-影响：manifest 内新增的 ShiRone 扩展有执行式覆盖保护；但 Astro/GFM 标准语法升级不会自动进入目录。
+影响：manifest 内新增的 Inkbloom 扩展有执行式覆盖保护；但 Astro/GFM 标准语法升级不会自动进入目录。
 
 建议：把标准语法也登记到独立的 standard grammar manifest；至少将当前手工 variants 的 id 与渲染测试挂钩。
 
@@ -151,7 +151,7 @@ P1-2 中与 Markdown 语法相关的固定数量已移除：
 - 站点配置手写 allowlist（P0-2）；
 - 媒体 URL 快捷上传（P0-3）；
 - Studio 模块 source path 的 required/optional/fallback 分层（P1-3）；
-- 标准 CommonMark/GFM 语法清单仍为人工维护（P1-4，低于 ShiRone 扩展的
+- 标准 CommonMark/GFM 语法清单仍为人工维护（P1-4，低于 Inkbloom 扩展的
   升级频率，不应和 manifest family 升级混为一谈）。
 
 ## Studio 外壳注册表落地

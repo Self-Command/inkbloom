@@ -50,7 +50,7 @@ const MOMENT = [
 const SCRIPT = "export const value = 'single';\n";
 
 function createProject() {
-	const dir = mkdtempSync(join(tmpdir(), "shirone-biome-markdown-"));
+	const dir = mkdtempSync(join(tmpdir(), "inkbloom-biome-markdown-"));
 	copyFileSync(join(ROOT, "biome.json"), join(dir, "biome.json"));
 	writeFileSync(join(dir, "moment.md"), MOMENT);
 	writeFileSync(join(dir, "script.ts"), SCRIPT);

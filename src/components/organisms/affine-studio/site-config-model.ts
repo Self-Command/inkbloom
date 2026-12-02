@@ -327,7 +327,7 @@ export interface SiteConfigFileState {
 	hash: string;
 	/**
 	 * Parsed content of the override file. The structured forms only consume
-	 * known fields; unknown fields are surfaced separately so a newer ShiRone
+	 * known fields; unknown fields are surfaced separately so a newer Inkbloom
 	 * release can add configuration without making this Studio version reject it.
 	 */
 	values?: Record<string, unknown>;
@@ -395,8 +395,8 @@ export function permalinkSample(format: string): string {
 		minute: "08",
 		second: "30",
 		post_id: "42",
-		postname: "space-do",
-		raw_postname: "SpaceDo-Blog",
+		postname: "inkbloom",
+		raw_postname: "Inkbloom-Post",
 		category: "notes",
 	};
 	const rendered = format

@@ -1,4 +1,4 @@
-# ShiRone 写作台安全与边界审计
+# Inkbloom 写作台安全与边界审计
 
 审计快照：2026-11-30。范围包括本地写作台、原生预览、Git 文件/历史浏览器、显式发布面板、结构化数据工作台、Workspace MCP、Chat UI 与生产裁剪。
 
@@ -185,7 +185,7 @@ Workspace 路径守卫拒绝 `.env*`、凭据、私钥、Git 内部数据、依�
 - `src/integration/studio-data.ts`
 - `src/components/organisms/affine-studio/data-schemas.ts`
 - `tools/chat-ui/src/lib/server/hooks/handle.ts`
-- `tools/chat-ui/scripts/shirone-mcp-server.mjs`
+- `tools/chat-ui/scripts/inkbloom-mcp-server.mjs`
 - `tests/studio-request.test.mjs`
 - `tests/studio-workspace.test.mjs`
 - `tests/studio-ai-http.test.mjs`

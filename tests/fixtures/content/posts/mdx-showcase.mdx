@@ -1,7 +1,7 @@
 ---
 title: "MDX Integration and M3E Atomic Components"
 published: 2026-08-20
-description: "A comprehensive guide to composing rich interactive articles in Shirone using MDX, Svelte 5 interactive islands, and Material 3 Expressive design tokens."
+description: "A comprehensive guide to composing rich interactive articles in Inkbloom using MDX, Svelte 5 interactive islands, and Material 3 Expressive design tokens."
 image: ""
 tags: [MDX, Components, Svelte, Markdown, Demo]
 category: "Guides"
@@ -51,12 +51,12 @@ export const segmentedOptions = [
 ];
 
 :::tip
-**MDX (Markdown + JSX)** bridges the gap between static writing and application interfaces. In Shirone, authors can seamlessly mix dynamic logic, reactive Svelte 5 components, and Material 3 design tokens directly within post content.
+**MDX (Markdown + JSX)** bridges the gap between static writing and application interfaces. In Inkbloom, authors can seamlessly mix dynamic logic, reactive Svelte 5 components, and Material 3 design tokens directly within post content.
 :::
 
 ## 1. Markdown vs MDX Capability Matrix
 
-| Feature | Standard Markdown (`.md`) | Shirone MDX (`.mdx`) | Execution Mode |
+| Feature | Standard Markdown (`.md`) | Inkbloom MDX (`.mdx`) | Execution Mode |
 | :--- | :--- | :--- | :--- |
 | **Typography & Structure** | Full Support | Full Support | Static SSR |
 | **Code Highlighting** | Line Numbers, Frames, Collapsible | Line Numbers, Frames, Collapsible | Static SSR (Expressive Code) |
@@ -98,7 +98,7 @@ Arrays and collections can be rendered dynamically into grid layouts:
 
 ## 3. M3E Display and Layout Primitives (SSR-Only)
 
-In accordance with Shirone's component architecture (`docs/atomic-structure.md`), stateless display components output clean, accessible semantic HTML with no client-side runtime payload.
+In accordance with Inkbloom's component architecture (`docs/atomic-structure.md`), stateless display components output clean, accessible semantic HTML with no client-side runtime payload.
 
 ### 3.1 Card Containers (`Card.svelte`)
 
@@ -149,7 +149,7 @@ For previewing layout skeletons or prototyping async states:
 
 ## 4. Feedback and Loading Indicators
 
-Shirone features full-fidelity Material 3 Expressive motion and feedback atoms:
+Inkbloom features full-fidelity Material 3 Expressive motion and feedback atoms:
 
 ### 4.1 Morphing Loading Indicator (`LoadingIndicator.svelte`)
 
@@ -265,7 +265,7 @@ Components declared with `client:visible` are lazy-hydrated via `IntersectionObs
 
 ## 6. Markdown Extension Compatibility
 
-Shirone's SSOT unified plugin pipeline preserves full compatibility with all Markdown extensions:
+Inkbloom's SSOT unified plugin pipeline preserves full compatibility with all Markdown extensions:
 
 ### 6.1 GitHub Repository Cards
 
@@ -296,4 +296,4 @@ $$
 
 ## 7. Summary
 
-The native integration of MDX empowers technical writers to build rich, interactive documentation while preserving Shirone's ultra-fast static performance. All components adhere to the Material 3 Expressive token design system, ensuring consistency, accessibility, and visual harmony.
+The native integration of MDX empowers technical writers to build rich, interactive documentation while preserving Inkbloom's ultra-fast static performance. All components adhere to the Material 3 Expressive token design system, ensuring consistency, accessibility, and visual harmony.

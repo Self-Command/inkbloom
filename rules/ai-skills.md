@@ -1,6 +1,6 @@
 # AI Skills 维护规则
 
-> 本文是 Shirone AI skills 的硬性规则。操作步骤见 `docs/ai-skills-maintenance.md`。
+> 本文是 Inkbloom AI skills 的硬性规则。操作步骤见 `docs/ai-skills-maintenance.md`。
 
 ## 1. 唯一源目录
 
@@ -11,7 +11,7 @@
 
 ## 2. 技能契约
 
-- 目录名必须与 frontmatter 的 `name` 完全一致，使用 kebab-case，并以 `shirone-` 开头。
+- 目录名必须与 frontmatter 的 `name` 完全一致，使用 kebab-case，并以 `inkbloom-` 开头。
 - `description` 使用英文，面向任务触发匹配，保持明确、具体且不超过 1024 个字符。
 - 技能正文使用中文，描述“何时触发、先读哪些权威文档、必须遵守哪些边界、如何验证”；详细规范只在 `rules/` 或 `docs/` 保留一份。
 - 技能只能引用仓库中真实存在的路径；移动或删除文档时必须同步更新引用。

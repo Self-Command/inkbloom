@@ -1,6 +1,6 @@
-# M3E 标准 — Shirone 的 Material 3 Expressive 主题规范
+# M3E 标准 — Inkbloom 的 Material 3 Expressive 主题规范
 
-> 本文档描述 Shirone 主题的 M3E（Material 3 / Material 3 Expressive）实现标准：
+> 本文档描述 Inkbloom 主题的 M3E（Material 3 / Material 3 Expressive）实现标准：
 > 设计原则、令牌层、原子组件、角色映射与扩展方式。
 > 适用版本：基于 Astro 7 + Tailwind CSS 4 + `@material/material-color-utilities@0.4.0`。
 

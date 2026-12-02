@@ -152,7 +152,7 @@ async function readImageDimensions(src, filePath) {
 	const candidates = [];
 	if (src.startsWith("/")) {
 		const publicRoot =
-			process.env.SHIRONE_PUBLIC_ROOT?.trim() ||
+			process.env.INKBLOOM_PUBLIC_ROOT?.trim() ||
 			path.join(process.cwd(), "public");
 		candidates.push(path.join(publicRoot, src.slice(1)));
 	} else if (filePath) {

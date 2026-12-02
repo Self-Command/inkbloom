@@ -2,10 +2,10 @@
 
 The theme runs in two modes and this directory is where they meet.
 
-| Mode | What `shirones()` is | `paths.packageSrc` points at |
+| Mode | What `inkbloom()` is | `paths.packageSrc` points at |
 |---|---|---|
 | Source | the repo itself, via `astro.config.mjs` | `<repo>/src` |
-| Package | `node_modules/shirones/dist/index.js` | `<repo>/node_modules/shirones/dist/src` |
+| Package | `node_modules/inkbloom/dist/index.js` | `<repo>/node_modules/inkbloom/dist/src` |
 
 `detectPluginMode()` (`resolve/paths.ts`) tells the two apart by looking for
 `/node_modules/` in its own module URL. It is the single switch that decides
@@ -14,10 +14,10 @@ whether user overrides, Vite shims and route injection apply.
 ## Layout
 
 ```
-index.ts                     the shirones() integration — the only public entry
-collections.ts               the collections entry, exported as shirones/collections
+index.ts                     the inkbloom() integration — the only public entry
+collections.ts               the collections entry, exported as inkbloom/collections
 routes.ts                    route table consumed by injectRoute
-cli.mjs                      `shirones init`
+cli.mjs                      `inkbloom init`
 types.ts                     interfaces only; doubles as the package's .d.ts source
 
 collections.manifest.json    content collections, read by the packaging repo
@@ -33,7 +33,7 @@ resolve/                      "where is this file?"
 verify-peers.ts               which dependencies the project must declare
 
 vite/                         everything handed to Vite as a Plugin
-  overlay.ts                   lets a user shadow package files from shirones/
+  overlay.ts                   lets a user shadow package files from inkbloom/
   fallback-resolver.ts         resolves theme-internal imports the project cannot see
   ssr-node-shims.ts            Node builtins stubbed for SSR
   icon/                        icon collection — see icon/README.md
@@ -47,7 +47,7 @@ neither needs a step in the script chain.
 
 ## Files that must stay at the root
 
-The packaging repo (`yCENzh/shirones`) hardcodes these paths in
+The packaging repo (`Self-Command/inkbloom`) hardcodes these paths in
 `scripts/build-package.mjs` as esbuild entry points, a copy source, or the
 package's type source:
 
@@ -81,7 +81,7 @@ listens to `server.watcher` for that reason.
 ## Adding a Vite plugin
 
 Register it in the `vite.plugins` array inside `updateConfig()` in `index.ts`.
-Give it a `shirone:`-prefixed name so it is identifiable in Vite's debug output,
+Give it a `inkbloom:`-prefixed name so it is identifiable in Vite's debug output,
 and gate anything package-mode-only on `paths.isPluginMode` — the dev server runs
 the same plugin list, so an ungated plugin that touches user paths will fail on
 the theme's own checkout.

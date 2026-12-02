@@ -16,7 +16,7 @@ const host = "127.0.0.1";
 const backendPort = 3080;
 const mongoPort = 27017;
 const publicOrigin =
-	process.env.SHIRONE_AI_PUBLIC_ORIGIN ?? "http://127.0.0.1:4321/studio/ai-app";
+	process.env.INKBLOOM_AI_PUBLIC_ORIGIN ?? "http://127.0.0.1:4321/studio/ai-app";
 const dataDirectory = join(app, ".data");
 const databaseDirectory = join(dataDirectory, "mongodb");
 const databaseLog = join(dataDirectory, "mongodb.log");
@@ -187,8 +187,8 @@ if (!existsSync(join(app, "librechat.yaml"))) {
 		"LibreChat configuration is missing. Restore tools/librechat/librechat.yaml; see docs/librechat-integration.md.",
 	);
 }
-if (!existsSync(join(app, "scripts", "shirone-workspace-mcp.mjs"))) {
-	throw new Error("ShiRone workspace MCP server is missing.");
+if (!existsSync(join(app, "scripts", "inkbloom-workspace-mcp.mjs"))) {
+	throw new Error("Inkbloom workspace MCP server is missing.");
 }
 if (!existsSync(join(app, "client", "dist", "index.html"))) {
 	throw new Error(
@@ -253,4 +253,4 @@ backendProcess.once("exit", (code) => {
 	}
 });
 await waitForPort(backendPort, 120_000);
-console.log(`[librechat] ready through ShiRone at ${publicOrigin}/`);
+console.log(`[librechat] ready through Inkbloom at ${publicOrigin}/`);

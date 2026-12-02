@@ -1,6 +1,6 @@
 /*
  * Atomic Editor live-preview styles are provided by its MIT package.
- * Only ShiRone theme mappings and block widgets live here.
+ * Only Inkbloom theme mappings and block widgets live here.
  */
 .as-write .cm-editor {
 	--atomic-editor-measure: 100%;
@@ -80,7 +80,7 @@
 	padding-inline: 36px;
 }
 
-.as-live-shi-rone-block {
+.as-live-inkbloom-block {
 	position: relative;
 	box-sizing: border-box;
 	width: 100%;
@@ -92,12 +92,12 @@
 	cursor: default;
 }
 
-.as-live-shi-rone-block:focus-visible {
+.as-live-inkbloom-block:focus-visible {
 	outline: 1px solid color-mix(in srgb, var(--primary) 70%, transparent);
 	outline-offset: 3px;
 }
 
-.as-live-shi-rone-state {
+.as-live-inkbloom-state {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -107,7 +107,7 @@
 	font: var(--m3e-type-body-small);
 }
 
-.as-live-shi-rone-frame {
+.as-live-inkbloom-frame {
 	display: block;
 	width: 100%;
 	height: 72px;
@@ -116,7 +116,7 @@
 	background: transparent;
 }
 
-.as-live-shi-rone-block[data-kind="inline"] {
+.as-live-inkbloom-block[data-kind="inline"] {
 	margin: 0;
 	border: 0;
 	border-radius: 0;
@@ -124,13 +124,13 @@
 	overflow: visible;
 }
 
-.as-live-shi-rone-block[data-kind="inline"] .as-live-shi-rone-frame {
+.as-live-inkbloom-block[data-kind="inline"] .as-live-inkbloom-frame {
 	height: 24px;
 	min-height: 0;
 	background: transparent;
 }
 
-.as-live-shi-rone-block[data-kind="inline"] .as-live-shi-rone-state {
+.as-live-inkbloom-block[data-kind="inline"] .as-live-inkbloom-state {
 	min-height: 32px;
 	padding: 0 4px;
 	justify-content: flex-start;

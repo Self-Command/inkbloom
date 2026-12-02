@@ -1,7 +1,7 @@
 // 校验 .agents/skills/ 下 AI 技能包的结构与引用完整性。
 // 用法：node scripts/check-skills.mjs
 // 通过 = 每个技能目录含 SKILL.md，frontmatter 合法（name 与目录一致、kebab-case、
-//        shirone- 前缀、description 非空），正文引用的仓库路径全部真实存在。
+//        inkbloom- 前缀、description 非空），正文引用的仓库路径全部真实存在。
 // 失败 = 打印问题清单并 exit 1。
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -96,8 +96,8 @@ for (const entry of entries) {
 	}
 	if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
 		fail(`${entry.name}/SKILL.md：name "${name}" 不是 kebab-case`);
-	} else if (!name.startsWith("shirone-")) {
-		fail(`${entry.name}/SKILL.md：name "${name}" 缺少 shirone- 前缀`);
+	} else if (!name.startsWith("inkbloom-")) {
+		fail(`${entry.name}/SKILL.md：name "${name}" 缺少 inkbloom- 前缀`);
 	}
 	if (!description) {
 		fail(`${entry.name}/SKILL.md：description 为空`);
@@ -120,7 +120,7 @@ if (existsSync(readmePath)) {
 	const readme = readFileSync(readmePath, "utf8");
 	const listedNames = new Set();
 	for (const match of readme.matchAll(
-		/\[(shirone-[a-z0-9-]+)\]\((shirone-[a-z0-9-]+)\/SKILL\.md\)/g,
+		/\[(inkbloom-[a-z0-9-]+)\]\((inkbloom-[a-z0-9-]+)\/SKILL\.md\)/g,
 	)) {
 		if (match[1] !== match[2]) {
 			fail(`README.md 技能名称与路径不一致：${match[1]} -> ${match[2]}`);

@@ -318,7 +318,7 @@ function warnUnmountedDirectories(sourceRoot, mounts) {
 		if (mounts[entry.name] || NON_CONTENT_DIRECTORIES.has(entry.name)) continue;
 		warn(
 			`Content repository's ${entry.name}/ has no matching mount point and will not be synced. ` +
-				"To sync it, declare it in shirone.content.json mounts.",
+				"To sync it, declare it in inkbloom.content.json mounts.",
 		);
 	}
 }
@@ -347,7 +347,7 @@ function syncMount(sourceRoot, sourceDir, targetDir, resolved) {
 		}
 		if (matchesAny(repoRelative, resolved.keep)) {
 			throw new Error(
-				`${repoRelative} is declared as code repository private in shirone.content.json keep, ` +
+				`${repoRelative} is declared as code repository private in inkbloom.content.json keep, ` +
 					"but content repository also provides a file with the same name. Please choose one.",
 			);
 		}

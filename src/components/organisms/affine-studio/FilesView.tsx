@@ -5,7 +5,7 @@
  * - packages/ui/src/elements/ListHeader/index.tsx
  * - packages/ui/src/elements/Table/index.tsx
  * - packages/ui/src/elements/FileManager/{index,FileToolbar,FilePreview}
- * The repository data source is ShiRone's read-only local Git adapter. No
+ * The repository data source is Inkbloom's read-only local Git adapter. No
  * upload, replace, delete or database semantics are implied by the donor UI.
  */
 
@@ -395,7 +395,7 @@ export function FilesView({
 				variables[property] = styles.getPropertyValue(property);
 		previewFrame.current?.contentWindow?.postMessage(
 			{
-				type: "shirone:studio-theme",
+				type: "inkbloom:studio-theme",
 				dark: document.documentElement.classList.contains("dark"),
 				variables,
 			},
@@ -506,7 +506,7 @@ export function FilesView({
 							</div>
 							<p>
 								{repo?.owner ? `${repo.owner} / ` : ""}
-								{repo?.name ?? "ShiRone"} ·{" "}
+								{repo?.name ?? "Inkbloom"} ·{" "}
 								{t(Key.asGFileCount, { count: files.length })}
 							</p>
 						</div>
@@ -546,7 +546,7 @@ export function FilesView({
 						/>
 						<nav aria-label={t(Key.asGFileTree)}>
 							<button type="button" onClick={() => navigate("")}>
-								{repo?.name ?? "ShiRone"}
+								{repo?.name ?? "Inkbloom"}
 							</button>
 							{breadcrumb.map((part, index) => {
 								const target = breadcrumb.slice(0, index + 1).join("/");
@@ -634,7 +634,7 @@ export function FilesView({
 							onClick={() => openFolder("")}
 						>
 							<Icon name="folder" size={16} />
-							<span>{repo?.name ?? "ShiRone"}</span>
+							<span>{repo?.name ?? "Inkbloom"}</span>
 						</button>
 						<div className="pl-folder-tree">
 							<FolderTree

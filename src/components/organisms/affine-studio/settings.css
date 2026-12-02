@@ -1,6 +1,6 @@
 /* AFFiNE settings page composition, MIT.
  * Geometry follows setting-sidebar, setting-header, setting-row and wrapper.
- * ShiRone supplies the semantic palette and font tokens. */
+ * Inkbloom supplies the semantic palette and font tokens. */
 .ahs-settings {
 	display: grid;
 	grid-template-columns: 210px minmax(0, 1fr);

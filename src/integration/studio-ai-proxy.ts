@@ -7,8 +7,8 @@ const PUBLIC_AI_PREFIX = "/studio/ai-app";
 
 /**
  * Keeps LibreChat as the internal AI implementation while exposing it through
- * the same origin as ShiRone. The browser only ever sees ports and routes owned
- * by the ShiRone development server.
+ * the same origin as Inkbloom. The browser only ever sees ports and routes owned
+ * by the Inkbloom development server.
  */
 export function registerStudioAiGateway(server: ViteDevServer): void {
 	const proxy = (req: IncomingMessage, res: ServerResponse) => {

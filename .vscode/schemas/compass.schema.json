@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "compass configuration override",
-  "description": "Shirone compass config schema generated from @/types/compassConfig.CompassConfig",
+  "description": "Inkbloom compass config schema generated from @/types/compassConfig.CompassConfig",
   "type": "object",
   "properties": {
     "enable": {

@@ -462,7 +462,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await expect(page.locator("#comments-title")).toBeVisible();
 
 		// 2. Twikoo 挂载容器与 test envId 数据属性正确
-		const wrapper = page.locator(".shirone-twikoo-wrapper");
+		const wrapper = page.locator(".inkbloom-twikoo-wrapper");
 		await expect(wrapper).toHaveCount(1);
 		await expect(wrapper).toHaveAttribute(
 			"data-twikoo-env-id",
@@ -491,7 +491,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 
 		await page.goto("/");
 		await expect(page.locator("#comments")).toHaveCount(0);
-		await expect(page.locator(".shirone-twikoo-wrapper")).toHaveCount(0);
+		await expect(page.locator(".inkbloom-twikoo-wrapper")).toHaveCount(0);
 		await expect(page.locator("#tcomment")).toHaveCount(0);
 		expect(twikooCssRequests).toHaveLength(0);
 	});
@@ -508,7 +508,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 
 		await page.goto("/");
 		await expect(page.locator("#comments")).toHaveCount(0);
-		await expect(page.locator(".shirone-giscus-wrapper")).toHaveCount(0);
+		await expect(page.locator(".inkbloom-giscus-wrapper")).toHaveCount(0);
 		expect(giscusRequests).toHaveLength(0);
 	});
 
@@ -546,7 +546,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 			await expect(page.locator("#comments")).toHaveCount(0);
 			await expect(
 				page.locator(
-					"shirone-waline, .shirone-waline-wrapper, [data-waline-style]",
+					"inkbloom-waline, .inkbloom-waline-wrapper, [data-waline-style]",
 				),
 			).toHaveCount(0);
 			const styles = await page.locator("style").allTextContents();
@@ -570,10 +570,10 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await expect(section).toHaveAttribute("aria-labelledby", "comments-title");
 		await expect(section.locator("#comments-title")).toBeVisible();
 		await expect(
-			section.locator(".shirone-twikoo-wrapper, .shirone-giscus-wrapper"),
+			section.locator(".inkbloom-twikoo-wrapper, .inkbloom-giscus-wrapper"),
 		).toHaveCount(0);
 
-		const wrapper = section.locator("shirone-waline");
+		const wrapper = section.locator("inkbloom-waline");
 		await expect(wrapper).toHaveAttribute(
 			"data-waline-script-url",
 			options.waline.scriptUrl,
@@ -978,7 +978,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await page.locator("#comments").scrollIntoViewIfNeeded();
 
 		// 骨架屏先渲染，iframe 挂载后 :has() 隐藏骨架屏
-		const wrapper = page.locator(".shirone-giscus-wrapper");
+		const wrapper = page.locator(".inkbloom-giscus-wrapper");
 		await expect(wrapper).toHaveCount(1);
 		const iframe = wrapper.locator("iframe.giscus-frame");
 		await expect(iframe).toHaveCount(1);
@@ -1022,12 +1022,12 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		);
 		await mockGiscus(page);
 		// 站点亮色 + 浏览器偏好暗色：外壳若只声明 light，Chromium 会给 iframe
-		// 强制铺上不透明深色画布，评论区出现黑底（Shirone#80）。
+		// 强制铺上不透明深色画布，评论区出现黑底（Inkbloom#80）。
 		await page.emulateMedia({ colorScheme: "dark" });
 		await page.goto("/posts/guide/");
 		await page.locator("#comments").scrollIntoViewIfNeeded();
 
-		const iframe = page.locator(".shirone-giscus-wrapper iframe.giscus-frame");
+		const iframe = page.locator(".inkbloom-giscus-wrapper iframe.giscus-frame");
 		await expect(iframe).toHaveCount(1);
 		await expect
 			.poll(() =>
@@ -1047,11 +1047,11 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await page.goto("/posts/guide/");
 		await page.locator("#comments").scrollIntoViewIfNeeded();
 
-		const wrapper = page.locator(".shirone-giscus-wrapper");
+		const wrapper = page.locator(".inkbloom-giscus-wrapper");
 		const iframe = wrapper.locator("iframe.giscus-frame");
 		await expect(iframe).toHaveCount(1);
 
-		// 切换暗色：applyThemeToDocument 派发 shirone:theme-change，
+		// 切换暗色：applyThemeToDocument 派发 inkbloom:theme-change，
 		// 组件向 iframe contentWindow 转发 giscus setConfig。
 		await page.evaluate(() => {
 			const state = window as Window & { __themeMessages?: unknown[] };
@@ -1063,7 +1063,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 			});
 			document.documentElement.classList.add("dark");
 			window.dispatchEvent(
-				new CustomEvent("shirone:theme-change", {
+				new CustomEvent("inkbloom:theme-change", {
 					detail: { isDark: true },
 				}),
 			);
@@ -1100,7 +1100,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await page.goto("/posts/guide/");
 		await page.locator("#comments").scrollIntoViewIfNeeded();
 		await expect(
-			page.locator(".shirone-giscus-wrapper iframe.giscus-frame"),
+			page.locator(".inkbloom-giscus-wrapper iframe.giscus-frame"),
 		).toHaveCount(1);
 
 		// 站内 Swup 导航离开再返回：新 wrapper 应重新挂载（client.js 一次性 IIFE，
@@ -1109,7 +1109,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 		await page.goBack();
 		await page.locator("#comments").scrollIntoViewIfNeeded();
 		await expect(
-			page.locator(".shirone-giscus-wrapper iframe.giscus-frame"),
+			page.locator(".inkbloom-giscus-wrapper iframe.giscus-frame"),
 		).toHaveCount(1);
 	});
 });

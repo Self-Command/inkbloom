@@ -48,12 +48,12 @@ export interface SyntaxLibraryProps {
 	mode?: SyntaxLibraryMode;
 }
 type ThemeSnapshot = {
-	type: "shirone:studio-theme";
+	type: "inkbloom:studio-theme";
 	dark: boolean;
 	variables: Record<string, string>;
 };
 const htmlCache = new Map<string, string>();
-const PREVIEW_HEIGHT_MESSAGE = "shirone:syntax-preview-height";
+const PREVIEW_HEIGHT_MESSAGE = "inkbloom:syntax-preview-height";
 const t = (key: Key, values: Record<string, string | number> = {}) =>
 	Object.entries(values).reduce(
 		(text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
@@ -122,13 +122,13 @@ function readTheme(): ThemeSnapshot {
 		if (property.startsWith("--"))
 			variables[property] = styles.getPropertyValue(property);
 	return {
-		type: "shirone:studio-theme",
+		type: "inkbloom:studio-theme",
 		dark: document.documentElement.classList.contains("dark"),
 		variables,
 	};
 }
 
-/** Every rendered preview is returned by Shirone's server renderer. An
+/** Every rendered preview is returned by Inkbloom's server renderer. An
  * offscreen card keeps only its source/metadata, not an active iframe runtime. */
 function NativeSyntaxPreview({
 	entry,

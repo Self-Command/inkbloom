@@ -1,5 +1,5 @@
 /** Adapted from AFFiNE 92fa9106, packages/frontend/component/src/ui/button/icon-button.tsx; MIT. See LICENSE.affine.
- * Changes: removed application build flags/services; mapped theme to Shirone. */
+ * Changes: removed application build flags/services; mapped theme to Inkbloom. */
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 import clsx from "clsx";
 import {

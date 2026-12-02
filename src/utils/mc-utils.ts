@@ -1,5 +1,5 @@
 /**
- * Material 3 dynamic color engine (Shirone).
+ * Material 3 dynamic color engine (Inkbloom).
  *
  * Thin wrapper over Google's `@material/material-color-utilities` (HCT color
  * space) — the same algorithm family FolkPatch's MaterialKolor wraps — so both

@@ -25,7 +25,7 @@
  */
 
 /** 表示「这个键不需要写进 YAML」。用哨兵而不是 `undefined`，避免与合法的空值混淆。 */
-export const OMIT = Symbol("shirone.config-diff.omit");
+export const OMIT = Symbol("inkbloom.config-diff.omit");
 
 /** 判断是否是纯对象（排除数组与 class 实例，与 `deepMerge` 的 `isPlainObject` 同义）。 */
 export function isPlainObject(value) {

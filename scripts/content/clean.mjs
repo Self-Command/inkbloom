@@ -103,11 +103,11 @@ function cacheTargets() {
 		},
 		{ path: ".astro/collections", label: "Astro collection schema cache" },
 		{
-			path: "node_modules/.cache/shirone",
+			path: "node_modules/.cache/inkbloom",
 			label: "Config validation cache and digest",
 		},
 		{
-			path: ".shirones",
+			path: ".inkbloom",
 			label: "Integration cache (loaded config modules, thumbnail digests)",
 		},
 		// 缩略图摘要缓存曾落在 public/ 下，会随构建产物发布；现在已移走，
@@ -711,7 +711,7 @@ if (resolved.mode === "external") {
 			: MANIFEST_FILE;
 	warn(
 		`Content source is still active (source: ${origin}). Next 'pnpm dev' or 'pnpm build' will immediately re-materialize content. ` +
-			"To stay in local mode permanently, remove this source or set SHIRONE_CONTENT_SYNC=0.",
+			"To stay in local mode permanently, remove this source or set INKBLOOM_CONTENT_SYNC=0.",
 	);
 }
 

@@ -18,7 +18,7 @@ const sourceDir = join(root, ".agents", "skills");
 const packageJson = JSON.parse(
 	readFileSync(join(root, "package.json"), "utf8"),
 );
-const pluginName = "shirone-ai";
+const pluginName = "inkbloom-ai";
 const pluginVersion = packageJson.version;
 
 function readOption(name) {
@@ -52,26 +52,26 @@ function pluginManifest() {
 	const authorName =
 		typeof packageJson.author === "string"
 			? packageJson.author
-			: (packageJson.author?.name ?? "Shirone contributors");
+			: (packageJson.author?.name ?? "Inkbloom contributors");
 	return {
 		name: pluginName,
 		version: pluginVersion,
 		description:
-			"Shirone theme skills for AI coding assistants and content workflows.",
+			"Inkbloom theme skills for AI coding assistants and content workflows.",
 		author: { name: authorName },
 		repository: packageJson.repository?.url,
 		license: packageJson.license,
-		keywords: ["shirone", "astro", "svelte", "blog-theme"],
+		keywords: ["inkbloom", "astro", "svelte", "blog-theme"],
 		skills: "./skills/",
 		interface: {
-			displayName: "Shirone AI Skills",
-			shortDescription: "Skills for developing and using the Shirone theme.",
+			displayName: "Inkbloom AI Skills",
+			shortDescription: "Skills for developing and using the Inkbloom theme.",
 			longDescription:
-				"A single installable bundle containing Shirone developer and user-facing skills.",
-			developerName: "Shirone contributors",
+				"A single installable bundle containing Inkbloom developer and user-facing skills.",
+			developerName: "Inkbloom contributors",
 			category: "Productivity",
 			capabilities: ["Write", "Code"],
-			defaultPrompt: ["Help me work with the Shirone theme."],
+			defaultPrompt: ["Help me work with the Inkbloom theme."],
 		},
 	};
 }
@@ -96,7 +96,7 @@ function discoverSkills() {
 function preparePlugin(destination, skills, force = false) {
 	const resolvedDestination = assertSafeOutputPath(destination);
 	if (existsSync(resolvedDestination)) {
-		const marker = join(resolvedDestination, ".shirone-skills-package");
+		const marker = join(resolvedDestination, ".inkbloom-skills-package");
 		if (!force && !existsSync(marker)) {
 			throw new Error(
 				`输出目录已存在且不是本工具生成的目录，请更换路径或使用 --force：${resolvedDestination}`,
@@ -107,7 +107,7 @@ function preparePlugin(destination, skills, force = false) {
 	mkdirSync(join(resolvedDestination, ".codex-plugin"), { recursive: true });
 	mkdirSync(join(resolvedDestination, "skills"), { recursive: true });
 	writeFileSync(
-		join(resolvedDestination, ".shirone-skills-package"),
+		join(resolvedDestination, ".inkbloom-skills-package"),
 		`${pluginName} ${pluginVersion}\n`,
 		"utf8",
 	);

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
 
-const outputDir = join(tmpdir(), "shirone-rewrite-status");
+const outputDir = join(tmpdir(), "inkbloom-rewrite-status");
 await mkdir(outputDir, { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });

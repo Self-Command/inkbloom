@@ -1,4 +1,4 @@
-# ShiRone Studio UI/UX 设计规格独立审查（复审 v2，历史）
+# Inkbloom Studio UI/UX 设计规格独立审查（复审 v2，历史）
 
 复审日期：2026-11-30
 复审对象：`docs/studio-ui-ux-design-spec-2026-11-30.md`（规格 v2，1421 行）
@@ -11,7 +11,7 @@
 
 剩余阻断项：**3**
 
-v2 已实质闭合 v1 的八项问题中的五项，并部分闭合另外三项。UX-001 至 UX-028 仍全部有设计落点，架构方向正确：保留 CodeMirror、AFFiNE/Payload/Chat UI 骨架、ShiRone token 与原生 Markdown 渲染。
+v2 已实质闭合 v1 的八项问题中的五项，并部分闭合另外三项。UX-001 至 UX-028 仍全部有设计落点，架构方向正确：保留 CodeMirror、AFFiNE/Payload/Chat UI 骨架、Inkbloom token 与原生 Markdown 渲染。
 
 当前不建议直接开始大规模修复。以下三个缺口会造成真实回归：
 

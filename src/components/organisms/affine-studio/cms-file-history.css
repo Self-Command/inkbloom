@@ -2,7 +2,7 @@
  * Payload CMS 3 admin adaptation, MIT.
  * Source structure: packages/ui/src/views/List, elements/ListHeader, elements/Table,
  * elements/FileManager, views/Versions and views/Version.
- * ShiRone owns the semantic palette, fonts, radii and light/dark theme bridge.
+ * Inkbloom owns the semantic palette, fonts, radii and light/dark theme bridge.
  */
 .pl-files,
 .pl-history {

@@ -29,11 +29,11 @@ async function listen(server, t) {
 }
 
 async function workspaceServer(t) {
-	const root = await mkdtemp(join(tmpdir(), "shirone-ai-http-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-ai-http-"));
 	t.after(async () => {
 		// The resolved deletion target must remain under the known temp parent.
 		assert.ok(resolve(root).startsWith(resolve(tmpdir()) + sep));
-		assert.ok(root.includes("shirone-ai-http-"));
+		assert.ok(root.includes("inkbloom-ai-http-"));
 		await rm(root, { recursive: true, force: true });
 	});
 	let mount;

@@ -2,13 +2,13 @@
 
 **Goal:** Build the approved high fidelity writing workspace by adapting the MIT AFFiNE frontend at commit `92fa91066c50a46dda955417de9ab2e27569ed9b`.
 
-**Architecture:** An isolated React island inside Shirone's existing Astro Layout. AFFiNE button, input, sidebar menu and view styles are vendored with their MIT notice. Application services are replaced by small local prototype adapters; the main blog keeps its Svelte runtime. The same Shirone font loader and theme engine supply every color and font. No rejected prototype code is reused.
+**Architecture:** An isolated React island inside Inkbloom's existing Astro Layout. AFFiNE button, input, sidebar menu and view styles are vendored with their MIT notice. Application services are replaced by small local prototype adapters; the main blog keeps its Svelte runtime. The same Inkbloom font loader and theme engine supply every color and font. No rejected prototype code is reused.
 
 **Scope:** Six real routes: content, write, AI, files, history and settings. Files/history read the real local Git repository through a read-only adapter and use the Payload CMS 3 admin structure. AFFiNE supplies the workspace/editor shell. HuggingFace Chat UI supplies the complete AI app, including a writing-page side panel. Local drafts/preferences persist in the browser. Git push is not implemented. The authorized scope includes real provider-configurable AI, workspace MCP file tools, a separate in-editor AI workflow, and an audited 183-example syntax gallery. Development preview uses the existing Markdown/MDX compiler and native runtime.
 
 **Tasks:**
 
-- [x] Vendor AFFiNE UI leaves and their source/changes manifest; bridge tokens to Shirone.
+- [x] Vendor AFFiNE UI leaves and their source/changes manifest; bridge tokens to Inkbloom.
 - [x] Add scoped React/Vanilla Extract integration in the shared integration entry.
 - [x] Implement workspace shell, search, navigation, theme controls and responsive rail.
 - [x] Implement content/file browsers from AFFiNE explorer composition and actual source files.

@@ -22,7 +22,7 @@ const excluded = new Set([
 	".references",
 	".studio-trash",
 	".studio-ai",
-	".shirones",
+	".inkbloom",
 	".cache",
 	"test-results",
 	"playwright-report",

@@ -4,7 +4,7 @@
  * 数据由页面层经 utils/anime-data.getAnimeList() 构建期取得后以 props 传入；
  * 筛选状态与搜索同步 URL（?status= / ?q=），与友链/动态/相册页同一交互语言。
  *
- * 布局形态：番剧页独立偏好（localStorage `shirone:anime-layout-mode`，默认 grid 海报网格），
+ * 布局形态：番剧页独立偏好（localStorage `inkbloom:anime-layout-mode`，默认 grid 海报网格），
  * 不与博客文章列表偏好耦合；工具栏提供快速切换按钮，切类后逐卡 FLIP 平移。
  */
 import Chips from "@components/atoms/action/Chips.svelte";
@@ -37,7 +37,7 @@ let {
 	pageSize?: number;
 } = $props();
 
-const ANIME_LAYOUT_KEY = "shirone:anime-layout-mode";
+const ANIME_LAYOUT_KEY = "inkbloom:anime-layout-mode";
 
 let query = $state("");
 let selectedStatus = $state("");

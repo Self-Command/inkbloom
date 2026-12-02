@@ -50,7 +50,7 @@ function getCalendarMarkup(html) {
 test("DatePicker and DateRangePicker labels match the Gregorian Latin-numbered grid", async () => {
 	const cacheRoot = join(projectRoot, "node_modules", ".cache");
 	mkdirSync(cacheRoot, { recursive: true });
-	const tempDir = mkdtempSync(join(cacheRoot, "shirone-date-picker-"));
+	const tempDir = mkdtempSync(join(cacheRoot, "inkbloom-date-picker-"));
 
 	try {
 		const DatePicker = await loadServerComponent(

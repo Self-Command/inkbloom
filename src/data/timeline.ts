@@ -6,7 +6,7 @@ import type { TimelineItem } from "@/types/timelineConfig";
 
 export const timelineData: TimelineItem[] = [
 	{
-		title: "Shirone Theme M3E Major Architecture Upgrade",
+		title: "Inkbloom Theme M3E Major Architecture Upgrade",
 		date: "2026.08",
 		category: "milestone",
 		subtitle: "Open Source Project",
@@ -21,7 +21,7 @@ export const timelineData: TimelineItem[] = [
 		links: [
 			{
 				label: "GitHub Repository",
-				url: "https://github.com/LyraVoid/Shirone",
+				url: "https://github.com/Self-Command/inkbloom",
 				icon: "fa7-brands:github",
 			},
 		],

@@ -31,7 +31,7 @@ sequenceDiagram
 #### 1. 启用部署工作流
 1. 主题根目录下已预置模板文件 `.github/workflows/deploy.yml.example`；
 2. 将其复制并重命名为 `.github/workflows/deploy.yml`（去掉 `.example` 后缀后 Actions 才会识别并执行）；
-3. 打开该文件，将 `CONTENT_REPOSITORY: OWNER/shirone-content` 替换为你自己的内容仓库；
+3. 打开该文件，将 `CONTENT_REPOSITORY: OWNER/inkbloom-content` 替换为你自己的内容仓库；
 4. 根据你的托管平台（如 Vercel、GitHub Pages、自有云服务器或 Deploy Hook），在文件末尾替换对应的发布步骤（模板末尾已提供四种平台的开箱即用示例）。
 
 #### 2. 流水线的核心保障机制
@@ -80,7 +80,7 @@ sequenceDiagram
 
 ```powershell
 pnpm content:eject          # 预演：仅打印迁移计划与生成清单
-pnpm content:eject --yes    # 实际执行（默认导出到 ../shirone-content）
+pnpm content:eject --yes    # 实际执行（默认导出到 ../inkbloom-content）
 pnpm content:eject --yes --out ..\my-content  # 指定自定义导出路径
 ```
 
@@ -88,7 +88,7 @@ pnpm content:eject --yes --out ..\my-content  # 指定自定义导出路径
 1. **生成内容仓标准结构**：在目标目录导出文章与数据，并生成 `README.md`、`.gitignore`、基础配置起步文件与 `trigger-build.yml` 触发脚本；
 2. **配置代码仓忽略**：自动将代码仓内的文章、数据等挂载目录写入 `.gitignore`，防止误提交；
 3. **安全取消 Git 跟踪**：执行 `git rm -r --cached` 让代码仓停止跟踪文章等文件，但物理文件仍保留在工作区，本地预览完全不受影响；
-4. **生成本地内容源指向**：在代码仓生成 `shirone.content.json`，将内容源自动指向导出的外部目录。
+4. **生成本地内容源指向**：在代码仓生成 `inkbloom.content.json`，将内容源自动指向导出的外部目录。
 
 > **为什么只导出站点身份配置？**  
 > `config/` 仅导出 `site.yaml`（站点基本信息）与 `profile.yaml`（个人信息）。刻意不全量导出所有默认配置，是为了避免把配置“写死”在当前主题版本，确保日后主题升级新增的默认值仍能自动生效。
@@ -98,17 +98,17 @@ pnpm content:eject --yes --out ..\my-content  # 指定自定义导出路径
 打开终端进入刚才导出的外部内容目录，将其初始化为独立的 Git 仓库并推送到你的 GitHub（推荐设为私有仓库）：
 
 ```bash
-cd ../shirone-content
+cd ../inkbloom-content
 git init -b main
 git add .
 git commit -m "feat: init content repo"
-git remote add origin https://github.com/OWNER/shirone-content.git
+git remote add origin https://github.com/OWNER/inkbloom-content.git
 git push -u origin main
 ```
 
 ### 第三步：配置自动化工作流与密钥
 
-1. **启用代码仓部署流水线**：在代码仓将 `.github/workflows/deploy.yml.example` 复制或重命名为 `deploy.yml`（去掉 `.example` 后缀），并将里面的 `CONTENT_REPOSITORY` 修改为你的内容仓库名（如 `OWNER/shirone-content`）；
+1. **启用代码仓部署流水线**：在代码仓将 `.github/workflows/deploy.yml.example` 复制或重命名为 `deploy.yml`（去掉 `.example` 后缀），并将里面的 `CONTENT_REPOSITORY` 修改为你的内容仓库名（如 `OWNER/inkbloom-content`）；
 2. **启用内容仓触发流水线**：若从模板仓库克隆内容仓，在内容仓将 `.github/workflows/trigger-build.yml.example` 复制或重命名为 `trigger-build.yml`（去掉 `.example` 后缀生效；通过 `pnpm content:eject` 自动生成的文件已默认就绪）；
 3. **配置仓库访问密钥**：
    - 在**内容仓库**的 `Settings > Secrets and variables > Actions` 中添加 Secret `DISPATCH_TOKEN`（个人访问令牌，需对代码仓拥有读写权限）；

@@ -2,7 +2,7 @@ const ROOT_SELECTOR = ".m3-option-group[data-option-group]";
 const TAB_SELECTOR = ".m3-option-group__tab";
 const PANEL_SELECTOR = ".m3-option-group__panel";
 const TABLIST_SELECTOR = ".m3-option-group__tablist";
-const STORAGE_PREFIX = "shirone:option-group:";
+const STORAGE_PREFIX = "inkbloom:option-group:";
 
 let listenersBound = false;
 

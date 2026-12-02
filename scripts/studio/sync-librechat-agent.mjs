@@ -14,7 +14,7 @@ async function mongoUri() {
 	const match = /^MONGO_URI\s*=\s*(.+)$/m.exec(source);
 	if (!match) {
 		throw new Error(
-			"[librechat] MONGO_URI is missing; cannot synchronize the ShiRone assistant policy.",
+			"[librechat] MONGO_URI is missing; cannot synchronize the Inkbloom assistant policy.",
 		);
 	}
 	return match[1].trim().replace(/^(['"])(.*)\1$/, "$2");
@@ -31,7 +31,7 @@ if (
 	!Array.isArray(spec.tools) ||
 	!Array.isArray(spec.mcpServerNames)
 ) {
-	throw new Error("[librechat] Invalid ShiRone assistant specification.");
+	throw new Error("[librechat] Invalid Inkbloom assistant specification.");
 }
 for (const agent of spec.agents) {
 	if (
@@ -40,7 +40,7 @@ for (const agent of spec.agents) {
 		typeof agent.description !== "string" ||
 		typeof agent.model !== "string"
 	) {
-		throw new Error("[librechat] Invalid ShiRone assistant variant.");
+		throw new Error("[librechat] Invalid Inkbloom assistant variant.");
 	}
 }
 
@@ -53,7 +53,7 @@ try {
 	const template = await collection.findOne({ id: spec.agents[0].id });
 	if (!template) {
 		throw new Error(
-			"[librechat] ShiRone base assistant is missing from MongoDB. Restore it with the documented agent provisioning data before starting AI.",
+			"[librechat] Inkbloom base assistant is missing from MongoDB. Restore it with the documented agent provisioning data before starting AI.",
 		);
 	}
 	for (const agent of spec.agents) {
@@ -118,7 +118,7 @@ try {
 		}
 	}
 	console.log(
-		`[librechat] ShiRone assistant variants synchronized (${spec.agents.length})`,
+		`[librechat] Inkbloom assistant variants synchronized (${spec.agents.length})`,
 	);
 } finally {
 	await client.close();

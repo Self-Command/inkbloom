@@ -1,4 +1,4 @@
-# ShiRone Studio UI/UX 设计规格
+# Inkbloom Studio UI/UX 设计规格
 
 日期：2026-11-30（规格 v3，已吸收两轮独立审查）
 状态：待最终复审，通过后作为实施基线
@@ -9,7 +9,7 @@
 > 本文是实现规格，不是视觉稿，也不是对 donor 项目的二次分发。
 > 实现前必须重新核对当前源码；写作台正在并行演进，审计报告中的行号和部分已完成项可能已经变化。
 > 任何实现都不得复制 donor 的品牌、布局组合、组件层级或第二套配色、字体系统。
-> ShiRone 的主题变量、字体、圆角、阴影、动效和 Markdown 渲染层是唯一视觉与语义真相。
+> Inkbloom 的主题变量、字体、圆角、阴影、动效和 Markdown 渲染层是唯一视觉与语义真相。
 
 ---
 
@@ -20,9 +20,9 @@
 - 内容、写作、文件、历史、设置是独立页面，不改成抽屉；
 - 标题在编辑器文档内，编辑区全宽、全高；
 - CodeMirror 继续作为 Markdown/MDX 的单一编辑真相，不切换为 TipTap；
-- 所有 ShiRone 语法继续来自同一 catalog，侧栏、全屏语法库和斜杠命令共享数据与原生渲染；
+- 所有 Inkbloom 语法继续来自同一 catalog，侧栏、全屏语法库和斜杠命令共享数据与原生渲染；
 - AFFiNE/Payload/Chat UI 的成熟页面骨架继续保留；
-- 所有新控件只消费 ShiRone 语义 token 和现有字体，不创建第二套视觉系统。
+- 所有新控件只消费 Inkbloom 语义 token 和现有字体，不创建第二套视觉系统。
 
 本轮必须推翻或修正的行为：
 
@@ -75,7 +75,7 @@
 | AI 外壳 | HuggingFace Chat UI | 保留完整会话、附件、Artifacts、工具、模型设置 | 不在宿主里重写聊天消息或第二套 AI 配置 |
 | AI 作用域 | Notion AI、AFFiNE AI | 工作区 / 当前文档 / 选区三种明确作用域，上下文 chip | 不把“当前文档快照”伪装成实时工作区记忆 |
 | 反馈与危险操作 | GitHub Primer、Material 3 | 对象名、影响、可恢复性、明确动词、撤销 toast | 不使用原生 `confirm`，不以刷新页面作为成功反馈 |
-| 视觉 | AFFiNE 结构、ShiRone / Material 3 token | 继承主题、字体、空间、圆角、阴影、动效 | 不新增调色板、不硬编码颜色、不引入第二套字体 |
+| 视觉 | AFFiNE 结构、Inkbloom / Material 3 token | 继承主题、字体、空间、圆角、阴影、动效 | 不新增调色板、不硬编码颜色、不引入第二套字体 |
 
 主要参考入口：
 
@@ -467,8 +467,8 @@ interface SlashAnchor {
 - 分组标题只在同组第一项前出现；
 - 搜索 header 只显示当前 `/query`、关闭按钮和 Esc 提示，不再创造第二个真实输入框；
 - 预览 caption 显示语法名称、中文说明和“插入”提示；
-- 预览 iframe 统一使用 ShiRone 原生 renderer，`pointer-events: none`；
-- 主题变量通过现有 `shirone:studio-theme` 桥接，iframe 不出现独立明暗主题。
+- 预览 iframe 统一使用 Inkbloom 原生 renderer，`pointer-events: none`；
+- 主题变量通过现有 `inkbloom:studio-theme` 桥接，iframe 不出现独立明暗主题。
 
 #### 键盘和 IME
 
@@ -591,7 +591,7 @@ iframe load error           → failed
 - 上下文状态 chip；
 - 更多菜单。
 
-该栏使用 ShiRone token；不重做 iframe 内的聊天 UI。打开侧聊后正文按真实布局列隐藏，不使用覆盖正文的抽屉。
+该栏使用 Inkbloom token；不重做 iframe 内的聊天 UI。打开侧聊后正文按真实布局列隐藏，不使用覆盖正文的抽屉。
 
 #### 全屏 `/studio/ai/` 宿主
 
@@ -610,7 +610,7 @@ iframe load error           → failed
 - 可展开诊断；
 - 不允许只显示空白 iframe 或无限 loading。
 
-移动端返回按钮、重试按钮均 ≥44×44px。全屏宿主栏仍需使用 ShiRone token，不创建独立导航系统。
+移动端返回按钮、重试按钮均 ≥44×44px。全屏宿主栏仍需使用 Inkbloom token，不创建独立导航系统。
 
 #### 验收
 
@@ -886,7 +886,7 @@ type StudioSearchResult = {
 1. 历史：撤销、重做；
 2. 块级：正文、标题、引用、列表、任务；
 3. 行内：粗体、斜体、删除线、行内代码、高亮、链接；
-4. 插入：表格、图片、脚注、分隔线、ShiRone 语法、全屏语法库；
+4. 插入：表格、图片、脚注、分隔线、Inkbloom 语法、全屏语法库；
 5. AI：文档助手、选区指令；
 6. 文档：预览、保存、发布。
 
@@ -1075,7 +1075,7 @@ URL：
 
 ```ts
 type ChatContextMessage = {
-  type: "shirone:chatui-context";
+  type: "inkbloom:chatui-context";
   contextId: string;
   revision: number;
   documentHash: string;
@@ -1085,14 +1085,14 @@ type ChatContextMessage = {
 };
 
 type ChatContextApplied = {
-  type: "shirone:chatui-context-applied";
+  type: "inkbloom:chatui-context-applied";
   contextId: string;
   revision: number;
   appliedAt: number;
 };
 
 type ChatContextFailed = {
-  type: "shirone:chatui-context-failed";
+  type: "inkbloom:chatui-context-failed";
   contextId: string;
   revision: number;
   message: string;
@@ -1291,7 +1291,7 @@ type ToolApprovalDecision = {
 - 明暗主题、色相变化、200% 文本缩放都执行；
 - Chat UI 内部的正文、次文字、边框、hover、错误和主按钮必须使用宿主 token 或数学等价派生；
 - 不允许 donor 的固定黑/白/Tailwind 中性色成为忽略主题的第二套表面；
-- 验证 `documentElement.dataset.shironeEmbedded === "true"`，以及 `color-scheme` 与宿主一致；
+- 验证 `documentElement.dataset.inkbloomEmbedded === "true"`，以及 `color-scheme` 与宿主一致；
 - 若某个 donor 组件无法映射 token，必须用宿主语义类覆盖，并以 computed style 断言最终颜色。
 
 ---
@@ -1509,7 +1509,7 @@ URL 规则：
 
 ### 14.2 iframe token 覆盖
 
-- `initShironeHost()` 设置 `data-shirone-embedded=true` 后，Chat UI 必须切换到 ShiRone token 映射；
+- `initInkbloomHost()` 设置 `data-inkbloom-embedded=true` 后，Chat UI 必须切换到 Inkbloom token 映射；
 - 承载正文、次文字、表面、边框、输入、hover、错误和主按钮的组件不得直接以固定黑/白或 Tailwind 中性色作为最终 computed 值；
 - 主题变量变化后，iframe 内这些组件的 computed color 必须变化并与宿主语义一致；
 - iframe 内文本使用 `--font-sans`，代码使用等宽字体；

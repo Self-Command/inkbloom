@@ -38,7 +38,7 @@ let uncategorized = $state(false);
 let groupBy = $state<string>("year");
 let restoredCollapsed = $state<Record<string, boolean> | undefined>(undefined);
 
-const COLLAPSED_STORAGE_KEY = "shirone:archive-collapsed";
+const COLLAPSED_STORAGE_KEY = "inkbloom:archive-collapsed";
 
 function collapsedViewKey() {
 	if (uncategorized) return `${groupBy}:uncategorized`;

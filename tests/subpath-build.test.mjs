@@ -22,9 +22,9 @@ test("subpath build output does not contain un-prefixed theme internal routes", 
 	}
 	walk(distDir);
 
-	// Check if this dist was built with /Shirone base
+	// Check if this dist was built with /Inkbloom base
 	const indexHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
-	if (!indexHtml.includes('href="/Shirone/')) {
+	if (!indexHtml.includes('href="/Inkbloom/')) {
 		return;
 	}
 

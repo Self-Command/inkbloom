@@ -7,7 +7,7 @@ const modules = new Map<string, string>();
  * no alternate MDX compiler and no temporary source files are introduced. */
 export function studioMdxPreviewPlugin(): Plugin {
 	return {
-		name: "shirone:studio-mdx-preview",
+		name: "inkbloom:studio-mdx-preview",
 		enforce: "pre",
 		resolveId(id) {
 			if (modules.has(id)) return id;

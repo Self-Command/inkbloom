@@ -80,7 +80,7 @@ test("supports direct attributes with one document-local accordion name", async 
 :::`);
 
 	assert.match(html, /data-collapse-mode="accordion"/);
-	assert.equal(html.match(/name="shirone-collapse-1"/g)?.length, 3);
+	assert.equal(html.match(/name="inkbloom-collapse-1"/g)?.length, 3);
 	assert.equal(html.match(/<details[^>]* open/g)?.length, 1);
 	assert.match(html, /<details[^>]* open[^>]*>[\s\S]*?Second/);
 });

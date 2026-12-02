@@ -1,4 +1,4 @@
-# ShiRone Studio 上线验收（2026-11-30）
+# Inkbloom Studio 上线验收（2026-11-30）
 
 ## 结论
 
@@ -51,7 +51,7 @@
 - 28/28 页面主文档返回 HTTP 200；
 - 除 AI 状态预检 404 外，内容、写作、数据、文件、历史、设置页面无 console error、pageerror、4xx/5xx；
 - 所有视口 `scrollWidth <= innerWidth + 1`，无页面级横向溢出；
-- 明暗主题跟随 ShiRone token，字体继承正常；
+- 明暗主题跟随 Inkbloom token，字体继承正常；
 - 内容、数据、文件、历史、设置的关键入口可点击并加载真实数据。
 
 ## 通过项
@@ -193,7 +193,7 @@ draft: true
 ## P2 风险
 
 - 当前 `dist` 构建早于本轮媒体/AI 源码；必须在最终收口后重新 `pnpm build` 并再次扫描。
-- 结构化数据/设置页包含英文内容标题（如 Mizuki、About Shirone），属于用户数据，不是 UI 英文回退，不按缺陷处理。
+- 结构化数据/设置页包含英文内容标题（如 Mizuki、About Inkbloom），属于用户数据，不是 UI 英文回退，不按缺陷处理。
 - 媒体卡目前无明显上传中可取消操作；大视频上传时应补充取消/重试和失败清单。
 - 当前 dev 工具栏在移动端底部可见；这是开发态 UI，不应进入生产。
 
@@ -214,8 +214,8 @@ draft: true
 
 - 用户唯一访问入口：`http://127.0.0.1:4321/studio/`。
 - AI 页面统一走同源 `http://127.0.0.1:4321/studio/ai-app/`；页面、静态资源、
-  API 和 SSE 均由 ShiRone 网关代理，浏览器不再直连 `:3080`。
-- `pnpm dev` 同时启动 ShiRone、LibreChat 和 MongoDB；LibreChat 只作为内部服务。
+  API 和 SSE 均由 Inkbloom 网关代理，浏览器不再直连 `:3080`。
+- `pnpm dev` 同时启动 Inkbloom、LibreChat 和 MongoDB；LibreChat 只作为内部服务。
 - 全新 BrowserContext 打开 `/studio/ai/` 和写作页侧栏，均直接出现中文消息输入，
   `form#login-form` 数量为 0。
 - 预置过期 `refreshToken` 后仍可自动恢复，不停留在登录页。
@@ -237,7 +237,7 @@ tests/site/affine-navigation-labels.spec.ts                 49 passed
 - 欢迎标题高度 `34px`，不再被 `28px` 行高裁切；
 - `scrollWidth === innerWidth`，无横向溢出；
 - 输入框底部 `844px`，仍在可视区内；
-- `lang=zh-Hans`、`data-shirone-embedded=true`，登录表单为 0。
+- `lang=zh-Hans`、`data-inkbloom-embedded=true`，登录表单为 0。
 
 ### 静态门禁
 
@@ -245,6 +245,6 @@ tests/site/affine-navigation-labels.spec.ts                 49 passed
 - `pnpm check`：0 errors / 0 warnings / 2 既有 hints。
 - Astro 生产构建：47 pages；随后完成 studio prune、Pagefind 和字体预算检查。
 - `dist`：596 files，`dist/studio` 不存在。
-- 私有配置扫描：`SHIRONE SYNTAX AUTHORITY`、`.studio-ai`、`chatui.json` 命中 0。
+- 私有配置扫描：`INKBLOOM SYNTAX AUTHORITY`、`.studio-ai`、`chatui.json` 命中 0。
 - 密钥格式扫描命中 1 处，位于加密演示文章的密文字符串内部，是随机 ciphertext
   偶然包含 `sk-` 片段，不是供应商凭据；仓库真实 API Key 未进入 `dist`。

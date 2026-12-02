@@ -1,5 +1,5 @@
 /**
- * Block scanner for ShiRone-specific Live Preview widgets.
+ * Block scanner for Inkbloom-specific Live Preview widgets.
  *
  * This follows the block-preview model used by SilverBullet
  * (MIT, silverbulletmd/silverbullet@90f93c4a): ordinary Markdown stays in

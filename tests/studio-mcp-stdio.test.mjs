@@ -17,9 +17,9 @@ const sdkRoot = join(
 );
 const available =
 	existsSync(join(sdkRoot, "client", "index.js")) &&
-	existsSync(join(app, "scripts", "shirone-workspace-mcp.mjs"));
+	existsSync(join(app, "scripts", "inkbloom-workspace-mcp.mjs"));
 
-test("LibreChat stdio MCP executes all nine ShiRone workspace tools", {
+test("LibreChat stdio MCP executes all nine Inkbloom workspace tools", {
 	skip: available ? false : "LibreChat dependencies are not installed",
 }, async () => {
 	const { Client } = await import(
@@ -33,12 +33,12 @@ test("LibreChat stdio MCP executes all nine ShiRone workspace tools", {
 	const path = `${relativeDirectory}/proof.md`;
 	const renamedPath = `${relativeDirectory}/proof-renamed.md`;
 	const client = new Client(
-		{ name: "shirone-mcp-test", version: "1.0.0" },
+		{ name: "inkbloom-mcp-test", version: "1.0.0" },
 		{ capabilities: {} },
 	);
 	const transport = new StdioClientTransport({
 		command: process.execPath,
-		args: ["--experimental-strip-types", "scripts/shirone-workspace-mcp.mjs"],
+		args: ["--experimental-strip-types", "scripts/inkbloom-workspace-mcp.mjs"],
 		cwd: app,
 		stderr: "pipe",
 	});
@@ -51,7 +51,7 @@ test("LibreChat stdio MCP executes all nine ShiRone workspace tools", {
 	await client.connect(transport);
 	try {
 		const instructions = client.getInstructions();
-		assert.match(instructions ?? "", /SHIRONE SYNTAX AUTHORITY/);
+		assert.match(instructions ?? "", /INKBLOOM SYNTAX AUTHORITY/);
 		assert.match(instructions ?? "", /23 families \/ 34 declared forms/);
 		const tools = await client.listTools();
 		assert.deepEqual(tools.tools.map((tool) => tool.name).sort(), [
@@ -82,7 +82,7 @@ test("LibreChat stdio MCP executes all nine ShiRone workspace tools", {
 		assert.equal(rejected.isError, true);
 		assert.match(
 			rejected.content?.find((part) => part.type === "text")?.text ?? "",
-			/unsupported ShiRone syntax/i,
+			/unsupported Inkbloom syntax/i,
 		);
 		const created = value(
 			await client.callTool({

@@ -2,7 +2,7 @@
 
 ## 目标
 
-编辑器 AI 必须只生成 ShiRone 能解析的 Markdown，同时避免把完整语法文档、当前文章和历史消息一次性塞入模型导致延迟、注意力稀释或语法漂移。
+编辑器 AI 必须只生成 Inkbloom 能解析的 Markdown，同时避免把完整语法文档、当前文章和历史消息一次性塞入模型导致延迟、注意力稀释或语法漂移。
 
 权威事实源只有：
 
@@ -10,7 +10,7 @@
 - `src/plugins/markdown/authoring-index.json`（由 `syntax-catalog.ts` 和 manifest 在构建期生成）
 - 该 manifest 指向的注册器、样式和运行时代码
 
-不需要、也不允许再维护第二份“AI 自己理解的 ShiRone 语法”。
+不需要、也不允许再维护第二份“AI 自己理解的 Inkbloom 语法”。
 
 ## 成熟项目调研
 
@@ -61,7 +61,7 @@ Cursor 的规则模型明确分为 Always、Apply Intelligently、Apply to Speci
 - `aider/models.py`
   - 聊天历史预算按模型上下文比例设置，并设置最小/最大边界。
 
-## Shirone 适配
+## Inkbloom 适配
 
 实现位于 `src/integration/studio-syntax-context.ts`，采用上述项目相同的分层，而不是每次请求发送完整文档。
 
@@ -136,7 +136,7 @@ Cursor 的规则模型明确分为 Always、Apply Intelligently、Apply to Speci
 - manifest 增删语法族或表单会自动进入全量索引；测试会断言覆盖数量。
 - `syntax-catalog.ts` 变化后由 `dev` / `start` / `build` 启动阶段重新生成作者索引；索引指纹同时覆盖 manifest 和 183 条示例。
 - `src/utils/markdown-extensions.mjs` 的用户自定义插件没有静态 manifest 元数据，AI 不会猜测其语法。
-- 输出审计目前验证指令族，不验证所有属性值组合；属性语义仍由 manifest 和最终 ShiRone 预览负责。
+- 输出审计目前验证指令族，不验证所有属性值组合；属性语义仍由 manifest 和最终 Inkbloom 预览负责。
 - 标准 CommonMark/GFM 由模型原有能力处理，不在每次请求中重复整本 Markdown 规范。
 
 ## 验证

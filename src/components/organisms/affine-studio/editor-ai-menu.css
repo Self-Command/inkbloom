@@ -1,7 +1,7 @@
 /*
  * Visual adaptation of Plate's AI command menu (MIT, udecode/plate).
  * Layout and interaction follow the donor; color, typography, borders,
- * elevation and dark mode resolve exclusively through ShiRone/AFFiNE tokens.
+ * elevation and dark mode resolve exclusively through Inkbloom/AFFiNE tokens.
  */
 .as-ai-menu {
 	position: fixed;

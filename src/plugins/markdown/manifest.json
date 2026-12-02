@@ -1,6 +1,6 @@
 {
 	"schema": 1,
-	"note": "Shirone 已支持的自定义 Markdown 作者语法单一索引。只登记生产可用语法；研究计划与未落地能力不得提前加入。",
+	"note": "Inkbloom 已支持的自定义 Markdown 作者语法单一索引。只登记生产可用语法；研究计划与未落地能力不得提前加入。",
 	"stylesheetPacks": [
 		{
 			"id": "abbreviations",
@@ -114,7 +114,7 @@
 			"name": "Abbreviation",
 			"status": "stable",
 			"category": "inline-extension",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "使用标准缩写定义行，为当前文章中匹配的术语输出带完整释义的原生 abbr 元素。",
 			"forms": [
 				{
@@ -165,7 +165,7 @@
 			"name": "AcFun Video",
 			"status": "stable",
 			"category": "leaf-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将受限 AcFun 视频 ID 渲染为可访问的 SSR 视频 facade，并在接近视口时预加载或由点击加载 AcFun 播放器。",
 			"forms": [
 				{
@@ -290,7 +290,7 @@
 			"name": "ArtPlayer Video",
 			"status": "stable",
 			"category": "leaf-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "Renders a validated video source as an accessible SSR native video player without a client-side player dependency.",
 			"forms": [
 				{
@@ -351,7 +351,7 @@
 			"status": "stable",
 			"category": "inline-extension",
 			"studioSection": "media",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "Renders a validated audio source as a plain inline label with a compact speaker playback control.",
 			"forms": [
 				{
@@ -391,7 +391,7 @@
 			},
 			"docs": [
 				"src/content/posts/audio-reader.md",
-				".agents/skills/shirone-markdown-syntax/SKILL.md"
+				".agents/skills/inkbloom-markdown-syntax/SKILL.md"
 			],
 			"tests": [
 				"tests/plugins/markdown/inline/audio-reader.test.mjs",
@@ -407,7 +407,7 @@
 			"name": "Bilibili Video",
 			"status": "stable",
 			"category": "leaf-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将受限 BV 号渲染为可访问的 SSR 视频 facade，并在接近视口时预加载或由点击加载 Bilibili 播放器。",
 			"forms": [
 				{
@@ -474,7 +474,7 @@
 			"status": "stable",
 			"category": "container",
 			"studioSection": "files",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将多文件代码示例或本地目录渲染为可折叠目录导航与可切换代码面板。",
 			"forms": [
 				{
@@ -546,7 +546,7 @@
 			"name": "Collapse Panels",
 			"status": "stable",
 			"category": "container",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将一个顶层无序列表渲染为原生折叠面板组，并支持独立多开或手风琴单开模式。",
 			"forms": [
 				{
@@ -615,7 +615,7 @@
 			"name": "Content Annotation",
 			"status": "stable",
 			"category": "inline-extension",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "通过行内标签引用文章内集中定义的补充说明，并使用原生 Popover 在需要时显示内容。",
 			"forms": [
 				{
@@ -746,7 +746,7 @@
 			"name": "Field Cards",
 			"status": "stable",
 			"category": "container",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将 API、组件 Props 或配置字段渲染为结构化参数卡片。",
 			"forms": [
 				{
@@ -803,7 +803,7 @@
 			"status": "stable",
 			"category": "container",
 			"studioSection": "files",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将嵌套 Markdown 列表或终端 tree 输出转换为可折叠文件树。",
 			"forms": [
 				{
@@ -866,13 +866,13 @@
 			"name": "GitHub Repository Card",
 			"status": "stable",
 			"category": "leaf-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "根据 owner/repo 渲染可访问的仓库卡片，并按需读取 GitHub API 的仓库元数据。",
 			"forms": [
 				{
 					"kind": "leaf-directive",
 					"pattern": "::github{repo=\"owner/repo\"}",
-					"example": "::github{repo=\"LyraVoid/Shirone\"}"
+					"example": "::github{repo=\"Self-Command/inkbloom\"}"
 				}
 			],
 			"attributes": [
@@ -913,7 +913,7 @@
 			"status": "stable",
 			"category": "container",
 			"studioSection": "media",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将容器内 Markdown 图片渲染为响应式画廊，并按容器隔离灯箱分组。",
 			"forms": [
 				{
@@ -963,7 +963,7 @@
 			"status": "stable",
 			"category": "inline-extension",
 			"studioSection": "media",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "在图片 alt 中使用 w-N% 控制独立图片宽度，并将 Markdown title 渲染为可见图注。",
 			"forms": [
 				{
@@ -1009,7 +1009,7 @@
 			"status": "stable",
 			"category": "inline-extension",
 			"studioSection": "files",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "在构建期将仓库内 Markdown 文件或其中的行范围、命名区域展开到当前文章。",
 			"forms": [
 				{
@@ -1066,7 +1066,7 @@
 			"name": "Marker Highlight",
 			"status": "stable",
 			"category": "inline-extension",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "使用双等号高亮正文短语，并以可选语义变体表达不同强调层级。",
 			"forms": [
 				{
@@ -1196,7 +1196,7 @@
 			"name": "Option Groups",
 			"status": "stable",
 			"category": "container",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将多个完整 Markdown 片段渲染为可同步、可记忆且支持键盘操作的 M3E 选项组。",
 			"forms": [
 				{
@@ -1255,7 +1255,7 @@
 			"name": "Inline Spoiler",
 			"status": "stable",
 			"category": "text-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将 text directive 输出为 spoiler 自定义元素并使用 CSS 隐藏内容。",
 			"forms": [
 				{
@@ -1285,7 +1285,7 @@
 			"name": "Steps",
 			"status": "stable",
 			"category": "container",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将单个有序列表增强为无外框的序号导轨步骤流，非法或混合输入保留为普通 Markdown。",
 			"forms": [
 				{
@@ -1335,7 +1335,7 @@
 			"name": "YouTube Video",
 			"status": "stable",
 			"category": "leaf-directive",
-			"source": "shirone",
+			"source": "inkbloom",
 			"summary": "将受限 YouTube 视频 ID 渲染为可访问的 SSR 视频 facade，并在接近视口时预加载或由点击加载 privacy-enhanced 播放器。",
 			"forms": [
 				{

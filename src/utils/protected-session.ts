@@ -3,10 +3,10 @@ import type {
 	ProtectedSession,
 } from "@/types/protectedContent";
 
-const SESSION_PREFIX = "shirone:protected:v1:";
+const SESSION_PREFIX = "inkbloom:protected:v1:";
 const SESSION_TTL = 30 * 60 * 1000;
 
-const MEMORY_KEY = Symbol.for("shirone.protected.sessions.v1");
+const MEMORY_KEY = Symbol.for("inkbloom.protected.sessions.v1");
 const memoryHost = globalThis as typeof globalThis & Record<symbol, unknown>;
 const memory =
 	(memoryHost[MEMORY_KEY] as Map<string, ProtectedSession> | undefined) ??

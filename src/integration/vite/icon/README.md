@@ -1,6 +1,6 @@
 # `vite/icon/`
 
-`Icon.svelte` imports `virtual:shirone-icons`, a tree-shaken subset
+`Icon.svelte` imports `virtual:inkbloom-icons`, a tree-shaken subset
 of the installed `@iconify-json/*` sets. Tree-shaking is the reason this exists:
 
 | | icons | size |
@@ -18,7 +18,7 @@ and in one request.
 - `collections.ts` scans the sources, resolves each referenced glyph through
   its alias chain and returns the source of the module. It writes nothing.
 - `regeneration.ts` is the Vite plugin that serves that source as
-  `virtual:shirone-icons` and keeps it current.
+  `virtual:inkbloom-icons` and keeps it current.
 
 ## One module, both modes
 
@@ -68,12 +68,12 @@ Every place an icon name can be written and end up rendered:
 | `<project>/src` | component and layout overrides, the project's own pages |
 | `contentDir` | posts, moments, spec pages |
 | `configDir`, `dataDir` | TS config and data overrides, e.g. `profileConfig.ts` |
-| targets of `ShironesOptions.components` | explicit overrides, scanned as single files |
+| targets of `InkbloomOptions.components` | explicit overrides, scanned as single files |
 
 The list has no mode check, so an icon that works in a source checkout also
 works in a project that installs the package. In source mode `<project>/src` is
 `packageSrc` and already contains the other three; in package mode they default
-to `shirones/`. `options.paths` can move any of them outside `src/`, which is
+to `inkbloom/`. `options.paths` can move any of them outside `src/`, which is
 why they are listed on their own. Roots overlap freely: each file is read once.
 
 A directory named `generated` is skipped: the collection used to be written to

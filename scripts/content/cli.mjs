@@ -1,5 +1,5 @@
 /**
- * Shirone 内容体系统一 CLI 分发器与帮助入口。
+ * Inkbloom 内容体系统一 CLI 分发器与帮助入口。
  *
  * 用法：
  *   pnpm content --help                     # 查看全套指令说明与核心工作流关系
@@ -68,7 +68,7 @@ const COMMAND_MAP = {
 function printHelp() {
 	console.log(
 		[
-			"Shirone Content Separation CLI Toolchain",
+			"Inkbloom Content Separation CLI Toolchain",
 			"",
 			"Usage:",
 			"  pnpm content <command> [options]",

@@ -2,7 +2,7 @@
 title: Markdown Abbreviations
 published: 2026-08-28
 description: Define common acronyms once and keep their full meaning available in normal article text.
-tags: [Demo, Markdown, Typography, Shirone]
+tags: [Demo, Markdown, Typography, Inkbloom]
 category: Guides
 lang: en
 draft: false

@@ -3,7 +3,7 @@
  * blocksuite/affine/widgets/slash-menu/src/{slash-menu-popover,styles}.ts.
  * Retains group headings, 44px icon rows, hover selection, editor-kept focus,
  * arrow/Enter navigation, and the adjacent figure/caption preview. The preview
- * figure is Shirone's real renderer rather than a donor illustration.
+ * figure is Inkbloom's real renderer rather than a donor illustration.
  */
 
 import { Button, Icon, IconButton } from "@components/molecules/affine/ui";
@@ -195,7 +195,7 @@ export function SlashCommandMenu({
 				variables[property] = styles.getPropertyValue(property);
 		frame.current?.contentWindow?.postMessage(
 			{
-				type: "shirone:studio-theme",
+				type: "inkbloom:studio-theme",
 				dark: document.documentElement.classList.contains("dark"),
 				variables,
 			},

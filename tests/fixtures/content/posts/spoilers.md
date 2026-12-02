@@ -1,8 +1,8 @@
 ---
 title: Markdown Spoilers
 published: 2026-08-28
-description: Hide inline answers while keeping spoiler content accessible in Shirone Markdown.
-tags: [Demo, Markdown, Accessibility, Shirone]
+description: Hide inline answers while keeping spoiler content accessible in Inkbloom Markdown.
+tags: [Demo, Markdown, Accessibility, Inkbloom]
 category: Guides
 lang: en
 draft: false

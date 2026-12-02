@@ -6,18 +6,18 @@ import type { ProjectItem } from "@/types/projectsConfig";
 
 export const projectsData: ProjectItem[] = [
 	{
-		key: "shirone",
-		title: "Shirone",
+		key: "inkbloom",
+		title: "Inkbloom",
 		summary:
-			"An Astro blog theme shaped around an M3E component system, expressive content, and resilient client navigation.",
-		category: "theme",
+			"Hua Luo Shen 的个人博客与写作台：Markdown、AI 协作和 Git 发布。",
+		category: "website",
 		phase: "building",
-		technologies: ["Astro", "Svelte", "TypeScript", "Tailwind CSS"],
+		technologies: ["Astro", "Svelte", "TypeScript", "AI", "CMS"],
 		icon: "material-symbols:deployed-code-outline-rounded",
-		cover: "/assets/projects/shirone.webp",
-		coverAlt: "Shirone theme homepage preview",
+		cover: "/assets/projects/inkbloom.webp",
+		coverAlt: "Inkbloom 站点标识",
 		featured: true,
-		repository: "https://github.com/LyraVoid/Shirone",
+		repository: "https://github.com/Self-Command/inkbloom",
 		year: "2026",
 	},
 	{

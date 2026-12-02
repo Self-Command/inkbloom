@@ -70,7 +70,7 @@ interface EmojiSupport {
  * 自定义元素的连接/断开回调同时覆盖直达、Swup 替换与缓存页面返回，
  * 无需在持久壳上注册额外的全局监听器。
  */
-class ShironeWaline extends HTMLElement {
+class InkbloomWaline extends HTMLElement {
 	private instance?: WalineInstance;
 	private observer?: IntersectionObserver;
 	private controlsObserver?: MutationObserver;
@@ -487,7 +487,7 @@ class ShironeWaline extends HTMLElement {
 					: undefined,
 			};
 		} catch (error) {
-			console.warn("[Shirone Comments] Waline emoji input unavailable:", error);
+			console.warn("[Inkbloom Comments] Waline emoji input unavailable:", error);
 			return { option };
 		}
 	}
@@ -536,13 +536,13 @@ class ShironeWaline extends HTMLElement {
 			this.stylesheet?.remove();
 			container.replaceChildren();
 			this.setState("error");
-			console.error("[Shirone Comments] Waline initialization failed:", error);
+			console.error("[Inkbloom Comments] Waline initialization failed:", error);
 		} finally {
 			if (generation === this.generation) this.loading = false;
 		}
 	}
 }
 
-if (!customElements.get("shirone-waline")) {
-	customElements.define("shirone-waline", ShironeWaline);
+if (!customElements.get("inkbloom-waline")) {
+	customElements.define("inkbloom-waline", InkbloomWaline);
 }

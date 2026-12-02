@@ -256,7 +256,7 @@ export interface MediaUrlFieldProps {
 }
 
 /**
- * Shared URL + upload + media-library control. ShiRone-owned data and content
+ * Shared URL + upload + media-library control. Inkbloom-owned data and content
  * forms all use this adapter so media validation and upload stay single-source.
  */
 export function MediaUrlField({

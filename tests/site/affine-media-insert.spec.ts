@@ -27,7 +27,7 @@ function lineText(page: Page): Promise<string> {
 		.then((lines) => lines.join("\n"));
 }
 
-test("media toolbar uses one icon family and inserts native ShiRone Markdown", async ({
+test("media toolbar uses one icon family and inserts native Inkbloom Markdown", async ({
 	page,
 }) => {
 	await newDraft(page);

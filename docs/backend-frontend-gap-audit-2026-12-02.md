@@ -1,7 +1,7 @@
 # 后台与前端功能缺口审计
 
 日期：2026-12-02  
-仓库：`C:\Users\BY9700\Desktop\SpaceDo\Shirone`
+仓库：Inkbloom 项目根目录
 
 ## 审计范围
 
@@ -25,8 +25,8 @@
    - 文件：`src/components/organisms/affine-studio/DataWorkspace.tsx`、`src/integration/studio-data.ts`。
 
 2. **图片宽高参数导致实时预览/阅读视图重复显示**
-   - Atomic 自带 `imageBlocks()` 与 ShiRone 块预览同时接管同一张 Markdown 图片。
-   - 已移除冲突的 Atomic 图片块扩展；所有 Markdown 图片统一走 ShiRone 渲染，表格内图片继续由 Atomic 表格组件处理。
+   - Atomic 自带 `imageBlocks()` 与 Inkbloom 块预览同时接管同一张 Markdown 图片。
+   - 已移除冲突的 Atomic 图片块扩展；所有 Markdown 图片统一走 Inkbloom 渲染，表格内图片继续由 Atomic 表格组件处理。
    - 文件：`src/components/organisms/affine-studio/live-preview/editor-mode.ts`、`advanced-blocks.ts`。
 
 3. **结构化数据只覆盖 7 个模块**

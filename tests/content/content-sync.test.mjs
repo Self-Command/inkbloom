@@ -46,7 +46,7 @@ function commitAll(root, message = "test: fixture") {
 
 /** 造一对「代码仓 / 内容仓」骨架，尽量贴近真实目录布局。 */
 function createFixture() {
-	const base = mkdtempSync(join(tmpdir(), "shirone-content-"));
+	const base = mkdtempSync(join(tmpdir(), "inkbloom-content-"));
 	const repo = join(base, "repo");
 	const content = join(base, "content");
 
@@ -80,7 +80,7 @@ function runSync(fixture, { args = [], env = {}, expectFailure = false } = {}) {
 			...process.env,
 			CONTENT_DIR: fixture.content,
 			CONTENT_REPO_URL: "",
-			SHIRONE_CONTENT_SYNC: "",
+			INKBLOOM_CONTENT_SYNC: "",
 			...env,
 		},
 	};
@@ -128,11 +128,11 @@ describe("content sync", () => {
 		}
 	});
 
-	it("SHIRONE_CONTENT_SYNC=0 可强制回到 local 模式", () => {
+	it("INKBLOOM_CONTENT_SYNC=0 可强制回到 local 模式", () => {
 		const fixture = createFixture();
 		try {
 			const { stdout } = runSync(fixture, {
-				env: { SHIRONE_CONTENT_SYNC: "0" },
+				env: { INKBLOOM_CONTENT_SYNC: "0" },
 			});
 			assert.equal(stdout, "");
 			assert.ok(exists(fixture, "src/content/posts/legacy-demo.md"));
@@ -285,7 +285,7 @@ describe("content sync", () => {
 		try {
 			write(
 				fixture.repo,
-				"shirone.content.json",
+				"inkbloom.content.json",
 				JSON.stringify({ schemaVersion: 1, keep: ["src/data/projects.ts"] }),
 			);
 			const { stderr } = runSync(fixture, { expectFailure: true });
@@ -300,7 +300,7 @@ describe("content sync", () => {
 		try {
 			write(
 				fixture.repo,
-				"shirone.content.json",
+				"inkbloom.content.json",
 				JSON.stringify({ schemaVersion: 99 }),
 			);
 			const { stderr } = runSync(fixture, { expectFailure: true });
@@ -328,7 +328,7 @@ describe("content sync", () => {
 			]) {
 				write(
 					fixture.repo,
-					"shirone.content.json",
+					"inkbloom.content.json",
 					JSON.stringify({ schemaVersion: 1, mounts }),
 				);
 				const { stderr } = runSync(fixture, { expectFailure: true });

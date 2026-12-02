@@ -68,14 +68,14 @@ test("editor AI receives the complete bounded syntax index and relevant card", a
 	);
 });
 
-test("editor AI blocks unknown ShiRone directives before the client can apply them", async () => {
+test("editor AI blocks unknown Inkbloom directives before the client can apply them", async () => {
 	await assert.rejects(
 		run(":::invented\nThis must not render.\n:::"),
-		/unsupported ShiRone syntax \(invented\)/i,
+		/unsupported Inkbloom syntax \(invented\)/i,
 	);
 });
 
-test("editor AI permits known ShiRone directives", async () => {
+test("editor AI permits known Inkbloom directives", async () => {
 	const { events } = await run(":::tip[提示]\n保留这段文字。\n:::\n\n==重点==");
 	assert.deepEqual(events.at(-1), { type: "done" });
 });

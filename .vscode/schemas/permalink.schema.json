@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "permalink configuration override",
-  "description": "Shirone permalink config schema generated from @/types/permalinkConfig.PermalinkConfig",
+  "description": "Inkbloom permalink config schema generated from @/types/permalinkConfig.PermalinkConfig",
   "type": "object",
   "properties": {
     "enable": {

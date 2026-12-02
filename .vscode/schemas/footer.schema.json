@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "footer configuration override",
-  "description": "Shirone footer config schema generated from @/types/footerConfig.FooterConfig",
+  "description": "Inkbloom footer config schema generated from @/types/footerConfig.FooterConfig",
   "type": "object",
   "properties": {
     "enable": {

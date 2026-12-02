@@ -2,19 +2,19 @@
 // Optional Umami assets are mounted once in the persistent layout shell.
 ---
 
-<style is:inline data-shirone-umami-runtime>
-	.shirone-umami-stats {
+<style is:inline data-inkbloom-umami-runtime>
+	.inkbloom-umami-stats {
 		color: var(--on-surface-variant);
 	}
 
-	.shirone-umami-stats--meta {
+	.inkbloom-umami-stats--meta {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--m3e-space-2);
 		min-height: 2rem;
 	}
 
-	.shirone-umami-stats [data-shirone-umami-display] {
+	.inkbloom-umami-stats [data-inkbloom-umami-display] {
 		display: inline-flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -22,19 +22,19 @@
 		min-inline-size: 0;
 	}
 
-	.shirone-umami-stats [data-shirone-umami-metric] {
+	.inkbloom-umami-stats [data-inkbloom-umami-metric] {
 		display: inline-flex;
 		align-items: baseline;
 		gap: var(--m3e-space-1);
 		white-space: nowrap;
 	}
 
-	.shirone-umami-stats--meta [data-shirone-umami-display] {
+	.inkbloom-umami-stats--meta [data-inkbloom-umami-display] {
 		font: var(--m3e-type-body-medium);
 		font-weight: 500;
 	}
 
-	.shirone-umami-stats [data-shirone-umami-value] {
+	.inkbloom-umami-stats [data-inkbloom-umami-value] {
 		display: inline-block;
 		inline-size: 7ch;
 		flex: 0 0 7ch;
@@ -42,17 +42,17 @@
 		text-align: end;
 	}
 
-	.shirone-umami-stats--profile {
+	.inkbloom-umami-stats--profile {
 		margin-top: var(--m3e-space-3);
 	}
 
-	.shirone-umami-stats--profile hr {
+	.inkbloom-umami-stats--profile hr {
 		margin: var(--m3e-space-2) 0;
 		border: 0;
 		border-top: 1px dashed var(--outline-variant);
 	}
 
-	.shirone-umami-stats--profile > div {
+	.inkbloom-umami-stats--profile > div {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -62,7 +62,7 @@
 		text-align: center;
 	}
 
-	.shirone-umami-stats--profile [data-shirone-umami-display] {
+	.inkbloom-umami-stats--profile [data-inkbloom-umami-display] {
 		display: grid;
 		grid-template-columns: auto auto auto;
 		column-gap: var(--m3e-space-2);
@@ -72,24 +72,24 @@
 		white-space: nowrap;
 	}
 
-	.shirone-umami-stats--profile [data-shirone-umami-metric]:first-child {
+	.inkbloom-umami-stats--profile [data-inkbloom-umami-metric]:first-child {
 		justify-content: flex-end;
 	}
 
-	.shirone-umami-stats--profile [data-shirone-umami-metric]:last-child {
+	.inkbloom-umami-stats--profile [data-inkbloom-umami-metric]:last-child {
 		justify-content: flex-start;
 	}
 
-	.shirone-umami-stats__separator {
+	.inkbloom-umami-stats__separator {
 		color: var(--outline);
 	}
 
-	.shirone-umami-stats--profile [data-shirone-umami-value] {
+	.inkbloom-umami-stats--profile [data-inkbloom-umami-value] {
 		inline-size: auto;
 		flex: 0 0 auto;
 	}
 
-	.shirone-umami-stats--profile svg {
+	.inkbloom-umami-stats--profile svg {
 		width: 1rem;
 		height: 1rem;
 	}
@@ -97,7 +97,7 @@
 
 <script is:inline>
 	(() => {
-		const rootSelector = "[data-shirone-umami]";
+		const rootSelector = "[data-inkbloom-umami]";
 		let scheduled = false;
 
 		function formatCount(value) {
@@ -133,7 +133,7 @@
 			const client = window.oddmisc;
 			if (roots.length === 0 || !client) return;
 
-			const promises = (window.__shironeUmamiStatsPromises ??= {});
+			const promises = (window.__inkbloomUmamiStatsPromises ??= {});
 			await Promise.all(
 				roots.map(async (root) => {
 					root.dataset.umamiLoaded = "loading";
@@ -164,13 +164,13 @@
 							: 0;
 						const visits = Number.isFinite(stats.visits) ? stats.visits : 0;
 						const pageViewsDisplay = root.querySelector(
-							"[data-shirone-umami-pageviews]",
+							"[data-inkbloom-umami-pageviews]",
 						);
 						const visitsDisplay = root.querySelector(
-							"[data-shirone-umami-visits]",
+							"[data-inkbloom-umami-visits]",
 						);
 						const display = root.querySelector(
-							"[data-shirone-umami-display]",
+							"[data-inkbloom-umami-display]",
 						);
 						if (!pageViewsDisplay || !visitsDisplay || !display) return;
 
@@ -184,7 +184,7 @@
 						delete promises[key];
 						if (!root.isConnected) return;
 						root
-							.querySelector("[data-shirone-umami-display]")
+							.querySelector("[data-inkbloom-umami-display]")
 							?.setAttribute("aria-busy", "false");
 						root.dataset.umamiLoaded = "true";
 					}

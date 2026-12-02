@@ -14,14 +14,14 @@ import type { MetingMusicConfig, MusicProvider } from "../types/musicConfig.ts";
 import { buildMetingUrl } from "../utils/music/meting.ts";
 import { getFontFallbackOptions } from "./font-fallback.ts";
 import { loadConfigModule } from "./resolve/load-config.ts";
-import type { ResolvedShironesPaths } from "./types.ts";
+import type { ResolvedInkbloomPaths } from "./types.ts";
 
 /**
  * Font subsetting pipeline for the integration.
  *
  * In plugin (npm package) mode the theme lives inside `node_modules`, which is
  * neither writable-by-contract nor preserved across installs, so subsets are
- * emitted into `<projectRoot>/.shirones/fonts/` and Astro's local font
+ * emitted into `<projectRoot>/.inkbloom/fonts/` and Astro's local font
  * provider is pointed at absolute paths.
  *
  * In in-repo (source) mode the repository's toolchain expects subsets in
@@ -68,7 +68,7 @@ const COMMON_SYMBOLS =
 export const FONT_OUTPUT_DIRNAME = "fonts";
 
 /** Absolute path of the directory holding generated subsets. */
-export function fontCacheDir(paths: ResolvedShironesPaths): string {
+export function fontCacheDir(paths: ResolvedInkbloomPaths): string {
 	if (paths.isThemeRepo) {
 		// The theme's own repository: the original output location, shared
 		// with the repo scripts and `.gitignore`.
@@ -105,7 +105,7 @@ async function absorbFile(charSet: Set<string>, file: string): Promise<void> {
  * which is the plugin-mode equivalent of the source-mode text collector.
  */
 export async function collectSiteText(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedInkbloomPaths,
 	fontConfig: FontConfigLike,
 	extraCharacters = "",
 ): Promise<string> {
@@ -170,7 +170,7 @@ interface MusicConfigLike {
 }
 
 const METING_USER_AGENT =
-	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Shirone/1.0";
+	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Inkbloom/1.0";
 
 /**
  * Mirror of the repo-side text collector's Meting step: when the music module
@@ -181,14 +181,14 @@ const METING_USER_AGENT =
  * warning — remote text is an enhancement, never a build blocker.
  *
  * `registryRef` carries the user's component/config overrides and only exists
- * in package mode. Source mode has no `shirones/` overlay at all, but that
+ * in package mode. Source mode has no `inkbloom/` overlay at all, but that
  * needs no special case here: `paths.configDir` already resolves to the
  * repository's own `src/config` in that mode, so `loadConfigModule` reads the
  * repo's `musicConfig` on its first probe and the package-source fallback it
  * would otherwise take points at the very same directory.
  */
 async function collectMetingText(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedInkbloomPaths,
 	fontConfig: FontConfigLike,
 	logger: { info: (m: string) => void; warn: (m: string) => void },
 	registryRef?: { overrides: Map<string, string> },
@@ -253,7 +253,7 @@ async function collectMetingText(
 
 /** Resolve a configured font file to an absolute path on disk. */
 export function resolveFontSource(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedInkbloomPaths,
 	file: string,
 ): string | null {
 	const candidates = [
@@ -274,7 +274,7 @@ export interface SubsetResult {
  * declarations handed to Astro.
  */
 export async function runFontSubsetting(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedInkbloomPaths,
 	fontConfig: FontConfigLike,
 	extraCharacters: string,
 	logger: { info: (m: string) => void; warn: (m: string) => void },
@@ -319,7 +319,7 @@ export async function runFontSubsetting(
 		const source = resolveFontSource(paths, variant.file);
 		if (!source) {
 			throw new Error(
-				`[shirones] Source font file not found: ${variant.file}. ` +
+				`[inkbloom] Source font file not found: ${variant.file}. ` +
 					"Place it in your project or point `fontConfig` at an existing file.",
 			);
 		}
@@ -380,7 +380,7 @@ export async function runFontSubsetting(
  * template keeps in `astro.config.mjs` but with package-aware path resolution.
  */
 export async function buildFontDeclarations(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedInkbloomPaths,
 	options: { subset: boolean; extraCharacters: string },
 	logger: { info: (m: string) => void; warn: (m: string) => void },
 	registryRef?: { overrides: Map<string, string> },
@@ -447,7 +447,7 @@ export async function buildFontDeclarations(
 						const file = variant.file as string;
 						const src = subsets.get(file) ?? resolveFontSource(paths, file);
 						if (!src) {
-							throw new Error(`[shirones] Missing font file for "${file}".`);
+							throw new Error(`[inkbloom] Missing font file for "${file}".`);
 						}
 						return {
 							src: [src],

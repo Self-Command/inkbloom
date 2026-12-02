@@ -23,10 +23,10 @@
 			"@constants/*": ["src/constants/*"],
 			"@assets/*": ["src/assets/*"],
 			"@iconify/svelte": ["src/components/atoms/display/Icon.svelte"],
-			"@shirone/iconify-offline": [
+			"@inkbloom/iconify-offline": [
 				"node_modules/@iconify/svelte/dist/OfflineIcon.svelte"
 			],
-			"@shirone/iconify-offline-functions": [
+			"@inkbloom/iconify-offline-functions": [
 				"node_modules/@iconify/svelte/dist/offline-functions.js"
 			]
 		}

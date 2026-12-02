@@ -1,7 +1,7 @@
 /* AFFiNE document explorer, MIT.
  * Source geometry: explorer/docs-view/doc-list-item.css.ts, all-page.css.ts,
  * explorer/header/navigation.css.ts and display-menu/view-toggle.css.ts.
- * ShiRone supplies the semantic palette and font tokens. */
+ * Inkbloom supplies the semantic palette and font tokens. */
 .as-explorer {
 	display: flex;
 	flex-direction: column;

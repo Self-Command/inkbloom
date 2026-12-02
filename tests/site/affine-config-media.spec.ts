@@ -219,7 +219,7 @@ test.describe("Configuration media and upstream fields", () => {
 		).toHaveCount(2);
 	});
 
-	test("media controls stay inside a 390px ShiRone settings viewport", async ({
+	test("media controls stay inside a 390px Inkbloom settings viewport", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });

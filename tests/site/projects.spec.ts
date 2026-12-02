@@ -19,22 +19,22 @@ test.describe("项目页", () => {
 			"3 projects",
 		);
 
-		const shirone = page.locator('[data-project="shirone"]');
-		await expect(shirone.locator("h2")).toHaveText("Shirone");
-		await expect(shirone.locator(".project-card__cover img")).toHaveAttribute(
+		const inkbloom = page.locator('[data-project="inkbloom"]');
+		await expect(inkbloom.locator("h2")).toHaveText("Inkbloom");
+		await expect(inkbloom.locator(".project-card__cover img")).toHaveAttribute(
 			"src",
-			"/assets/projects/shirone.webp",
+			"/assets/projects/inkbloom.webp",
 		);
-		await expect(shirone).toHaveClass(/project-card--featured/);
-		await expect(shirone.locator('[data-phase="building"]')).toHaveText(
+		await expect(inkbloom).toHaveClass(/project-card--featured/);
+		await expect(inkbloom.locator('[data-phase="building"]')).toHaveText(
 			"Building",
 		);
-		await expect(shirone.locator(".project-card__technologies li")).toHaveCount(
+		await expect(inkbloom.locator(".project-card__technologies li")).toHaveCount(
 			4,
 		);
 		await expect(
-			shirone.getByRole("link", { name: "View source" }),
-		).toHaveAttribute("href", "https://github.com/LyraVoid/Shirone");
+			inkbloom.getByRole("link", { name: "View source" }),
+		).toHaveAttribute("href", "https://github.com/Self-Command/inkbloom");
 
 		// 无封面项目：渲染图标瓷砖形态（不渲染封面区）
 		const folkpatch = page.locator('[data-project="folkpatch"]');
@@ -80,7 +80,7 @@ test.describe("项目页", () => {
 		await expect(page.locator(".projects-section__count")).toHaveText(
 			"2 projects",
 		);
-		await expect(page.locator('[data-project="shirone"]')).toHaveCount(0);
+		await expect(page.locator('[data-project="inkbloom"]')).toHaveCount(0);
 		await expect(page.locator('[data-project="folkpatch"]')).toBeVisible();
 		await expect(page.locator('[data-project="kernelpatch"]')).toBeVisible();
 		await expect(page.locator(".projects-section__loading")).toHaveCount(0);
@@ -92,10 +92,10 @@ test.describe("项目页", () => {
 	test("实时搜索过滤与清除（URL ?q= 同步）", async ({ page }) => {
 		const searchInput = page.locator(".projects-section__search input");
 		await expect(searchInput).toBeVisible();
-		await searchInput.fill("Shirone");
+		await searchInput.fill("Inkbloom");
 		await expect(page.locator(".project-card")).toHaveCount(1);
-		await expect(page.locator('[data-project="shirone"]')).toBeVisible();
-		await expect(page).toHaveURL(/[?&]q=Shirone/);
+		await expect(page.locator('[data-project="inkbloom"]')).toBeVisible();
+		await expect(page).toHaveURL(/[?&]q=Inkbloom/);
 
 		// 清除搜索恢复全部
 		const clearBtn = page.locator(".projects-section__search-clear");

@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
  * 交互语言与友链/动态页同构：PageHeader 页内大标题（装饰图标）、
  * 官方 Chips 状态筛选原子（单选、再点取消）、筛选状态 URL 同步（?status=）、
  * 本地筛选即时更新，结果分页。
- * 布局偏好独立存储（localStorage `shirone:anime-layout-mode`）：grid 海报网格 / list 横向卡。
+ * 布局偏好独立存储（localStorage `inkbloom:anime-layout-mode`）：grid 海报网格 / list 横向卡。
  * 数据来自 src/data/anime.ts（经 utils/anime-data.getAnimeList 稳定顺序），
  * 断言基于 Mizuki 迁移数据集（5 条：watching×3/completed/planned，带真实封面与
  * Bilibili 外链）；站点默认语言为 en（siteConfig.lang），文案断言用英文。
@@ -17,7 +17,7 @@ test.describe("番剧页", () => {
 	test.beforeEach(async ({ page }) => {
 		// 卡片级断言跑在确定布局下：预置番剧页独立的 grid 偏好。
 		await page.addInitScript(() =>
-			localStorage.setItem("shirone:anime-layout-mode", "grid"),
+			localStorage.setItem("inkbloom:anime-layout-mode", "grid"),
 		);
 		await page.goto("/anime/");
 		await expect(page.locator(".anime-card")).toHaveCount(ANIME_COUNT);
@@ -186,7 +186,7 @@ test.describe("番剧页", () => {
 		await expect(listBtn).toHaveAttribute("aria-pressed", "true");
 		expect(
 			await page.evaluate(() =>
-				localStorage.getItem("shirone:anime-layout-mode"),
+				localStorage.getItem("inkbloom:anime-layout-mode"),
 			),
 		).toBe("list");
 
@@ -196,7 +196,7 @@ test.describe("番剧页", () => {
 		await expect(gridBtn).toHaveAttribute("aria-pressed", "true");
 		expect(
 			await page.evaluate(() =>
-				localStorage.getItem("shirone:anime-layout-mode"),
+				localStorage.getItem("inkbloom:anime-layout-mode"),
 			),
 		).toBe("grid");
 	});
@@ -206,7 +206,7 @@ test.describe("番剧页", () => {
 test.describe("番剧页布局形态（独立偏好）", () => {
 	test("list 布局：横向卡片（封面固定宽 + 正文铺开）", async ({ page }) => {
 		await page.addInitScript(() =>
-			localStorage.setItem("shirone:anime-layout-mode", "list"),
+			localStorage.setItem("inkbloom:anime-layout-mode", "list"),
 		);
 		await page.goto("/anime/");
 		await expect(page.locator(".anime-card")).toHaveCount(ANIME_COUNT);

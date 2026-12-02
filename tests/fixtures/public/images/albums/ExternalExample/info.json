@@ -8,12 +8,12 @@
   "tags": ["external", "remote", "example"],
   "layout": "masonry",
   "columns": 3,
-  "cover": "https://picsum.photos/seed/shirone-cover/800/600",
+  "cover": "https://picsum.photos/seed/inkbloom-cover/800/600",
   "photos": [
     {
       "id": "external-1",
-      "src": "https://picsum.photos/seed/shirone-remote-1/1200/800",
-      "thumbnail": "https://picsum.photos/seed/shirone-remote-1/600/400",
+      "src": "https://picsum.photos/seed/inkbloom-remote-1/1200/800",
+      "thumbnail": "https://picsum.photos/seed/inkbloom-remote-1/600/400",
       "alt": "A remote landscape photograph",
       "title": "Remote landscape",
       "tags": ["landscape", "remote"],
@@ -22,8 +22,8 @@
     },
     {
       "id": "external-2",
-      "src": "https://picsum.photos/seed/shirone-remote-2/800/1200",
-      "thumbnail": "https://picsum.photos/seed/shirone-remote-2/400/600",
+      "src": "https://picsum.photos/seed/inkbloom-remote-2/800/1200",
+      "thumbnail": "https://picsum.photos/seed/inkbloom-remote-2/400/600",
       "alt": "A remote portrait photograph",
       "title": "Vertical study",
       "tags": ["portrait", "remote"],

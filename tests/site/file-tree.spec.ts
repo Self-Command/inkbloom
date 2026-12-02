@@ -26,7 +26,7 @@ test.describe("Markdown file trees", () => {
 		await expect(trees.nth(0)).toHaveClass(/\bnot-prose\b/);
 		await expect(trees.nth(0)).toHaveAttribute(
 			"aria-label",
-			"Shirone source tree",
+			"Inkbloom source tree",
 		);
 		await expect(trees.nth(1)).toHaveAttribute("data-icon-mode", "simple");
 		await expect(trees.nth(0).locator('[role="treeitem"]')).toHaveCount(19);

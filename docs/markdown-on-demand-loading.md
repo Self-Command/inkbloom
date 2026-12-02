@@ -1,6 +1,6 @@
 # Markdown 内容驱动按需加载规范
 
-> 状态：规范性文档。用于约束 Shirone 自定义 Markdown 语法的特征探测、样式拆分、客户端增强和 Swup 生命周期。
+> 状态：规范性文档。用于约束 Inkbloom 自定义 Markdown 语法的特征探测、样式拆分、客户端增强和 Swup 生命周期。
 >
 > 通用配置型功能仍遵循 [`on-demand-loading.md`](./on-demand-loading.md)；语法定义、解析与 DOM 所有权仍遵循 [`markdown-extensions.md`](./markdown-extensions.md) 和 [`markdown-syntax-manifest.md`](./markdown-syntax-manifest.md)。
 

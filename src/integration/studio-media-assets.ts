@@ -288,7 +288,7 @@ export function createStudioMediaAssetService(
 ): StudioMediaAssetService {
 	const projectRoot = resolve(root);
 	const publicRoot =
-		process.env.SHIRONE_PUBLIC_ROOT?.trim() || join(projectRoot, "public");
+		process.env.INKBLOOM_PUBLIC_ROOT?.trim() || join(projectRoot, "public");
 	const uploadRoot = join(publicRoot, "assets", "uploads");
 	const limits: StudioMediaAssetLimits = { ...defaultLimits, ...overrides };
 

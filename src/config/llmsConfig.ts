@@ -3,7 +3,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  Shirone LLMs.txt 与 AI 友好内容系统配置指南
+ *  Inkbloom LLMs.txt 与 AI 友好内容系统配置指南
  * ─────────────────────────────────────────────────────────────────────────────
  *
  * 遵循「零额外负担」原则与 https://llmstxt.org/ 官方规范：
@@ -122,7 +122,7 @@ export const llmsConfig: LlmsConfig = withUserConfig("llms", {
 	 *     title: "Open Source Projects",
 	 *     description: "Featured open source repositories maintained by the author.",
 	 *     items: [
-	 *       { title: "Shirone Theme", url: "https://github.com/LyraVoid/Shirone", description: "M3E blog theme for Astro." },
+	 *       { title: "Inkbloom Theme", url: "https://github.com/Self-Command/inkbloom", description: "M3E blog theme for Astro." },
 	 *     ],
 	 *   },
 	 * ]

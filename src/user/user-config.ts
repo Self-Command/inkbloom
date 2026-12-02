@@ -70,7 +70,7 @@ type OpenObject<T> = T extends readonly (infer U)[]
 const site: DeepPartial<SiteConfig> = {
 	site: "https://blog.spacedo.org",
 	base: "/",
-	title: "SpaceDo's Blog",
+	title: "Inkbloom",
 	subtitle: "写作、笔记，以及反复回看的东西。",
 	ogImage: "/logo/icon.webp",
 	lang: "zh_CN",
@@ -129,7 +129,7 @@ const profile: DeepPartial<ProfileConfig> = {
 // config/announcement.yaml
 const announcement: DeepPartial<AnnouncementConfig> = {
 	title: "欢迎",
-	content: "欢迎来到 SpaceDo's Blog。这里会持续记录写作、笔记与构建过程。",
+	content: "欢迎来到 Inkbloom。这里会持续记录写作、笔记与构建过程。",
 	closable: true,
 	link: {
 		enable: false,
@@ -419,7 +419,7 @@ const navBar: OpenObject<NavBarConfigOverride> = {
 				},
 				{
 					preset: "GitHub",
-					url: "https://github.com/Self-Command/Shirone",
+					url: "https://github.com/Self-Command/inkbloom",
 				},
 			],
 		},

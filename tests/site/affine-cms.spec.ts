@@ -41,7 +41,7 @@ test.describe("Payload CMS file and version pages", () => {
 		await expect(page.locator(".pl-file-card")).not.toHaveCount(0);
 	});
 
-	test("Markdown files use the native ShiRone renderer and link back to the writer", async ({
+	test("Markdown files use the native Inkbloom renderer and link back to the writer", async ({
 		page,
 	}) => {
 		await page.goto(CONTENT_FILE, { waitUntil: "domcontentloaded" });
@@ -51,7 +51,7 @@ test.describe("Payload CMS file and version pages", () => {
 		await expect(preview).toBeVisible({ timeout: 20_000 });
 		await expect(
 			preview.contentFrame().locator(".markdown-content h1"),
-		).toContainText("Shirone Authoring & Usage Guide", {
+		).toContainText("Inkbloom Authoring & Usage Guide", {
 			timeout: 20_000,
 		});
 		await expect(
@@ -66,7 +66,7 @@ test.describe("Payload CMS file and version pages", () => {
 			.click();
 		await expect(page.locator(".pl-code-view")).toBeVisible();
 		await expect(page.locator(".pl-code-view")).toContainText(
-			"Shirone Authoring",
+			"Inkbloom Authoring",
 		);
 
 		await page.getByRole("link", { name: "在写作台打开" }).click();

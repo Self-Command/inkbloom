@@ -5,7 +5,7 @@ test.use({ trace: "off" });
 test.describe("AI single-server integration", () => {
 	test.describe.configure({ timeout: 90_000 });
 
-	test("AI shell is served from the ShiRone origin and opens without login", async ({
+	test("AI shell is served from the Inkbloom origin and opens without login", async ({
 		page,
 	}) => {
 		const upstreamRequests: string[] = [];

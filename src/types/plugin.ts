@@ -1,20 +1,20 @@
 /**
- * Types for plugin scripts: the files a project drops into `shirones/scripts/`.
+ * Types for plugin scripts: the files a project drops into `inkbloom/scripts/`.
  *
  * ```ts
- * // shirones/scripts/reading-list.ts
- * import type { ShironesPlugin } from "@/types/plugin";
+ * // inkbloom/scripts/reading-list.ts
+ * import type { InkbloomPlugin } from "@/types/plugin";
  *
  * export default {
  * 	name: "reading-list",
  * 	setup(api) {
  * 		api.routes.add({ pattern: "/reading", entrypoint: "src/reading.astro" });
  * 	},
- * } satisfies ShironesPlugin;
+ * } satisfies InkbloomPlugin;
  * ```
  *
  * Self-contained on purpose: this file ships in the package as
- * `shirones/types/plugin`, where `src/integration/` does not exist.
+ * `inkbloom/types/plugin`, where `src/integration/` does not exist.
  *
  * See `docs/plugin-scripts.md`.
  */
@@ -24,7 +24,7 @@
  * unified accepts in its place. Typed loosely so this file does not pull
  * `unified` into a project that never installed it.
  */
-export type ShironesUnifiedPlugin =
+export type InkbloomUnifiedPlugin =
 	| ((...args: never[]) => unknown)
 	| [(...args: never[]) => unknown, ...unknown[]];
 
@@ -45,7 +45,7 @@ export type ShironesUnifiedPlugin =
  *
  * Both run after reading time and the excerpt are computed.
  */
-export type ShironesRemarkAnchor = "before-directive" | "after-directive";
+export type InkbloomRemarkAnchor = "before-directive" | "after-directive";
 
 /**
  * Where a rehype plugin joins the theme's chain.
@@ -54,33 +54,33 @@ export type ShironesRemarkAnchor = "before-directive" | "after-directive";
  *   (`::github` is `<github>`), not yet rendered.
  * - `"end"` (default): after every theme plugin, on the final HTML tree.
  */
-export type ShironesRehypeAnchor = "before-components" | "end";
+export type InkbloomRehypeAnchor = "before-components" | "end";
 
 /**
  * Renders one directive. Receives the directive's attributes and its children
  * as hast nodes, and returns the hast node to put in its place: the contract of
  * `rehype-components`.
  */
-export type ShironesDirectiveComponent = (
+export type InkbloomDirectiveComponent = (
 	properties: Record<string, unknown>,
 	children: unknown[],
 ) => unknown;
 
 /** A page route, in the shape Astro's `injectRoute` takes. */
-export interface ShironesPluginRoute {
+export interface InkbloomPluginRoute {
 	/** Route pattern, e.g. `"/reading"` or `"/notes/[slug]"`. */
 	pattern: string;
 	/** The page file, absolute or relative to the project root. */
 	entrypoint: string;
 }
 
-export interface ShironesPluginLogger {
+export interface InkbloomPluginLogger {
 	info(message: string): void;
 	warn(message: string): void;
 }
 
 /** Absolute paths of the project the plugin runs in. */
-export interface ShironesPluginPaths {
+export interface InkbloomPluginPaths {
 	/** The project root (where `astro.config.mjs` lives). */
 	projectRoot: string;
 	/** The configuration directory. */
@@ -93,13 +93,13 @@ export interface ShironesPluginPaths {
 	scriptsDir: string;
 }
 
-export interface ShironesBuildDoneContext {
+export interface InkbloomBuildDoneContext {
 	/** Absolute path of the build output directory. */
 	dir: string;
-	logger: ShironesPluginLogger;
+	logger: InkbloomPluginLogger;
 }
 
-export interface ShironesPluginApi {
+export interface InkbloomPluginApi {
 	/** What Astro is doing: the plugin runs for every command. */
 	readonly command: "dev" | "build" | "preview" | "sync";
 	/**
@@ -108,31 +108,31 @@ export interface ShironesPluginApi {
 	 * differently between the two.
 	 */
 	readonly packageMode: boolean;
-	readonly paths: ShironesPluginPaths;
-	readonly logger: ShironesPluginLogger;
+	readonly paths: InkbloomPluginPaths;
+	readonly logger: InkbloomPluginLogger;
 
 	readonly markdown: {
 		/** Add a remark plugin. */
 		remark(
-			plugin: ShironesUnifiedPlugin,
-			options?: { at?: ShironesRemarkAnchor },
+			plugin: InkbloomUnifiedPlugin,
+			options?: { at?: InkbloomRemarkAnchor },
 		): void;
 		/** Add a rehype plugin. */
 		rehype(
-			plugin: ShironesUnifiedPlugin,
-			options?: { at?: ShironesRehypeAnchor },
+			plugin: InkbloomUnifiedPlugin,
+			options?: { at?: InkbloomRehypeAnchor },
 		): void;
 		/**
 		 * Render the directive `name` (`:::name`, `::name`, `:name[…]`) with
 		 * `component`. Naming one of the theme's own directives replaces its
 		 * renderer.
 		 */
-		directive(name: string, component: ShironesDirectiveComponent): void;
+		directive(name: string, component: InkbloomDirectiveComponent): void;
 	};
 
 	readonly routes: {
 		/** Add a page. */
-		add(route: ShironesPluginRoute): void;
+		add(route: InkbloomPluginRoute): void;
 		/**
 		 * Drop one of the theme's pages. Package mode only: in the theme's own
 		 * repository the pages are files under `src/pages/`, and this only
@@ -164,22 +164,22 @@ export interface ShironesPluginApi {
 	 * built. Handlers run in registration order, one at a time.
 	 */
 	onBuildDone(
-		handler: (context: ShironesBuildDoneContext) => void | Promise<void>,
+		handler: (context: InkbloomBuildDoneContext) => void | Promise<void>,
 	): void;
 }
 
 /** What a plugin script exports by default. */
-export interface ShironesPlugin {
+export interface InkbloomPlugin {
 	/** Shown in logs and errors. Defaults to the file name. */
 	name?: string;
 	/**
 	 * Called once per Astro start, in the Astro process. Register everything
 	 * here; do the work in the hooks.
 	 */
-	setup(api: ShironesPluginApi): void | Promise<void>;
+	setup(api: InkbloomPluginApi): void | Promise<void>;
 }
 
 /** A bare `setup` function is accepted in place of the object. */
-export type ShironesPluginModule =
-	| ShironesPlugin
-	| ((api: ShironesPluginApi) => void | Promise<void>);
+export type InkbloomPluginModule =
+	| InkbloomPlugin
+	| ((api: InkbloomPluginApi) => void | Promise<void>);

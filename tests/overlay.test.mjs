@@ -10,7 +10,7 @@ import {
 	resolvePaths,
 } from "../src/integration/resolve/paths.ts";
 import { buildOverrideRegistry } from "../src/integration/resolve/registry.ts";
-import { shironesOverlay } from "../src/integration/vite/overlay.ts";
+import { inkbloomOverlay } from "../src/integration/vite/overlay.ts";
 
 const write = (file, contents) => {
 	mkdirSync(dirname(file), { recursive: true });
@@ -23,12 +23,12 @@ const viteFsId = (path) => {
 };
 
 test("package overlays resolve consistently in Vite client and SSR dev environments", async () => {
-	const themeRoot = mkdtempSync(join(tmpdir(), "shirones-overlay-theme-"));
-	const projectRoot = mkdtempSync(join(tmpdir(), "shirones-overlay-project-"));
+	const themeRoot = mkdtempSync(join(tmpdir(), "inkbloom-overlay-theme-"));
+	const projectRoot = mkdtempSync(join(tmpdir(), "inkbloom-overlay-project-"));
 	let server;
 
 	try {
-		write(join(themeRoot, "package.json"), '{ "name": "shirones" }\n');
+		write(join(themeRoot, "package.json"), '{ "name": "inkbloom" }\n');
 		write(join(projectRoot, "package.json"), '{ "name": "consumer" }\n');
 		const packageSrc = join(themeRoot, "src");
 		write(join(packageSrc, "integration", "index.ts"), "export {};\n");
@@ -61,7 +61,7 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 		);
 		write(packageAnimeCard, "<article>package card</article>\n");
 
-		const userConfig = join(projectRoot, "shirones", "config", "siteConfig.ts");
+		const userConfig = join(projectRoot, "inkbloom", "config", "siteConfig.ts");
 		write(userConfig, 'export const siteConfig = { lang: "zh_CN" };\n');
 		const userComponent = join(
 			projectRoot,
@@ -103,7 +103,7 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			pathToFileURL(join(themeRoot, "src", "integration", "index.ts")).href,
 		);
 		const registryRef = buildOverrideRegistry(paths);
-		const explicitComponentOverlay = shironesOverlay({
+		const explicitComponentOverlay = inkbloomOverlay({
 			paths,
 			components: {
 				"molecules/AnimeCard": "src/overrides/AnimeCard.astro",
@@ -118,7 +118,7 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			"uppercase explicit component key should match the package component on Windows",
 		);
 
-		const overlay = shironesOverlay({ paths, registryRef });
+		const overlay = inkbloomOverlay({ paths, registryRef });
 		server = await createServer({
 			configFile: false,
 			root: projectRoot,

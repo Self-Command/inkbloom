@@ -23,7 +23,7 @@ export interface SyntaxCatalogEntry {
 	name: string;
 	description: string;
 	section: SyntaxCatalogSectionId;
-	/** Verbatim source to insert and send through Shirone's native processor. */
+	/** Verbatim source to insert and send through Inkbloom's native processor. */
 	source: string;
 	example: string;
 	format: "markdown" | "mdx";
@@ -72,7 +72,7 @@ export const syntaxCatalogSections: readonly {
 		id: "inline",
 		name: "Inline enhancements & math",
 		description:
-			"Shirone annotations, abbreviations, markers, spoilers, and KaTeX.",
+			"Inkbloom annotations, abbreviations, markers, spoilers, and KaTeX.",
 	},
 	{
 		id: "containers",
@@ -399,7 +399,7 @@ const basic: SyntaxCatalogEntry[] = [
 		name: "Inline link",
 		description: "Link text, URL, and optional title.",
 		section: "basic",
-		source: '[Shirone documentation](/about/ "About this site")',
+		source: '[Inkbloom documentation](/about/ "About this site")',
 	}),
 	entry({
 		id: "basic:reference-link",
@@ -452,7 +452,7 @@ const basic: SyntaxCatalogEntry[] = [
 		name: "Fenced code",
 		description: "Backtick fences with an optional language.",
 		section: "basic",
-		source: "```ts\nconst message: string = 'Hello, Shirone';\n```",
+		source: "```ts\nconst message: string = 'Hello, Inkbloom';\n```",
 	}),
 	entry({
 		id: "basic:tilde-fence",
@@ -489,10 +489,10 @@ const gfm: SyntaxCatalogEntry[] = [
 		id: "gfm:table",
 		name: "Table",
 		description:
-			"GFM table with a header and divider row; Shirone adds responsive scrolling.",
+			"GFM table with a header and divider row; Inkbloom adds responsive scrolling.",
 		section: "gfm",
 		source:
-			"| Name | Value |\n| --- | --- |\n| Theme | Shirone |\n| Rendering | Native |",
+			"| Name | Value |\n| --- | --- |\n| Theme | Inkbloom |\n| Rendering | Native |",
 	}),
 	entry({
 		id: "gfm:table-alignment",
@@ -678,7 +678,7 @@ const extensionVariants: SyntaxCatalogEntry[] = [
 		"fields",
 		"required",
 		"Field · required with default",
-		":::: field-group\n\n::: field title\n@type string\n@required\n@default Shirone\n\nThe site title.\n:::\n\n::::",
+		":::: field-group\n\n::: field title\n@type string\n@required\n@default Inkbloom\n\nThe site title.\n:::\n\n::::",
 	),
 	variant(
 		"fields",
@@ -704,7 +704,7 @@ const extensionVariants: SyntaxCatalogEntry[] = [
 		"code-tree",
 		"multi-file",
 		"Code tree · multiple files",
-		':::code-tree{title="Two files" entry="src/main.ts" height="320px" icon="simple"}\n```ts title="src/main.ts"\nexport const ready = true;\n```\n\n```json title="package.json"\n{"name":"shirone-example"}\n```\n:::',
+		':::code-tree{title="Two files" entry="src/main.ts" height="320px" icon="simple"}\n```ts title="src/main.ts"\nexport const ready = true;\n```\n\n```json title="package.json"\n{"name":"inkbloom-example"}\n```\n:::',
 	),
 	variant(
 		"include",
@@ -915,12 +915,12 @@ const mdx: SyntaxCatalogEntry[] = [
 	[
 		"imports",
 		"Component imports",
-		'import Card from "@components/atoms/display/Card.svelte";\n\n<Card variant="outlined">A Shirone card.</Card>',
+		'import Card from "@components/atoms/display/Card.svelte";\n\n<Card variant="outlined">A Inkbloom card.</Card>',
 	],
 	[
 		"exports",
 		"Exported data",
-		'export const topic = "Shirone";\n\nThe current topic is {topic}.',
+		'export const topic = "Inkbloom";\n\nThe current topic is {topic}.',
 	],
 	["expression", "Inline JavaScript expression", "Two plus two is {2 + 2}."],
 	[
@@ -941,7 +941,7 @@ const mdx: SyntaxCatalogEntry[] = [
 	],
 	[
 		"component-props",
-		"Shirone component props",
+		"Inkbloom component props",
 		'import Badge from "@components/atoms/display/Badge.svelte";\n\n<Badge content="3" />',
 	],
 	[

@@ -1,6 +1,6 @@
 # 组件 API 设计规范
 
-> Shirone M3E 原子组件的对外接口约定。新增 / 修改原子前必读。
+> Inkbloom M3E 原子组件的对外接口约定。新增 / 修改原子前必读。
 > 配套：`rules/project-rules.md`（§4 原子组件约定）、`docs/m3e-standard.md`（§4 组件清单）。
 
 ---

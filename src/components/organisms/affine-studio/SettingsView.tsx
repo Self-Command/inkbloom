@@ -129,7 +129,7 @@ type Preferences = {
 	hue: string;
 	reduceMotion: boolean;
 };
-const storageKey = "shirone:affine-studio:settings:v1";
+const storageKey = "inkbloom:affine-studio:settings:v1";
 const defaults: Preferences = {
 	name: siteConfig.title,
 	author: profileConfig.name,
@@ -918,7 +918,7 @@ export function SettingsView({ files }: StudioPageProps): ReactElement {
 			setStorageError(false);
 			setValidation("");
 			window.dispatchEvent(
-				new CustomEvent("shirone:affine-studio-settings", { detail: next }),
+				new CustomEvent("inkbloom:affine-studio-settings", { detail: next }),
 			);
 		} catch {
 			setStorageError(true);
@@ -1332,7 +1332,7 @@ export function SettingsView({ files }: StudioPageProps): ReactElement {
 								</SettingRow>
 							</SettingGroup>
 							<SettingGroup title={tr(Key.asSFonts)}>
-								<SettingRow name="Shirone" description={tr(Key.asSFontsHelp)}>
+								<SettingRow name="Inkbloom" description={tr(Key.asSFontsHelp)}>
 									<span className="ahs-font-specimen">Aa 字</span>
 								</SettingRow>
 							</SettingGroup>
@@ -1558,7 +1558,7 @@ export function SettingsView({ files }: StudioPageProps): ReactElement {
 										onClick={() =>
 											download(
 												JSON.stringify(saved, null, 2),
-												"shirone-workspace-settings.json",
+												"inkbloom-workspace-settings.json",
 											)
 										}
 									>

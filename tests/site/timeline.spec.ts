@@ -26,7 +26,7 @@ test.describe("时间线页", () => {
 			featuredItem.locator(".timeline-card__featured-pill"),
 		).toBeVisible();
 		await expect(featuredItem.locator(".timeline-card__title")).toContainText(
-			"Shirone Theme M3E Major Architecture Upgrade",
+			"Inkbloom Theme M3E Major Architecture Upgrade",
 		);
 	});
 

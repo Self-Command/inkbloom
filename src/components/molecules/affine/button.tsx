@@ -1,5 +1,5 @@
 /** Adapted from AFFiNE 92fa9106, packages/frontend/component/src/ui/button/button.tsx; MIT. See LICENSE.affine.
- * Changes: removed application build flags/services; mapped theme to Shirone. */
+ * Changes: removed application build flags/services; mapped theme to Inkbloom. */
 import clsx from "clsx";
 import type {
 	CSSProperties,

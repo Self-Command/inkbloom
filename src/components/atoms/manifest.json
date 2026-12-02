@@ -1,6 +1,6 @@
 {
 	"schema": 1,
-	"note": "Shirone M3E 原子组件单一真源。tier: A=生产级(被页面引用) B=库存级(有明确落地去向) C=退役候选 watch=观望。source: 移植|原创。landed: 是否被 molecules/organisms/layouts/pages 引用。",
+	"note": "Inkbloom M3E 原子组件单一真源。tier: A=生产级(被页面引用) B=库存级(有明确落地去向) C=退役候选 watch=观望。source: 移植|原创。landed: 是否被 molecules/organisms/layouts/pages 引用。",
 	"atoms": [
 		{
 			"name": "Button",

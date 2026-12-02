@@ -8,7 +8,7 @@ import { configMediaDescriptor } from "../src/components/organisms/affine-studio
 import { createStudioSiteConfig } from "../src/integration/studio-site-config.ts";
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-favicon-config-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-favicon-config-"));
 	const contentRoot = join(root, "content");
 	await mkdir(join(contentRoot, "config"), { recursive: true });
 	const file = join(contentRoot, "config", "site.yaml");

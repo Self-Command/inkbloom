@@ -37,7 +37,7 @@ test.describe("top app bar content alignment", () => {
 		const title = content.locator(":scope > a");
 		const nav = content.locator(":scope > nav");
 
-		await expect(title).toHaveText("Shirone");
+		await expect(title).toHaveText("Inkbloom");
 		await expect(title).not.toHaveClass(/lg:absolute/);
 		await expect(nav).toBeVisible();
 		await expect(nav).toHaveClass(/lg:absolute/);

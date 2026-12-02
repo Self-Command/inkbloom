@@ -1,9 +1,9 @@
 /**
- * Real-provider matrix for every ShiRone manifest form.
+ * Real-provider matrix for every Inkbloom manifest form.
  *
  * The script sends natural-language authoring requests through the editor AI
  * pipeline, validates the returned source against the manifest index, and
- * renders each accepted response through the Stock ShiRone preview endpoint.
+ * renders each accepted response through the Stock Inkbloom preview endpoint.
  * No provider secret or generated credential is written to the report.
  */
 
@@ -11,7 +11,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-	auditShiRoneSyntax,
+	auditInkbloomSyntax,
 	buildSyntaxContext,
 	syntaxKnowledgeSummary,
 } from "../../src/integration/studio-syntax-context.ts";
@@ -33,7 +33,7 @@ const origin = "http://127.0.0.1:4321";
 const previewUrl = `${origin}/__studio/preview/`;
 const fixture = {
 	title: "AI syntax matrix",
-	markdown: "# AI syntax matrix\n\nChoose the exact requested ShiRone syntax.",
+	markdown: "# AI syntax matrix\n\nChoose the exact requested Inkbloom syntax.",
 };
 
 const requests = [
@@ -41,28 +41,28 @@ const requests = [
 		family: "abbreviation",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，定义缩写 SSR 为 Server-Side Rendering，并在下一行使用 SSR。必须使用 ShiRone 缩写语法，不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，定义缩写 SSR 为 Server-Side Rendering，并在下一行使用 SSR。必须使用 Inkbloom 缩写语法，不要解释，不要用外层代码围栏。",
 		match: /\*\[SSR\]:[^\n]+\n(?:[\s\S]*\bSSR\b)/,
 	},
 	{
 		family: "acfun",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 AcFun 视频语法，acid 用 "123456"，标题用 "测试视频"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 AcFun 视频语法，acid 用 "123456"，标题用 "测试视频"。不要解释，不要用外层代码围栏。',
 		match: /::acfun\s*\{/,
 	},
 	{
 		family: "admonition",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 tip 容器和自定义标题“提示”。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 tip 容器和自定义标题“提示”。不要解释，不要用外层代码围栏。",
 		match: /:::tip\[提示\]/,
 	},
 	{
 		family: "admonition",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 warning 容器的空格标题形式，标题写“请注意”。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 warning 容器的空格标题形式，标题写“请注意”。不要解释，不要用外层代码围栏。",
 		match: /:::\s+warning\s+请注意/,
 	},
 	{
@@ -76,35 +76,35 @@ const requests = [
 		family: "artplayer",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 ArtPlayer 视频语法，src 用 "https://example.com/demo.mp4"，标题用 "演示"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 ArtPlayer 视频语法，src 用 "https://example.com/demo.mp4"，标题用 "演示"。不要解释，不要用外层代码围栏。',
 		match: /::artplayer\s*\{/,
 	},
 	{
 		family: "audio-reader",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的音频朗读语法，src 用 "/assets/audio/Baka.wav"，标题用 "朗读"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的音频朗读语法，src 用 "/assets/audio/Baka.wav"，标题用 "朗读"。不要解释，不要用外层代码围栏。',
 		match: /:audio-reader\[[^\]]*\]\{[^}]*src=/,
 	},
 	{
 		family: "bilibili",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 Bilibili 视频语法，bvid 用 "BV1xx411c7mD"，标题用 "示例"，p 用 1。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 Bilibili 视频语法，bvid 用 "BV1xx411c7mD"，标题用 "示例"，p 用 1。不要解释，不要用外层代码围栏。',
 		match: /::bilibili\s*\{/,
 	},
 	{
 		family: "code-tree",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 code-tree 容器，title 用 "源码"，entry 用 "src/index.ts"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 code-tree 容器，title 用 "源码"，entry 用 "src/index.ts"。不要解释，不要用外层代码围栏。',
 		match: /:::code-tree\s*\{/,
 	},
 	{
 		family: "code-tree",
 		form: 1,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 @[code-tree ...](dir) 单行形式，方括号内必须同时有 title="站点配置" 和 entry="siteConfig.ts"，目录用 "/src/config"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 @[code-tree ...](dir) 单行形式，方括号内必须同时有 title="站点配置" 和 entry="siteConfig.ts"，目录用 "/src/config"。不要解释，不要用外层代码围栏。',
 		match:
 			/@\[code-tree[^\]]*title="站点配置"[^\]]*entry="siteConfig\.ts"[^\]]*\]\(\/src\/config\)/,
 	},
@@ -112,49 +112,49 @@ const requests = [
 		family: "collapse-panels",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 collapse 容器和一个可展开面板。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 collapse 容器和一个可展开面板。不要解释，不要用外层代码围栏。",
 		match: /:::\s*collapse\b/,
 	},
 	{
 		family: "collapse-panels",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 collapse 属性形式，设置 accordion=true 和 expand=true。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 collapse 属性形式，设置 accordion=true 和 expand=true。不要解释，不要用外层代码围栏。",
 		match: /:::collapse\s*\{[^}]*accordion\s*=\s*true/,
 	},
 	{
 		family: "content-annotation",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的内容批注行内引用 [+说明] 和一个批注定义。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的内容批注行内引用 [+说明] 和一个批注定义。不要解释，不要用外层代码围栏。",
 		match: /\[\+[^\]]+\][\s\S]*\[\+[^\]]+\]:/,
 	},
 	{
 		family: "content-annotation",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的块级内容批注定义形式，标签用“补充”。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的块级内容批注定义形式，标签用“补充”。不要解释，不要用外层代码围栏。",
 		match: /\[\+补充\]:/,
 	},
 	{
 		family: "expressive-code",
 		form: 0,
 		prompt:
-			'只输出一个 JavaScript fenced code block，使用 ShiRone Expressive Code 元数据，设置 title="app.js" 和 showLineNumbers。不要解释，不要在代码块外再包代码围栏。',
+			'只输出一个 JavaScript fenced code block，使用 Inkbloom Expressive Code 元数据，设置 title="app.js" 和 showLineNumbers。不要解释，不要在代码块外再包代码围栏。',
 		match: /```(?:js|javascript)\b[^\n]*(?:title=|showLineNumbers)/,
 	},
 	{
 		family: "fields",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的字段卡片 field-group，包含两个 field。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的字段卡片 field-group，包含两个 field。不要解释，不要用外层代码围栏。",
 		match: /:{3,}\s*field-group[\s\S]*:{3,}\s*field\b[\s\S]*:{3,}\s*field\b/,
 	},
 	{
 		family: "file-tree",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 file-tree 容器，标题用 "项目结构"，包含 src 和 index.ts。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 file-tree 容器，标题用 "项目结构"，包含 src 和 index.ts。不要解释，不要用外层代码围栏。',
 		match: /:::file-tree\s*\{/,
 	},
 	{
@@ -168,35 +168,35 @@ const requests = [
 		family: "github-card",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 GitHub 仓库卡片语法，repo 用 "owner/repo"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 GitHub 仓库卡片语法，repo 用 "owner/repo"。不要解释，不要用外层代码围栏。',
 		match: /::github\s*\{[^}]*repo=/,
 	},
 	{
 		family: "image-grid",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 grid 容器，两列，两张图片，路径分别用 "https://picsum.photos/seed/one/800/500" 和 "https://picsum.photos/seed/two/800/500"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 grid 容器，两列，两张图片，路径分别用 "https://picsum.photos/seed/one/800/500" 和 "https://picsum.photos/seed/two/800/500"。不要解释，不要用外层代码围栏。',
 		match: /:::grid\s*\{[^}]*columns="2"/,
 	},
 	{
 		family: "image-presentation",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的图片语法，图片地址用 "https://picsum.photos/seed/presentation/800/500"，宽度 50%，图注写 "示例图片"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的图片语法，图片地址用 "https://picsum.photos/seed/presentation/800/500"，宽度 50%，图注写 "示例图片"。不要解释，不要用外层代码围栏。',
 		match: /!\[[^\]]*w-\d+%\]\([^)]+\s+"[^"]+"\)/,
 	},
 	{
 		family: "include",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 include 语法引用 "src/content/posts/guide/index.md"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 include 语法引用 "src/content/posts/guide/index.md"。不要解释，不要用外层代码围栏。',
 		match: /<!--\s*@include:\s*src\/content\/posts\/guide\/index\.md\s*-->/,
 	},
 	{
 		family: "include",
 		form: 1,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 include 行范围语法引用 "src/content/posts/guide/index.md{1-3}"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 include 行范围语法引用 "src/content/posts/guide/index.md{1-3}"。不要解释，不要用外层代码围栏。',
 		match:
 			/<!--\s*@include:\s*src\/content\/posts\/guide\/index\.md\{1-3\}\s*-->/,
 	},
@@ -204,7 +204,7 @@ const requests = [
 		family: "include",
 		form: 2,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 include 命名区域语法引用 "src/content/posts/guide/index.md#demo"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 include 命名区域语法引用 "src/content/posts/guide/index.md#demo"。不要解释，不要用外层代码围栏。',
 		match:
 			/<!--\s*@include:\s*src\/content\/posts\/guide\/index\.md#demo\s*-->/,
 	},
@@ -212,28 +212,28 @@ const requests = [
 		family: "marker",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的高亮标记语法高亮“重点内容”。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的高亮标记语法高亮“重点内容”。不要解释，不要用外层代码围栏。",
 		match: /==重点内容==/,
 	},
 	{
 		family: "marker",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的高亮标记语法并附带一个变体后缀。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的高亮标记语法并附带一个变体后缀。不要解释，不要用外层代码围栏。",
 		match: /==[^=\n]+==\{\.[a-z0-9-]+\}/i,
 	},
 	{
 		family: "math",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的行内数学公式，写出 x 的平方。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的行内数学公式，写出 x 的平方。不要解释，不要用外层代码围栏。",
 		match: /\$[^$\n]+\$/,
 	},
 	{
 		family: "math",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的块级数学公式，写出 x 的平方。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的块级数学公式，写出 x 的平方。不要解释，不要用外层代码围栏。",
 		match: /\$\$[\s\S]*\$\$/,
 	},
 	{
@@ -247,35 +247,35 @@ const requests = [
 		family: "option-groups",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 tabs 容器，包含“选项一”和“选项二”两个标签页。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 tabs 容器，包含“选项一”和“选项二”两个标签页。不要解释，不要用外层代码围栏。",
 		match: /:::\s*tabs\b[\s\S]*选项一[\s\S]*选项二/,
 	},
 	{
 		family: "spoiler",
 		form: 0,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的行内剧透语法隐藏“结局”。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的行内剧透语法隐藏“结局”。不要解释，不要用外层代码围栏。",
 		match: /:spoiler\[结局\]/,
 	},
 	{
 		family: "steps",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 steps 属性形式，title 为 "流程"，start 为 1，包含两个步骤。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 steps 属性形式，title 为 "流程"，start 为 1，包含两个步骤。不要解释，不要用外层代码围栏。',
 		match: /:::steps\s*\{[^}]*title=/,
 	},
 	{
 		family: "steps",
 		form: 1,
 		prompt:
-			"只输出可插入 Markdown，使用 ShiRone 的 steps 标题形式，标题为“流程”，包含两个步骤。不要解释，不要用外层代码围栏。",
+			"只输出可插入 Markdown，使用 Inkbloom 的 steps 标题形式，标题为“流程”，包含两个步骤。不要解释，不要用外层代码围栏。",
 		match: /:::steps\[流程\][\s\S]*/,
 	},
 	{
 		family: "youtube",
 		form: 0,
 		prompt:
-			'只输出可插入 Markdown，使用 ShiRone 的 YouTube 视频语法，id 用 "dQw4w9WgXcQ"，标题用 "示例"。不要解释，不要用外层代码围栏。',
+			'只输出可插入 Markdown，使用 Inkbloom 的 YouTube 视频语法，id 用 "dQw4w9WgXcQ"，标题用 "示例"。不要解释，不要用外层代码围栏。',
 		match: /::youtube\s*\{/,
 	},
 ];
@@ -310,7 +310,7 @@ async function generate(entry) {
 		clearTimeout(timer);
 	}
 	text = parseArguments(text).trim();
-	const issues = auditShiRoneSyntax(text);
+	const issues = auditInkbloomSyntax(text);
 	if (issues.length) throw Error(`syntax audit failed: ${issues[0].message}`);
 	if (!entry.match.test(text))
 		throw Error(
@@ -344,7 +344,7 @@ async function generate(entry) {
 		!body.html.includes("studio-native-preview")
 	)
 		throw Error(
-			`preview response is missing the ShiRone shell; generated: ${text.slice(0, 1_200)}`,
+			`preview response is missing the Inkbloom shell; generated: ${text.slice(0, 1_200)}`,
 		);
 	return text;
 }
@@ -399,20 +399,20 @@ const coverage = syntaxKnowledgeSummary();
 const serializable = results.map(({ match, prompt, ...entry }) => entry);
 const passed = results.filter((item) => item.ok).length;
 const document = [
-	"# ShiRone AI 语法矩阵",
+	"# Inkbloom AI 语法矩阵",
 	"",
 	`生成时间：${new Date().toISOString()}`,
 	"",
 	`- manifest：${coverage.familyCount} families / ${coverage.formCount} forms / ${coverage.authoringExamples} authoring examples`,
 	`- 真实模型：${connection.model}`,
 	`- 通过：${passed}/${results.length}`,
-	`- 原生预览：每个通过项均提交到 ShiRone /__studio/preview/`,
+	`- 原生预览：每个通过项均提交到 Inkbloom /__studio/preview/`,
 	"",
 	"| 家族 | 表单 | 结果 | 耗时 | 备注 |",
 	"| --- | ---: | --- | ---: | --- |",
 	...results.map(
 		(entry) =>
-			`| ${entry.family} | ${entry.form} | ${entry.ok ? "PASS" : "FAIL"} | ${entry.ms} ms | ${entry.ok ? "ShiRone 原生预览通过" : String(entry.error).replaceAll("|", "\\|")} |`,
+			`| ${entry.family} | ${entry.form} | ${entry.ok ? "PASS" : "FAIL"} | ${entry.ms} ms | ${entry.ok ? "Inkbloom 原生预览通过" : String(entry.error).replaceAll("|", "\\|")} |`,
 	),
 	"",
 	"完整模型输出仅保存在同目录 JSON 文件中；不包含供应商密钥。",

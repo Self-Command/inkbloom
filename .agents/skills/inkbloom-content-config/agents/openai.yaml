@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inkbloom Content Configuration"
+  short_description: "Configure content sources and YAML overlays for Inkbloom."
+  default_prompt: "Use $inkbloom-content-config to configure my Inkbloom content repository and validate its YAML overlays."

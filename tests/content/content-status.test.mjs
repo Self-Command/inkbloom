@@ -51,7 +51,7 @@ function commitAll(root, message = "test: fixture") {
 }
 
 function createFixture({ gitSource = true } = {}) {
-	const base = mkdtempSync(join(tmpdir(), "shirone-content-status-"));
+	const base = mkdtempSync(join(tmpdir(), "inkbloom-content-status-"));
 	const repo = join(base, "repo");
 	const content = join(base, "content");
 	write(repo, "src/user/user-config.ts", EMPTY_MODULE);
@@ -73,7 +73,7 @@ function cleanEnv(overrides = {}) {
 		CONTENT_REPO_URL: "",
 		CONTENT_REPO_REF: "",
 		CONTENT_SYNC_PULL: "",
-		SHIRONE_CONTENT_SYNC: "",
+		INKBLOOM_CONTENT_SYNC: "",
 		...overrides,
 	};
 }
@@ -139,7 +139,7 @@ describe("content status", () => {
 				"// custom comments\nexport const userConfigOverrides = {};\nexport const userConfigSources = [ ];\n",
 			);
 			const result = runScript(STATUS_SCRIPT, fixture.repo, [], {
-				SHIRONE_CONTENT_SYNC: "0",
+				INKBLOOM_CONTENT_SYNC: "0",
 			});
 			assert.equal(result.status, 0, result.output);
 			assert.match(result.stdout, /Healthy: No errors or warnings found/i);
@@ -159,7 +159,7 @@ describe("content status", () => {
 			let result = runScript(STATUS_SCRIPT, fixture.repo, [], {
 				CONTENT_DIR: null,
 				CONTENT_REPO_URL: null,
-				SHIRONE_CONTENT_SYNC: null,
+				INKBLOOM_CONTENT_SYNC: null,
 			});
 			assert.match(
 				result.stdout,

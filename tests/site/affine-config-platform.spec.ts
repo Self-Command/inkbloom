@@ -13,7 +13,7 @@ const domains: SiteConfigFileState[] = siteConfigDomainDefinitions.map(
 		...(definition.id === "site"
 			? {
 					values: {
-						title: "SpaceDo",
+						title: "Inkbloom",
 						futureSetting: { enabled: true, mode: "compact" },
 					},
 				}

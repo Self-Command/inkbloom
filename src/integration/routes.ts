@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { normalisePath } from "./resolve/paths.ts";
 
-export interface ShironeRoute {
+export interface InkbloomRoute {
 	/** Route pattern passed to `injectRoute`. */
 	pattern: string;
 	/** Absolute path of the page module inside the package. */
@@ -64,10 +64,10 @@ export function toRoutePattern(relativePath: string): string {
  * Scanning at runtime keeps the package in sync with the theme automatically,
  * so adding a page upstream needs no changes here.
  */
-export function collectRoutes(pagesDir: string): ShironeRoute[] {
+export function collectRoutes(pagesDir: string): InkbloomRoute[] {
 	if (!existsSync(pagesDir)) return [];
 
-	const routes: ShironeRoute[] = [];
+	const routes: InkbloomRoute[] = [];
 
 	const walk = (dir: string): void => {
 		for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -99,9 +99,9 @@ export function collectRoutes(pagesDir: string): ShironeRoute[] {
  * both `"/anime"` and `"anime"` work.
  */
 export function filterRoutes(
-	routes: ShironeRoute[],
+	routes: InkbloomRoute[],
 	exclude: string[] = [],
-): ShironeRoute[] {
+): InkbloomRoute[] {
 	if (exclude.length === 0) return routes;
 	const normalised = new Set(
 		exclude.map((value) => (value.startsWith("/") ? value : `/${value}`)),

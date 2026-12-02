@@ -178,7 +178,7 @@ const namesZh: Record<string, string> = {
 	"mdx:fragment": "JSX 片段",
 	"mdx:map": "JSX 列表映射",
 	"mdx:conditional": "JSX 条件渲染",
-	"mdx:component-props": "ShiRone 组件属性",
+	"mdx:component-props": "Inkbloom 组件属性",
 	"mdx:client-visible": "Svelte 岛 · 可见时加载",
 	"mdx:client-load": "Svelte 岛 · 立即加载",
 	"mdx:client-idle": "Svelte 岛 · 空闲时加载",
@@ -235,7 +235,7 @@ const descriptionsZh: Record<string, string> = {
 	"basic:indented-code": "行首四个空格可生成不参与解析的代码块。",
 	"basic:escaping": "反斜杠可以让 Markdown 标点保持字面含义。",
 	"basic:entities": "使用命名或数字字符实体显示特殊字符。",
-	"gfm:table": "用表头和分隔行创建表格，ShiRone 会补充响应式滚动。",
+	"gfm:table": "用表头和分隔行创建表格，Inkbloom 会补充响应式滚动。",
 	"gfm:table-alignment": "在分隔行使用冒号控制左对齐、居中或右对齐。",
 	"gfm:task-list": "使用方括号勾选状态创建可读的任务清单。",
 	"gfm:strikethrough": "用双波浪线标记已删除或被修订的文字。",
@@ -333,7 +333,7 @@ const descriptionsZh: Record<string, string> = {
 	"mdx:fragment": "使用 JSX 片段组织多个相邻子元素。",
 	"mdx:map": "使用 JSX 列表映射批量渲染重复内容。",
 	"mdx:conditional": "根据真实表达式条件决定是否渲染内容。",
-	"mdx:component-props": "把属性传给站点真实存在的 ShiRone 组件。",
+	"mdx:component-props": "把属性传给站点真实存在的 Inkbloom 组件。",
 	"mdx:client-visible": "组件进入视口后才加载客户端脚本。",
 	"mdx:client-load": "页面加载后立即激活客户端组件。",
 	"mdx:client-idle": "浏览器空闲时再激活客户端组件。",
@@ -351,11 +351,11 @@ const descriptionsZh: Record<string, string> = {
 const sectionFallbackZh: Record<SyntaxCatalogSectionId, string> = {
 	basic: "标准 Markdown 排版写法，保持源码可读并在发布页原生渲染。",
 	gfm: "GitHub 风格 Markdown 扩展，由站点原生解析链处理。",
-	inline: "ShiRone 原生行内增强语法，可直接用于文章正文。",
-	containers: "ShiRone 原生容器与交互组件语法。",
-	code: "ShiRone 原生代码与图表增强语法。",
-	media: "ShiRone 原生图片、音频与视频语法。",
-	files: "ShiRone 原生文件树与文件引用语法。",
+	inline: "Inkbloom 原生行内增强语法，可直接用于文章正文。",
+	containers: "Inkbloom 原生容器与交互组件语法。",
+	code: "Inkbloom 原生代码与图表增强语法。",
+	media: "Inkbloom 原生图片、音频与视频语法。",
+	files: "Inkbloom 原生文件树与文件引用语法。",
 	html: "由站点原生 Markdown 管线处理的网页标记。",
 	mdx: "由站点原生 Astro MDX 编译器处理的组件与表达式语法。",
 	metadata: "由内容集合解析的文章元信息。",
@@ -421,7 +421,7 @@ const sourceReplacementsZh: readonly (readonly [string, string])[] = [
 	["A second paragraph in the item.", "列表项中的第二段正文。"],
 	["First section.", "第一节。"],
 	["Second section.", "第二节。"],
-	["Shirone documentation", "ShiRone 使用文档"],
+	["Inkbloom documentation", "Inkbloom 使用文档"],
 	['"About this site"', '"关于本站"'],
 	["Read the [documentation][docs].", "阅读[文档][docs]。"],
 	['[docs]: /about/ "Documentation"', '[docs]: /about/ "文档"'],
@@ -437,7 +437,7 @@ const sourceReplacementsZh: readonly (readonly [string, string])[] = [
 	["Second image", "第二张图片"],
 	["A local image caption", "本地图片图注"],
 	["Caption without a width token", "不带宽度参数的图注"],
-	["'Hello, Shirone'", "'你好，ShiRone'"],
+	["'Hello, Inkbloom'", "'你好，Inkbloom'"],
 	["'Hello'", "'你好'"],
 	["\\*Not emphasis\\*", "\\*不是强调\\*"],
 	["\\[not a link\\]", "\\[不是链接\\]"],
@@ -446,7 +446,7 @@ const sourceReplacementsZh: readonly (readonly [string, string])[] = [
 		"版权 &copy; · 与号 &amp; · Unicode 字符 &#x2665;。",
 	],
 	["| Name | Value |", "| 名称 | 值 |"],
-	["| Theme | Shirone |", "| 主题 | ShiRone |"],
+	["| Theme | Inkbloom |", "| 主题 | Inkbloom |"],
 	["| Rendering | Native |", "| 渲染 | 原生 |"],
 	["| Left | Center | Right |", "| 左对齐 | 居中 | 右对齐 |"],
 	["| Alpha | Beta | 42 |", "| 甲 | 乙 | 42 |"],
@@ -556,8 +556,8 @@ const sourceReplacementsZh: readonly (readonly [string, string])[] = [
 	["More visible content.", "更多可见内容。"],
 	["Local recording", "本地录音"],
 	['aria-label="Video example"', 'aria-label="视频示例"'],
-	["A Shirone card.", "一张 ShiRone 卡片。"],
-	['export const topic = "Shirone";', 'export const topic = "ShiRone";'],
+	["A Inkbloom card.", "一张 Inkbloom 卡片。"],
+	['export const topic = "Inkbloom";', 'export const topic = "Inkbloom";'],
 	["The current topic is {topic}.", "当前主题是 {topic}。"],
 	["Two plus two is {2 + 2}.", "二加二等于 {2 + 2}。"],
 	["A JSX element in MDX.", "MDX 中的 JSX 元素。"],
@@ -608,7 +608,7 @@ const sourceOverridesZh: Record<string, string> = {
 		':::file-tree{title="源码目录"}\n- src/\n  - index.ts\n:::',
 	"manifest:file-tree:1":
 		'```file-tree title="构建产物" icon="simple"\ndist\n└── index.html\n```',
-	"manifest:github-card:0": '仓库卡片：\n\n::github{repo="LyraVoid/Shirone"}',
+	"manifest:github-card:0": '仓库卡片：\n\n::github{repo="Self-Command/inkbloom"}',
 	"manifest:include:0":
 		"<!-- 引用仓库中的示例文件 -->\n<!-- @include: src/content/snippets/include-example.md -->",
 	"manifest:include:1":
@@ -669,7 +669,7 @@ export function syntaxDisplayNotes(
 	if (!chinese(lang)) return entry.previewNotes;
 	if (entry.manifestId && notesZh[entry.manifestId])
 		return notesZh[entry.manifestId];
-	return "此示例由 ShiRone 原生渲染管线生成。";
+	return "此示例由 Inkbloom 原生渲染管线生成。";
 }
 
 function variantDescription(entry: SyntaxCatalogEntry): string {
@@ -696,7 +696,7 @@ export function syntaxDisplayName(
 	return (
 		namesZh[entry.id] ??
 		(entry.manifestId
-			? `${familyFallbackZh[entry.manifestId] ?? "ShiRone"} · 示例`
+			? `${familyFallbackZh[entry.manifestId] ?? "Inkbloom"} · 示例`
 			: null) ??
 		`${sectionFallbackZh[entry.section]}示例`
 	);

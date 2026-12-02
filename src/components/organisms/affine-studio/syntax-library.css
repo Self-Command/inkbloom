@@ -1,5 +1,5 @@
 /* AFFiNE canvas/setting sidebar proportions; all preview documents and their
-   fonts, colors, code, math and extension styling come from native Shirone. */
+   fonts, colors, code, math and extension styling come from native Inkbloom. */
 .asl-library{--asl-scroll-thumb:var(--affine-border-color);--asl-scroll-thumb-hover:var(--outline);display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;height:100%;background:var(--affine-background-primary-color);color:var(--affine-text-primary-color);font:inherit}
 .asl-category-nav,.asl-cards-scroll,.asl-quick-list,.asl-expanded-source pre,.asl-card-source{scrollbar-width:thin;scrollbar-color:var(--asl-scroll-thumb) transparent;scrollbar-gutter:stable}
 .asl-category-nav::-webkit-scrollbar,.asl-cards-scroll::-webkit-scrollbar,.asl-quick-list::-webkit-scrollbar,.asl-expanded-source pre::-webkit-scrollbar,.asl-card-source::-webkit-scrollbar{width:8px;height:8px}

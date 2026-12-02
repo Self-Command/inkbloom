@@ -505,7 +505,7 @@ export default function MediaInsertDialog({
 				<header className="as-media-insert-header">
 					<div>
 						<strong>插入媒体</strong>
-						<p>上传或选择媒体，设置参数后写入 ShiRone Markdown。</p>
+						<p>上传或选择媒体，设置参数后写入 Inkbloom Markdown。</p>
 					</div>
 					<button
 						type="button"

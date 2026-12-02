@@ -22,7 +22,7 @@ import {
 } from "node:path";
 
 /** 代码仓根目录下的内容分离清单文件名。 */
-export const MANIFEST_FILE = "shirone.content.json";
+export const MANIFEST_FILE = "inkbloom.content.json";
 
 /** `type: "git"` 时内容仓工作副本的落盘目录（已 gitignore）。 */
 export const WORKING_COPY_DIR = ".content-src";
@@ -390,7 +390,7 @@ function resolveKeep(manifest) {
 /**
  * 解析当前生效的内容源。
  *
- * 优先级：`SHIRONE_CONTENT_SYNC=0` > `CONTENT_DIR` > `CONTENT_REPO_URL` > 清单 `source`。
+ * 优先级：`INKBLOOM_CONTENT_SYNC=0` > `CONTENT_DIR` > `CONTENT_REPO_URL` > 清单 `source`。
  * 全部缺失时返回 `local` 模式，调用方应当什么都不做。
  *
  * @param {string} [root] 代码仓根目录
@@ -427,11 +427,11 @@ export function resolveContentSource(root = process.cwd()) {
 		}
 	}
 
-	if (isDisabled(process.env.SHIRONE_CONTENT_SYNC)) {
+	if (isDisabled(process.env.INKBLOOM_CONTENT_SYNC)) {
 		return {
 			mode: "local",
-			reason: "SHIRONE_CONTENT_SYNC is explicitly disabled",
-			reasonLocation: envOrigins.get("SHIRONE_CONTENT_SYNC") ?? "environment",
+			reason: "INKBLOOM_CONTENT_SYNC is explicitly disabled",
+			reasonLocation: envOrigins.get("INKBLOOM_CONTENT_SYNC") ?? "environment",
 		};
 	}
 

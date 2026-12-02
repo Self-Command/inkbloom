@@ -184,7 +184,7 @@ function generateSchemaForDomain(program, domain) {
 	return {
 		$schema: "http://json-schema.org/draft-07/schema#",
 		title: `${domain.key} configuration override`,
-		description: `Shirone ${domain.key} config schema generated from ${domain.module}.${domain.type}`,
+		description: `Inkbloom ${domain.key} config schema generated from ${domain.module}.${domain.type}`,
 		...schema,
 	};
 }

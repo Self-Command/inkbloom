@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "comment configuration override",
-  "description": "Shirone comment config schema generated from @/types/commentConfig.CommentConfig",
+  "description": "Inkbloom comment config schema generated from @/types/commentConfig.CommentConfig",
   "type": "object",
   "properties": {
     "enable": {

@@ -129,7 +129,7 @@ export default function LibreChatView(): ReactElement {
 		const receive = (event: MessageEvent) => {
 			if (event.origin !== target.origin) return;
 			if (event.source !== frame.current?.contentWindow) return;
-			if (event.data?.type === "shirone:librechat-auth-required") {
+			if (event.data?.type === "inkbloom:librechat-auth-required") {
 				if (authRecoveries.current >= SESSION_RECOVERY_LIMIT) {
 					setService("error");
 					return;
@@ -147,22 +147,22 @@ export default function LibreChatView(): ReactElement {
 					.catch(() => setService("error"));
 				return;
 			}
-			if (event.data?.type === "shirone:librechat-ready") {
+			if (event.data?.type === "inkbloom:librechat-ready") {
 				sendTheme();
 				return;
 			}
-			if (event.data?.type === "shirone:librechat-route") {
+			if (event.data?.type === "inkbloom:librechat-route") {
 				rememberLibreChatRoute(event.data.route);
 				return;
 			}
-			if (event.data?.type === "shirone:librechat-theme-applied") {
+			if (event.data?.type === "inkbloom:librechat-theme-applied") {
 				window.clearTimeout(slowTimer);
 				setConnected(true);
 				setSlow(false);
 				return;
 			}
 			if (
-				event.data?.type === "shirone:librechat-theme-request" &&
+				event.data?.type === "inkbloom:librechat-theme-request" &&
 				["light", "dark", "auto"].includes(event.data.theme)
 			)
 				setTheme(event.data.theme as LIGHT_DARK_MODE);
@@ -211,7 +211,7 @@ export default function LibreChatView(): ReactElement {
 						for (const delay of [0, 160, 640, 1_600]) {
 							window.setTimeout(() => {
 								frame.current?.contentWindow?.postMessage(
-									{ type: "shirone:librechat-host-ping" },
+									{ type: "inkbloom:librechat-host-ping" },
 									target.origin,
 								);
 								frame.current?.contentWindow?.postMessage(

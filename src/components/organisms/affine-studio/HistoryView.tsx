@@ -5,7 +5,7 @@
  * - packages/ui/src/views/Version/Default/index.tsx
  * - packages/ui/src/views/Version/SelectComparison/index.tsx
  * - packages/ui/src/elements/FieldDiffContainer/index.tsx
- * Git commits and patches are supplied by ShiRone's real local Git adapter.
+ * Git commits and patches are supplied by Inkbloom's real local Git adapter.
  */
 
 import {
@@ -460,7 +460,7 @@ export function HistoryView({
 						</div>
 						<p>
 							{repo?.owner ? `${repo.owner} / ` : ""}
-							{repo?.name ?? "ShiRone"} ·{" "}
+							{repo?.name ?? "Inkbloom"} ·{" "}
 							{t(Key.asGRecentCommits, { count: commits.length })}
 						</p>
 					</div>

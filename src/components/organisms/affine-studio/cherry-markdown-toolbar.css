@@ -1,5 +1,5 @@
 /* Toolbar layout adapted from Tencent Cherry Markdown (Apache-2.0).
-   Colors and typography resolve through ShiRone/AFFiNE tokens. */
+   Colors and typography resolve through Inkbloom/AFFiNE tokens. */
 .as-cherry-toolbar {
 	--base-border-color: var(--outline-variant);
 	--toolbar-bg: var(--surface-container-low);

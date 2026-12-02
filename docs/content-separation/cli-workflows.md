@@ -278,7 +278,7 @@ pnpm content:validate
 
 ```powershell
 pnpm content:eject          # 预演：打印迁移计划与生成清单
-pnpm content:eject --yes    # 实际执行迁移（默认导出到 ../shirone-content）
+pnpm content:eject --yes    # 实际执行迁移（默认导出到 ../inkbloom-content）
 pnpm content:eject --yes --out ..\my-content  # 指定自定义导出路径
 ```
 
@@ -290,10 +290,10 @@ pnpm content:eject --yes --out ..\my-content  # 指定自定义导出路径
 
 运行 `pnpm content:eject --yes` 后，系统会自动完成以下四项繁琐操作：
 
-1. **初始化外部内容仓库**：在目标目录（如 `../shirone-content`）建立标准的内容仓目录结构，导出示例文章与数据，并自动生成基础配置文件、说明文档以及自动触发构建的 GitHub Actions 脚本；
+1. **初始化外部内容仓库**：在目标目录（如 `../inkbloom-content`）建立标准的内容仓目录结构，导出示例文章与数据，并自动生成基础配置文件、说明文档以及自动触发构建的 GitHub Actions 脚本；
 2. **配置代码仓忽略**：自动将代码仓内的文章、数据等挂载目录写入 `.gitignore`，防止日后误提交私密文章；
 3. **安全取消 Git 跟踪**：执行 `git rm --cached` 让代码仓停止跟踪文章等文件，但保留本地物理文件，使本地开发预览不受任何影响；
-4. **自动配置内容源指向**：在代码仓生成 `shirone.content.json`，将内容源自动指向刚才初始化的外部内容仓库。
+4. **自动配置内容源指向**：在代码仓生成 `inkbloom.content.json`，将内容源自动指向刚才初始化的外部内容仓库。
 
 
 

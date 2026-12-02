@@ -1,6 +1,6 @@
 # 配置目录约定
 
-本目录是 Shirone 全部用户可选配置的唯一入口。约定如下：
+本目录是 Inkbloom 全部用户可选配置的唯一入口。约定如下：
 
 ## 文件组织
 
@@ -19,7 +19,7 @@
 3. **循环依赖规避**：`i18n/translation.ts` 依赖 `siteConfig`，而 `navBarConfig` 等又消费
    i18n——该类反向依赖模块只允许从具体文件导入（如 `@/config/siteConfig`），
    **禁止走 barrel**，否则形成 `index → navBar → translation → index` 环。
-4. `astro.config.mjs` 只做接线（`integrations: [shirones()]`），不直接读任何
+4. `astro.config.mjs` 只做接线（`integrations: [inkbloom()]`），不直接读任何
    `src/config/` 文件；配置的最终装载入口是 `src/integration/index.ts`。
 5. **`integrationsConfig.ts` 是上述规则的例外**：它被 `src/integration/index.ts`
    按相对路径导入，且**禁止走 barrel**。原因见该文件头部注释——barrel 不会
@@ -28,7 +28,7 @@
 
 ## 配置（Behavior）与数据（Content）分层原则
 
-Shirone 遵循「配置管行为，数据管内容」的清晰分层架构：
+Inkbloom 遵循「配置管行为，数据管内容」的清晰分层架构：
 
 - **`src/config/*Config.ts`**：控制**展示行为与页面能力**（页面总开关 `enable`、分类显示顺序 `categories`、单项禁用列表 `disabledKeys`、排序方向 `order`、源切换与服务凭据）；
 - **`src/data/*.ts`**：承载**具体的站点内容实体**（项目条目 `projects.ts`、技能清单 `skills.ts`、时间线节点 `timeline.ts`、设备列表 `devices.ts`、友链 `friends.ts`、罗盘 `compass.ts`、番剧 `anime.ts` 与本地音乐 `music.ts`）；
@@ -58,7 +58,7 @@ Shirone 遵循「配置管行为，数据管内容」的清晰分层架构：
 
 ```typescript
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	title: "Shirone",
+	title: "Inkbloom",
 	// ...默认值连同注释一起留在代码仓
 });
 ```
@@ -134,7 +134,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 | `gamesConfig.ts` | 游戏页行为控制：页面总开关、游戏分类清单与单项禁用列表（游戏清单维护在 `src/data/games.ts`，封面支持 src/assets 相对路径、/public 绝对路径与远程 URL）；关闭页面时导航入口同步隐藏 |
 | `animeConfig.ts` | 番剧页与外部追番数据源：数据源选择（本地 / Bangumi 快照 / Bilibili 快照）、失败降级、提供方凭据环境配置与快照生命周期管理（本地番剧维护在 `src/data/anime.ts`） |
 | `llmsConfig.ts` | 大语言模型与 AI 友好内容系统：`/llms.txt`（索引）与 `/llms-full.txt`（全量正文汇编）静态端点生成控制、加密文章过滤、排除标签与自定义章节配置；支持内容仓 `config/llms.yaml` 覆盖（领域键 `llms`） |
-| `seriesConfig.ts` | 系列连载：`/series/` 索引与 `/series/<slug>/` 详情页总开关（默认开启）、索引页 `title`/`description`（`$t:` i18n 引用或字面量，描述留空用动态汇总）、文章内系列块位置 `cardPosition: "top" \| "bottom"`（top = 元信息区下方、正文之前；bottom = 正文之后、版权/分享/延伸阅读之前）；支持内容仓 `config/series.yaml` 覆盖（领域键 `series`）。关闭时系列页 404、导航/侧栏/sitemap 入口裁剪、文章内系列卡消失（系列实体与文章 frontmatter 见 `shirone-writing` 与内容分离文档） |
+| `seriesConfig.ts` | 系列连载：`/series/` 索引与 `/series/<slug>/` 详情页总开关（默认开启）、索引页 `title`/`description`（`$t:` i18n 引用或字面量，描述留空用动态汇总）、文章内系列块位置 `cardPosition: "top" \| "bottom"`（top = 元信息区下方、正文之前；bottom = 正文之后、版权/分享/延伸阅读之前）；支持内容仓 `config/series.yaml` 覆盖（领域键 `series`）。关闭时系列页 404、导航/侧栏/sitemap 入口裁剪、文章内系列卡消失（系列实体与文章 frontmatter 见 `inkbloom-writing` 与内容分离文档） |
 
 非首页 Banner 的标题、说明和可选日期由各页面通过 `MainGridLayout` 提供，并在 Swup 导航后从被替换的主内容容器同步。该上下文默认显示、不设配置开关；说明为空或与标题相同时自动省略，移动端非首页仍沿用紧凑布局并隐藏 Banner。
 

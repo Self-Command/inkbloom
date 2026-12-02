@@ -16,7 +16,7 @@ const VALID_CATEGORIES = new Set([
 	"leaf-directive",
 	"text-directive",
 ]);
-const VALID_SOURCES = new Set(["shirone", "integration"]);
+const VALID_SOURCES = new Set(["inkbloom", "integration"]);
 const VALID_STUDIO_SECTIONS = new Set([
 	"basic",
 	"gfm",

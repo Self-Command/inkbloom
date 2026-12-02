@@ -31,7 +31,7 @@ type GeometrySample = GridGeometry & { tag: string };
 
 declare global {
 	interface Window {
-		__shironeScrollRelease?: () => void;
+		__inkbloomScrollRelease?: () => void;
 	}
 }
 
@@ -264,7 +264,7 @@ test.describe("Layout width stability", () => {
 		await page.evaluate(async () => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
 			const mod = await import("/src/utils/scroll-lock.ts");
-			window.__shironeScrollRelease = mod.lockPageScroll();
+			window.__inkbloomScrollRelease = mod.lockPageScroll();
 		});
 		await page.waitForTimeout(200);
 		await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
@@ -272,8 +272,8 @@ test.describe("Layout width stability", () => {
 		expect(await readTopRowGeometry(page)).toEqual(beforeTopRow);
 
 		await page.evaluate(() => {
-			window.__shironeScrollRelease?.();
-			window.__shironeScrollRelease = undefined;
+			window.__inkbloomScrollRelease?.();
+			window.__inkbloomScrollRelease = undefined;
 		});
 		await page.waitForTimeout(200);
 		await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
@@ -308,15 +308,15 @@ test.describe("Layout width stability", () => {
 		await page.evaluate(async () => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
 			const mod = await import("/src/utils/scroll-lock.ts");
-			window.__shironeScrollRelease = mod.lockPageScroll();
+			window.__inkbloomScrollRelease = mod.lockPageScroll();
 		});
 		await page.waitForTimeout(200);
 		await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 		expect(await readTopRowGeometry(page)).toEqual(before);
 
 		await page.evaluate(() => {
-			window.__shironeScrollRelease?.();
-			window.__shironeScrollRelease = undefined;
+			window.__inkbloomScrollRelease?.();
+			window.__inkbloomScrollRelease = undefined;
 		});
 		await page.waitForTimeout(200);
 		await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");

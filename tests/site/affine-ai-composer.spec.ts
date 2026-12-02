@@ -15,7 +15,7 @@ const effortLabels: Record<string, string> = {
 	max: "最大值",
 };
 
-test.describe("ShiRone AI composer controls", () => {
+test.describe("Inkbloom AI composer controls", () => {
 	test.describe.configure({ timeout: 90_000 });
 
 	test("offers the native model selector and reasoning control", async ({
@@ -52,7 +52,7 @@ test.describe("ShiRone AI composer controls", () => {
 		const model = chat.locator('[data-testid="model-selector-button"]');
 		await expect(model).toBeVisible();
 		await model.click();
-		const group = chat.getByRole("option", { name: "ShiRone" });
+		const group = chat.getByRole("option", { name: "Inkbloom" });
 		await expect(group).toBeVisible();
 		await group.click();
 		await expect(
@@ -145,7 +145,7 @@ test.describe("ShiRone AI composer controls", () => {
 
 		const model = chat.locator('[data-testid="model-selector-button"]');
 		await model.click();
-		const group = chat.getByRole("option", { name: "ShiRone" });
+		const group = chat.getByRole("option", { name: "Inkbloom" });
 		await expect(group).toBeVisible();
 		await group.click();
 		await chat.getByText("深度写作", { exact: true }).last().click();

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-	auditShiRoneSyntax,
+	auditInkbloomSyntax,
 	buildSyntaxContext,
 	estimateSyntaxTokens,
 	syntaxKnowledgeSummary,
@@ -91,7 +91,7 @@ test("existing syntax is auto-attached without sending every detailed card", () 
 	assert.equal(estimateSyntaxTokens(context.prompt), context.estimatedTokens);
 });
 
-test("request retrieval resolves common ShiRone authoring intents", () => {
+test("request retrieval resolves common Inkbloom authoring intents", () => {
 	const bilibili = buildSyntaxContext({
 		messages: [{ role: "user", content: "插入一个 B 站视频，并给出封面。" }],
 	});
@@ -144,19 +144,19 @@ test("unknown directives are rejected while known examples in code fences are ig
 		":::",
 		"```",
 		"",
-		":::not-a-shirone-directive",
+		":::not-a-inkbloom-directive",
 		"Blocked",
 		":::",
 		"",
 		":made-up[inline]",
 	].join("\n");
-	const issues = auditShiRoneSyntax(source);
+	const issues = auditInkbloomSyntax(source);
 	assert.deepEqual(
 		issues.map((issue) => issue.token),
-		["not-a-shirone-directive", "made-up"],
+		["not-a-inkbloom-directive", "made-up"],
 	);
 	for (const issue of issues)
-		assert.match(issue.message, /Unsupported ShiRone/);
+		assert.match(issue.message, /Unsupported Inkbloom/);
 });
 
 test("normal Markdown and known extension examples pass syntax audit", () => {
@@ -174,12 +174,12 @@ test("normal Markdown and known extension examples pass syntax audit", () => {
 		"",
 		'::github{repo="owner/repo"}',
 	].join("\n");
-	assert.deepEqual(auditShiRoneSyntax(source), []);
+	assert.deepEqual(auditInkbloomSyntax(source), []);
 });
 
 test("workspace MCP instructions carry the complete authority and write contract", () => {
 	const instructions = workspaceSyntaxInstructions();
-	assert.match(instructions, /SHIRONE SYNTAX AUTHORITY/);
+	assert.match(instructions, /INKBLOOM SYNTAX AUTHORITY/);
 	assert.match(instructions, /23 families \/ 34 declared forms/);
 	assert.match(instructions, /WORKSPACE AUTHORING CONTRACT/);
 	assert.match(instructions, /validate final Markdown before disk mutation/i);

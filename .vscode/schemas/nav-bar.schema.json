@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "navBar configuration override",
-  "description": "Shirone navBar config schema generated from @/types/navBarConfig.NavBarConfigOverride",
+  "description": "Inkbloom navBar config schema generated from @/types/navBarConfig.NavBarConfigOverride",
   "type": "object",
   "properties": {
     "links": {

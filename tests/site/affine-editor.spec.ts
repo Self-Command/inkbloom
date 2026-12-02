@@ -45,7 +45,7 @@ const manifest = JSON.parse(
 ) as { syntaxes: { id: string }[] };
 const SYNTAX_COUNT = commandCatalog().length;
 
-const DRAFT_PREFIX = "shirone.affine.document.v1.";
+const DRAFT_PREFIX = "inkbloom.affine.document.v1.";
 const EDITOR = "affine-markdown-editor";
 
 async function newDraft(page: Page) {
@@ -233,7 +233,7 @@ test("Obsidian live preview, source and reading modes share one editor without s
 			"A :spoiler[secret] sentence with $x^2$ stays inline.",
 			"",
 			":::tip[Live note]",
-			"Rendered by ShiRone.",
+			"Rendered by Inkbloom.",
 			":::",
 			"",
 			"```mermaid",
@@ -251,15 +251,15 @@ test("Obsidian live preview, source and reading modes share one editor without s
 	await expect(editor).toBeVisible();
 	await expect(page.locator(".cm-line.cm-atomic-h1").first()).toBeVisible();
 	await expect(page.getByTestId("as-native-preview")).toHaveCount(0);
-	await expect(page.locator(".as-live-shi-rone-block").first()).toBeVisible({
+	await expect(page.locator(".as-live-inkbloom-block").first()).toBeVisible({
 		timeout: 15_000,
 	});
-	await expect(page.locator(".as-live-shi-rone-frame").first()).toBeVisible({
+	await expect(page.locator(".as-live-inkbloom-frame").first()).toBeVisible({
 		timeout: 15_000,
 	});
 	const inlineFrame = page
 		.locator(
-			'.as-live-shi-rone-block[data-kind="inline"] .as-live-shi-rone-frame',
+			'.as-live-inkbloom-block[data-kind="inline"] .as-live-inkbloom-frame',
 		)
 		.first();
 	await expect(inlineFrame).toBeVisible({ timeout: 15_000 });
@@ -270,7 +270,7 @@ test("Obsidian live preview, source and reading modes share one editor without s
 		(await inlineFrame.boundingBox())?.height ?? Number.POSITIVE_INFINITY,
 	).toBeLessThan(40);
 	const liveInline = page.frameLocator(
-		'.as-live-shi-rone-block[data-kind="inline"] iframe',
+		'.as-live-inkbloom-block[data-kind="inline"] iframe',
 	);
 	await expect(liveInline.locator(".katex")).toBeVisible();
 	await expect(liveInline.locator(".katex-mathml")).toHaveCSS(
@@ -279,7 +279,7 @@ test("Obsidian live preview, source and reading modes share one editor without s
 	);
 	await expect(liveInline.locator(".katex-mathml")).toHaveCSS("width", "1px");
 	const liveMermaid = page.frameLocator(
-		'.as-live-shi-rone-block[data-kind="fence"] iframe',
+		'.as-live-inkbloom-block[data-kind="fence"] iframe',
 	);
 	await expect(liveMermaid.locator(".markdown-mermaid")).toHaveAttribute(
 		"data-mermaid-state",
@@ -288,7 +288,7 @@ test("Obsidian live preview, source and reading modes share one editor without s
 	);
 	await expect(liveMermaid.locator(".markdown-mermaid__fallback")).toBeHidden();
 	const containerBlock = page
-		.locator('.as-live-shi-rone-block[data-kind="container"]')
+		.locator('.as-live-inkbloom-block[data-kind="container"]')
 		.first();
 	await expect(containerBlock).toBeVisible({ timeout: 15_000 });
 	const blockChrome = await containerBlock.evaluate((element) => {
@@ -308,12 +308,12 @@ test("Obsidian live preview, source and reading modes share one editor without s
 	});
 	await containerBlock.click();
 	await expect(containerBlock).toBeVisible();
-	await expect(editor).not.toContainText("Rendered by ShiRone.");
+	await expect(editor).not.toContainText("Rendered by Inkbloom.");
 	await containerBlock.dblclick();
 	await expect(editor).toContainText(":::tip");
-	await expect(editor).toContainText("Rendered by ShiRone.");
+	await expect(editor).toContainText("Rendered by Inkbloom.");
 	await expect(
-		page.locator('.as-live-shi-rone-block[data-kind="container"]'),
+		page.locator('.as-live-inkbloom-block[data-kind="container"]'),
 	).toHaveCount(0);
 
 	await page.getByTestId("as-mode-reading").click();
@@ -337,7 +337,7 @@ test("Obsidian live preview, source and reading modes share one editor without s
 	await expect(write).toHaveAttribute("data-editor-mode", "source");
 	await expect(editor).toBeVisible();
 	await expect(editor).toContainText(":::tip[Live note]");
-	await expect(page.locator(".as-live-shi-rone-block")).toHaveCount(0);
+	await expect(page.locator(".as-live-inkbloom-block")).toHaveCount(0);
 	await expect(page.getByTestId("as-mode-live")).toHaveCount(1);
 	await expect(page.getByTestId("as-mode-source")).toHaveCount(1);
 	await expect(page.getByTestId("as-mode-reading")).toHaveCount(1);
@@ -369,7 +369,7 @@ test("live preview resolves GFM references, footnotes and smart punctuation nati
 		].join("\n"),
 	);
 	await page.getByTestId("as-mode-live").click();
-	await expect(page.locator(".as-live-shi-rone-block").first()).toBeVisible({
+	await expect(page.locator(".as-live-inkbloom-block").first()).toBeVisible({
 		timeout: 15_000,
 	});
 	await page.waitForTimeout(4_000);
@@ -440,7 +440,7 @@ test("frontmatter renders as a typed properties panel in live and reading modes"
 	);
 	await page.getByTestId("as-mode-live").click();
 	const liveProperties = page
-		.locator('.as-live-shi-rone-block[data-kind="properties"]')
+		.locator('.as-live-inkbloom-block[data-kind="properties"]')
 		.getByTestId("as-frontmatter-properties");
 	await expect(liveProperties).toBeVisible({ timeout: 15_000 });
 	await expect(liveProperties).toContainText("文档属性");
@@ -517,7 +517,7 @@ test("Atomic donor feature set renders GFM, media, tables and editing helpers in
 	await expect(page.locator(".cm-atomic-table").first()).toBeVisible();
 	await expect(page.locator(".cm-atomic-image img").first()).toBeVisible();
 	await expect(
-		page.locator('.as-live-shi-rone-block[data-kind="fence"]').first(),
+		page.locator('.as-live-inkbloom-block[data-kind="fence"]').first(),
 	).toBeVisible();
 	await expect
 		.poll(
@@ -659,7 +659,7 @@ test("390px editor keeps document controls inside the viewport", async ({
 	await expect(page.getByTestId(EDITOR)).toBeVisible();
 });
 
-const connectionKey = "shirone:ai:connection:v1";
+const connectionKey = "inkbloom:ai:connection:v1";
 const aiSource =
 	"# AI document title\n\nOriginal sentence stays.\n\nTargetword";
 const sseText = (text: string) =>
@@ -858,7 +858,7 @@ test("editor AI can retry provider errors and dismisses on editor interaction", 
 	);
 });
 
-test("whole-document AI replacement keeps one title and raw Shirone directives", async ({
+test("whole-document AI replacement keeps one title and raw Inkbloom directives", async ({
 	page,
 }) => {
 	const replacement =
@@ -922,24 +922,24 @@ test("editor AI stop cancels a pending response without changing the document", 
 	);
 });
 
-test("editor AI blocks unknown ShiRone directives end to end", async ({
+test("editor AI blocks unknown Inkbloom directives end to end", async ({
 	page,
 }) => {
 	await page.route("**/__studio/ai/", (route) =>
 		route.fulfill({
 			contentType: "text/event-stream",
-			body: `data: {"type":"text","text":":::not-a-real-shirone-directive\\nUnsafe\\n:::"}\n\ndata: {"type":"error","message":"The response contains unsupported ShiRone syntax: not-a-real-shirone-directive"}\n\n`,
+			body: `data: {"type":"text","text":":::not-a-real-inkbloom-directive\\nUnsafe\\n:::"}\n\ndata: {"type":"error","message":"The response contains unsupported Inkbloom syntax: not-a-real-inkbloom-directive"}\n\n`,
 		}),
 	);
 	await configuredEditorAI(page, true);
 	await page.getByTestId("as-editor-ai-rewrite").click();
 	await expect(page.getByTestId("as-editor-ai-error")).toContainText(
-		"not-a-real-shirone-directive",
+		"not-a-real-inkbloom-directive",
 	);
 	await expect(page.getByTestId("as-editor-ai-replace")).toBeDisabled();
 	await expect(page.getByTestId("as-editor-ai-insert")).toBeDisabled();
 	await expect(page.getByTestId(EDITOR)).not.toContainText(
-		"not-a-real-shirone-directive",
+		"not-a-real-inkbloom-directive",
 	);
 });
 
@@ -1059,7 +1059,7 @@ test("slash and gallery MDX insertion promote document format; frontmatter inser
 	expect(saved.format).toBe("mdx");
 	expect(saved.markdown).toContain("Card");
 	expect(saved.markdown).toContain("@components/atoms/display/Card.svelte");
-	expect(saved.markdown).toContain("一张 ShiRone 卡片");
+	expect(saved.markdown).toContain("一张 Inkbloom 卡片");
 	await editor.click();
 	await page.keyboard.press("ControlOrMeta+End");
 	await page.keyboard.insertText(`\n\n/${metadata?.id}`);
@@ -1242,7 +1242,7 @@ test("full post metadata round-trips frontmatter, preserves unknown fields, and 
 	await page
 		.getByTestId("as-metadata-license-url")
 		.fill("https://creativecommons.org/licenses/by/4.0/");
-	await page.getByTestId("as-metadata-license-author").fill("ShiRone");
+	await page.getByTestId("as-metadata-license-author").fill("Inkbloom");
 	await page
 		.getByTestId("as-metadata-license-source")
 		.fill("https://example.com/source");
@@ -1530,7 +1530,7 @@ test("Cherry selection bubble applies inline Markdown without losing the editor"
 	await expect(editor).toBeFocused();
 });
 
-test("formatting toolbar inherits the ShiRone font and light/dark semantic colors", async ({
+test("formatting toolbar inherits the Inkbloom font and light/dark semantic colors", async ({
 	page,
 }) => {
 	await newDraft(page);
@@ -1616,7 +1616,7 @@ test("mobile formatting toolbar wraps without clipping and the AI menu fits the 
 	).toBe(true);
 });
 
-test("transplanted toolbar exposes the complete ShiRone syntax catalog", async ({
+test("transplanted toolbar exposes the complete Inkbloom syntax catalog", async ({
 	page,
 }) => {
 	await newDraft(page);
@@ -1624,7 +1624,7 @@ test("transplanted toolbar exposes the complete ShiRone syntax catalog", async (
 	const palette = page.getByTestId("as-toolbar-syntax-palette");
 	await expect(palette).toBeVisible();
 	await expect(palette.locator("section > button")).toHaveCount(SYNTAX_COUNT);
-	await palette.getByLabel("搜索 ShiRone 语法").fill("admonition");
+	await palette.getByLabel("搜索 Inkbloom 语法").fill("admonition");
 	await expect(palette.locator("section > button")).not.toHaveCount(0);
 	await palette.locator("section > button").first().click();
 	await expect(page.getByTestId(EDITOR)).toContainText(":::tip");

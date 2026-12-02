@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "site configuration override",
-  "description": "Shirone site config schema generated from @/types/config.SiteConfig",
+  "description": "Inkbloom site config schema generated from @/types/config.SiteConfig",
   "type": "object",
   "properties": {
     "site": {

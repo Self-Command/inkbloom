@@ -16,7 +16,7 @@ The upstream MIT license and source notice are retained beside it.
 ## What was ported
 
 `Editor.svelte` is the upstream SvelteMark CodeMirror 6 editor with only the
-integration seams required by ShiRone:
+integration seams required by Inkbloom:
 
 - Markdown parser, completion, search, replace, folding, bracket matching,
   multiple selections and the upstream context menu/help overlay;
@@ -25,36 +25,36 @@ integration seams required by ShiRone:
 - upstream scroll measurement and section APIs;
 - React 19 host mounting/unmounting through Svelte 5 `mount`/`unmount`.
 
-ShiRone supplies:
+Inkbloom supplies:
 
 - document save, draft and metadata lifecycle;
-- slash commands and the 183-entry ShiRone syntax catalog;
+- slash commands and the 183-entry Inkbloom syntax catalog;
 - media upload/insertion dialogs;
 - AI selection actions and assistant sidebar;
 - source/live/reading modes without split view;
 - the only Markdown/MDX renderer: `/__studio/preview/`.
 
 SvelteMark's `Preview.svelte`, Dexie database, file tree and application shell
-are intentionally not copied. ShiRone already has those systems and must keep
+are intentionally not copied. Inkbloom already has those systems and must keep
 one content source of truth.
 
 ## Mode boundary
 
-SvelteMark's native "live preview" is a split editor/preview layout. ShiRone's
+SvelteMark's native "live preview" is a split editor/preview layout. Inkbloom's
 writing desk explicitly requires no split view, so:
 
 - `source`: SvelteMark editor with raw Markdown;
-- `live`: SvelteMark editor with ShiRone/Atomic inline decorations and native
-  ShiRone block previews;
-- `reading`: native ShiRone reading iframe.
+- `live`: SvelteMark editor with Inkbloom/Atomic inline decorations and native
+  Inkbloom block previews;
+- `reading`: native Inkbloom reading iframe.
 
-This preserves the upstream editor kernel while keeping ShiRone's renderer as
+This preserves the upstream editor kernel while keeping Inkbloom's renderer as
 the only preview truth.
 
 ## Theme and language
 
 The upstream GitHub Dark palette is not used as a second theme. CodeMirror,
-completion, search, context menu and help overlay use ShiRone semantic tokens
+completion, search, context menu and help overlay use Inkbloom semantic tokens
 for colour, font, surface, outline and scrollbar. Visible editor menus,
 completion descriptions and shortcut labels are Simplified Chinese.
 

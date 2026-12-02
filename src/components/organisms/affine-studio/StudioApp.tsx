@@ -198,13 +198,13 @@ export default function StudioApp({
 				<div className="as-sidebar-bottom">
 					<a
 						className="as-repository"
-						href="https://github.com/Self-Command/Shirone"
+						href="https://github.com/Self-Command/inkbloom"
 						target="_blank"
 						rel="noreferrer"
 					>
 						<Icon name="git" size={19} />
 						<span>
-							<strong>Self-Command / Shirone</strong>
+							<strong>Self-Command / Inkbloom</strong>
 							<small>
 								main <span>·</span> {i18n(Key.asDisconnected)}
 							</small>

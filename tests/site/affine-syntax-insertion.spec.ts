@@ -40,8 +40,8 @@ test("syntax palette applies structural commands without example prose", async (
 	await page.getByTestId("as-toolbar-syntax-commands").click();
 	const palette = page.getByTestId("as-toolbar-syntax-palette");
 	await expect(palette).toBeVisible();
-	await palette.getByLabel("搜索 ShiRone 语法").fill("一级标题");
-	await palette.getByLabel("搜索 ShiRone 语法").press("Enter");
+	await palette.getByLabel("搜索 Inkbloom 语法").fill("一级标题");
+	await palette.getByLabel("搜索 Inkbloom 语法").press("Enter");
 	expect(await source(page)).toBe("# ");
 	await page.keyboard.type("结构标题");
 	expect(await source(page)).toBe("# 结构标题");

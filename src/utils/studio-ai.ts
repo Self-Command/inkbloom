@@ -19,7 +19,7 @@ export type AiEvent =
 	| { type: "tool-result"; id: string; name: string; result: unknown }
 	| { type: "done" }
 	| { type: "error"; message: string };
-const key = "shirone:ai:connection:v1";
+const key = "inkbloom:ai:connection:v1";
 export function getAiConnection(): AiConnection | null {
 	if (typeof sessionStorage === "undefined") return null;
 	try {
@@ -47,11 +47,11 @@ export function saveAiConnection(connection: AiConnection): void {
 			model: connection.model.trim(),
 		}),
 	);
-	window.dispatchEvent(new Event("shirone:ai-connection"));
+	window.dispatchEvent(new Event("inkbloom:ai-connection"));
 }
 export function clearAiConnection(): void {
 	sessionStorage.removeItem(key);
-	window.dispatchEvent(new Event("shirone:ai-connection"));
+	window.dispatchEvent(new Event("inkbloom:ai-connection"));
 }
 export async function runStudioChat({
 	messages,

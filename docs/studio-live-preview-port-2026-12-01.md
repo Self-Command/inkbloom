@@ -5,7 +5,7 @@
 
 ## 结论
 
-实时预览不再只接四个零散扩展。当前以两个固定提交的完整源码为模板，补齐 Atomic Editor 的默认编辑能力，并将所有 ShiRone 高级语法统一送到原生 `/__studio/preview/` 渲染。
+实时预览不再只接四个零散扩展。当前以两个固定提交的完整源码为模板，补齐 Atomic Editor 的默认编辑能力，并将所有 Inkbloom 高级语法统一送到原生 `/__studio/preview/` 渲染。
 
 ## Donor 源码
 
@@ -42,13 +42,13 @@ tools/references/silverbullet
 | 代码围栏自动闭合 | `autoCloseCodeFence` |
 | 围栏语言高亮 | `@atomic-editor/editor/code-languages`，按需加载 20 种语言 |
 | 多选区 | `EditorState.allowMultipleSelections` + `rectangularSelection()` |
-| 搜索/替换 | 保留 ShiRone 现有完整搜索替换面板，不重复挂载 donor 的精简查找面板 |
-| 中英文字体 | 所有 `--atomic-editor-*` token 映射到 ShiRone 字体、颜色、圆角、明暗主题 |
-| 阅读模式 | 继续使用 ShiRone 原生阅读 iframe；Atomic `readOnlyExtension` 仍由模式模块导出 |
+| 搜索/替换 | 保留 Inkbloom 现有完整搜索替换面板，不重复挂载 donor 的精简查找面板 |
+| 中英文字体 | 所有 `--atomic-editor-*` token 映射到 Inkbloom 字体、颜色、圆角、明暗主题 |
+| 阅读模式 | 继续使用 Inkbloom 原生阅读 iframe；Atomic `readOnlyExtension` 仍由模式模块导出 |
 
-## ShiRone 原生渲染
+## Inkbloom 原生渲染
 
-`advanced-blocks.ts` 扫描所有高级语法块，`shi-rone-block-preview.ts` 只通过 `/__studio/preview/` 渲染：
+`advanced-blocks.ts` 扫描所有高级语法块，`inkbloom-block-preview.ts` 只通过 `/__studio/preview/` 渲染：
 
 - `:::` / `::::` 容器、`::directive`、`@[leaf]`；
 - `@include`、导入、导出；
@@ -67,10 +67,10 @@ frontmatter 继续只在源码层显示，不发送到预览端点，避免密�
 
 | 功能 | 原因 |
 | --- | --- |
-| Atomic 的精简查找面板 | ShiRone 已有更完整的查找与替换面板，避免两个搜索入口冲突 |
-| Atomic 独立 Read-only 编辑器 | 阅读模式必须使用 ShiRone 原生页面渲染；不能引入第二套阅读 DOM |
-| Atomic wiki links | ShiRone 原生 Markdown 管线没有该语法；接入会造成“编辑器显示但发布后不渲染”的语义漂移 |
-| SilverBullet 的 Lua/命令运行时 | 只移植块预览生命周期与光标揭示模式；ShiRone 不使用 SilverBullet 运行时 |
+| Atomic 的精简查找面板 | Inkbloom 已有更完整的查找与替换面板，避免两个搜索入口冲突 |
+| Atomic 独立 Read-only 编辑器 | 阅读模式必须使用 Inkbloom 原生页面渲染；不能引入第二套阅读 DOM |
+| Atomic wiki links | Inkbloom 原生 Markdown 管线没有该语法；接入会造成“编辑器显示但发布后不渲染”的语义漂移 |
+| SilverBullet 的 Lua/命令运行时 | 只移植块预览生命周期与光标揭示模式；Inkbloom 不使用 SilverBullet 运行时 |
 
 ## 验证
 
@@ -86,5 +86,5 @@ pnpm.cmd check
 - Atomic 表格 cell 编辑与 390px 宽表横向滚动；
 - 任务 checkbox 写回源码；
 - smart list、强调配对、围栏自动闭合；
-- ShiRone 原生 alert、code-tree、MDX、HTML、数学和所有高级目录条目；
+- Inkbloom 原生 alert、code-tree、MDX、HTML、数学和所有高级目录条目；
 - 三模式切换、主题继承、移动端不产生页面横向溢出。

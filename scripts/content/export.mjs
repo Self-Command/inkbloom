@@ -18,7 +18,7 @@
  * | --- | --- | --- |
  * | 执行次数 | 一次性 | 可反复 |
  * | 目标目录 | 必须为空（或 `--force`） | 必须是已存在的内容仓 |
- * | 改代码仓 `.gitignore` / git 索引 / `shirone.content.json` | 会 | **绝不** |
+ * | 改代码仓 `.gitignore` / git 索引 / `inkbloom.content.json` | 会 | **绝不** |
  * | 配置产出 | 只倒「站点身份」起步文件 | 按 diff 增量回写全部可导出领域 |
  * | 生成 README / workflow 起步文件 | 会 | 不会 |
  *
@@ -407,7 +407,7 @@ if (options.help) {
 			"Export scope is inverted by active mounts. Build-time artifacts, keep-declared code-repo private files,",
 			"anime snapshots, and .gitkeep are never exported; nav-bar is excluded because resolveNavBarLinks() is irreversible.",
 			"",
-			"This script never modifies code repository's .gitignore, git index, or shirone.content.json -- that is content:eject's job.",
+			"This script never modifies code repository's .gitignore, git index, or inkbloom.content.json -- that is content:eject's job.",
 		].join("\n"),
 	);
 	process.exit(0);
@@ -432,7 +432,7 @@ let resolved;
 try {
 	resolved = resolveContentSource(ROOT);
 } catch (error) {
-	fail("Resolve content source", error, "Manifest file: shirone.content.json");
+	fail("Resolve content source", error, "Manifest file: inkbloom.content.json");
 }
 
 if (resolved.mode === "local") {
@@ -441,7 +441,7 @@ if (resolved.mode === "local") {
 		new Error(`Currently in local mode: ${resolved.reason}`),
 		"In local mode, content is in the code repository, there is no content repository to export to. " +
 			"To eject to an independent content repository, run pnpm content:eject; " +
-			"if you already have a content repository, set CONTENT_DIR or declare source in shirone.content.json.",
+			"if you already have a content repository, set CONTENT_DIR or declare source in inkbloom.content.json.",
 	);
 }
 
@@ -543,7 +543,7 @@ function exemptionReason(repoRelative) {
 		return "Build-time artifact or directory placeholder file";
 	}
 	if (resolved.keep.length > 0 && matchesAny(repoRelative, resolved.keep)) {
-		return "Declared as code repository private in shirone.content.json keep";
+		return "Declared as code repository private in inkbloom.content.json keep";
 	}
 	return null;
 }

@@ -31,7 +31,7 @@ const initial = await renderStudioMarkdown(
 	first?.id,
 );
 ---
-<Layout title="Shirone">
+<Layout title="Inkbloom">
   <meta slot="head" name="robots" content="noindex,nofollow" />
   <style is:global set:html={syntaxStyles}></style>
   <main id="studio-native-preview" aria-label={i18n(Key.asEPreview)}><Markdown class="studio-preview-body"><div id="studio-preview-markdown" set:html={`<!--STUDIO_PREVIEW_START-->${initial}<!--STUDIO_PREVIEW_END-->`}></div></Markdown></main>
@@ -44,7 +44,7 @@ const initial = await renderStudioMarkdown(
 <script>
  import {initMarkdownRuntime} from '@utils/markdown-runtime';
  const updateTheme=(event:MessageEvent)=>{
-   if(event.source!==parent||event.data?.type!=='shirone:studio-theme')return;
+   if(event.source!==parent||event.data?.type!=='inkbloom:studio-theme')return;
    document.documentElement.classList.toggle('dark',!!event.data.dark);
    for(const [name,value] of Object.entries(event.data.variables??{}))if(name.startsWith('--')&&typeof value==='string')document.documentElement.style.setProperty(name,value);
  };

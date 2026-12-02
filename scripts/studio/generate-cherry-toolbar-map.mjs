@@ -48,7 +48,7 @@ const hookSpec = {
 	bold: {
 		group: "inline",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "toggleInlineMarkdown",
 			args: ["**"],
@@ -57,7 +57,7 @@ const hookSpec = {
 	italic: {
 		group: "inline",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "toggleInlineMarkdown",
 			args: ["*"],
@@ -66,7 +66,7 @@ const hookSpec = {
 	strikethrough: {
 		group: "inline",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "toggleInlineMarkdown",
 			args: ["~~"],
@@ -75,7 +75,7 @@ const hookSpec = {
 	inlineCode: {
 		group: "inline",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "toggleInlineMarkdown",
 			args: ["`"],
@@ -85,45 +85,45 @@ const hookSpec = {
 		group: "inline",
 		decision: "exclude",
 		reason:
-			"ShiRone has no canonical underline author syntax; raw HTML is not in the 183-entry catalog.",
+			"Inkbloom has no canonical underline author syntax; raw HTML is not in the 183-entry catalog.",
 	},
 	sub: {
 		group: "inline",
 		decision: "exclude",
-		reason: "No canonical ShiRone subscript syntax.",
+		reason: "No canonical Inkbloom subscript syntax.",
 	},
 	sup: {
 		group: "inline",
 		decision: "exclude",
-		reason: "No canonical ShiRone superscript syntax.",
+		reason: "No canonical Inkbloom superscript syntax.",
 	},
 	size: {
 		group: "inline",
 		decision: "exclude",
 		reason:
-			"Cherry-private font-size HTML cannot be preserved by the ShiRone editor contract.",
+			"Cherry-private font-size HTML cannot be preserved by the Inkbloom editor contract.",
 	},
 	color: {
 		group: "inline",
 		decision: "exclude",
 		reason:
-			"Cherry-private colored-span HTML; ShiRone theme must remain site-controlled.",
+			"Cherry-private colored-span HTML; Inkbloom theme must remain site-controlled.",
 	},
 	ruby: {
 		group: "inline",
 		decision: "exclude",
-		reason: "Cherry ruby/pinyin HTML is not a ShiRone author syntax.",
+		reason: "Cherry ruby/pinyin HTML is not a Inkbloom author syntax.",
 	},
 	header: {
 		group: "block",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "header" },
-		notes: "Preserve Cherry H1-H5 dropdown; add H6 from the ShiRone catalog.",
+		inkbloomAction: { kind: "menu", menu: "header" },
+		notes: "Preserve Cherry H1-H5 dropdown; add H6 from the Inkbloom catalog.",
 	},
 	h1: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["h1"],
@@ -132,7 +132,7 @@ const hookSpec = {
 	h2: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["h2"],
@@ -141,7 +141,7 @@ const hookSpec = {
 	h3: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["h3"],
@@ -150,12 +150,12 @@ const hookSpec = {
 	list: {
 		group: "block",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "list" },
+		inkbloomAction: { kind: "menu", menu: "list" },
 	},
 	ol: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["ordered"],
@@ -164,7 +164,7 @@ const hookSpec = {
 	ul: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["bullet"],
@@ -173,7 +173,7 @@ const hookSpec = {
 	checklist: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["task"],
@@ -182,7 +182,7 @@ const hookSpec = {
 	quote: {
 		group: "block",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "setMarkdownBlock",
 			args: ["quote"],
@@ -191,14 +191,14 @@ const hookSpec = {
 	insert: {
 		group: "insert",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "shironeInsert" },
+		inkbloomAction: { kind: "menu", menu: "inkbloomInsert" },
 		notes:
-			"Keep Cherry dropdown behavior; replace donor-private entries with ShiRone media/table/code/container/file/MDX commands.",
+			"Keep Cherry dropdown behavior; replace donor-private entries with Inkbloom media/table/code/container/file/MDX commands.",
 	},
 	table: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdownTable",
 			args: ["grid"],
@@ -208,7 +208,7 @@ const hookSpec = {
 	quickTable: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdownTable",
 			args: ["grid"],
@@ -217,7 +217,7 @@ const hookSpec = {
 	code: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdownFence",
 		},
@@ -225,41 +225,41 @@ const hookSpec = {
 	formula: {
 		group: "insert",
 		decision: "port",
-		shironeAction: { kind: "syntax", catalogId: "manifest:math:0" },
+		inkbloomAction: { kind: "syntax", catalogId: "manifest:math:0" },
 	},
 	graph: {
 		group: "insert",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "mermaid" },
+		inkbloomAction: { kind: "menu", menu: "mermaid" },
 		notes:
-			"Keep Cherry graph dropdown; every item inserts a ShiRone mermaid fence.",
+			"Keep Cherry graph dropdown; every item inserts a Inkbloom mermaid fence.",
 	},
 	image: {
 		group: "media",
 		decision: "port",
-		shironeAction: { kind: "callback", callback: "onOpenMedia" },
+		inkbloomAction: { kind: "callback", callback: "onOpenMedia" },
 		notes:
-			"Open the existing ShiRone media library instead of Cherry upload UI.",
+			"Open the existing Inkbloom media library instead of Cherry upload UI.",
 	},
 	audio: {
 		group: "media",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "audioSyntax" },
+		inkbloomAction: { kind: "menu", menu: "audioSyntax" },
 	},
 	video: {
 		group: "media",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "videoSyntax" },
+		inkbloomAction: { kind: "menu", menu: "videoSyntax" },
 	},
 	file: {
 		group: "files",
 		decision: "port",
-		shironeAction: { kind: "menu", menu: "fileSyntax" },
+		inkbloomAction: { kind: "menu", menu: "fileSyntax" },
 	},
 	link: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdownLinkPlaceholder",
 		},
@@ -267,7 +267,7 @@ const hookSpec = {
 	br: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdown",
 			args: ["  \\n"],
@@ -276,7 +276,7 @@ const hookSpec = {
 	hr: {
 		group: "insert",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "adapter",
 			command: "insertMarkdown",
 			args: ["---"],
@@ -285,29 +285,29 @@ const hookSpec = {
 	panel: {
 		group: "containers",
 		decision: "port-repurposed",
-		shironeAction: { kind: "menu", menu: "admonition" },
-		notes: "Cherry panel submenu becomes ShiRone admonition types.",
+		inkbloomAction: { kind: "menu", menu: "admonition" },
+		notes: "Cherry panel submenu becomes Inkbloom admonition types.",
 	},
 	detail: {
 		group: "containers",
 		decision: "port-repurposed",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "syntax",
 			catalogId: "manifest:collapse-panels:0",
 		},
-		notes: "Adapt Cherry detail interaction to ShiRone collapse-panels.",
+		notes: "Adapt Cherry detail interaction to Inkbloom collapse-panels.",
 	},
 	timeline: {
 		group: "containers",
 		decision: "port-repurposed",
-		shironeAction: { kind: "syntax", catalogId: "manifest:steps:0" },
+		inkbloomAction: { kind: "syntax", catalogId: "manifest:steps:0" },
 		notes:
-			"No ShiRone timeline renderer; use the closest supported ordered steps syntax and relabel.",
+			"No Inkbloom timeline renderer; use the closest supported ordered steps syntax and relabel.",
 	},
 	align: {
 		group: "table-context",
 		decision: "port-context",
-		shironeAction: { kind: "menu", menu: "tableAlign" },
+		inkbloomAction: { kind: "menu", menu: "tableAlign" },
 		notes:
 			"Only left/center/right/default table alignment is portable; Cherry multi-column layout entries are excluded.",
 	},
@@ -315,34 +315,34 @@ const hookSpec = {
 		group: "table-context",
 		decision: "exclude",
 		reason:
-			"No canonical ShiRone text-justification syntax; table alignment is covered by Align.",
+			"No canonical Inkbloom text-justification syntax; table alignment is covered by Align.",
 	},
 	toc: {
 		group: "navigation",
 		decision: "external-control",
 		reason:
-			"ShiRone has no [[toc]] syntax; use the existing outline inspector.",
+			"Inkbloom has no [[toc]] syntax; use the existing outline inspector.",
 	},
 	search: {
 		group: "utility",
 		decision: "port",
-		shironeAction: { kind: "adapter", command: "searchPanel" },
+		inkbloomAction: { kind: "adapter", command: "searchPanel" },
 		notes: "Port Cherry SearcherPanel and bridge it to CodeMirror.",
 	},
 	undo: {
 		group: "history",
 		decision: "port",
-		shironeAction: { kind: "adapter", command: "runEditorUndo" },
+		inkbloomAction: { kind: "adapter", command: "runEditorUndo" },
 	},
 	redo: {
 		group: "history",
 		decision: "port",
-		shironeAction: { kind: "adapter", command: "runEditorRedo" },
+		inkbloomAction: { kind: "adapter", command: "runEditorRedo" },
 	},
 	fullScreen: {
 		group: "utility",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "callback",
 			callback: "toggleEditorFullscreen",
 		},
@@ -350,7 +350,7 @@ const hookSpec = {
 	togglePreview: {
 		group: "mode",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "callback",
 			callback: "setViewMode",
 			args: ["reading"],
@@ -360,7 +360,7 @@ const hookSpec = {
 	switchModel: {
 		group: "mode",
 		decision: "port",
-		shironeAction: {
+		inkbloomAction: {
 			kind: "callback",
 			callback: "setViewMode",
 			args: ["source"],
@@ -377,7 +377,7 @@ const hookSpec = {
 		group: "page-actions",
 		decision: "external-control",
 		reason:
-			"Writing page already owns export; donor PDF/Word private exporters are not ShiRone syntax.",
+			"Writing page already owns export; donor PDF/Word private exporters are not Inkbloom syntax.",
 	},
 	settings: {
 		group: "page-actions",
@@ -387,7 +387,7 @@ const hookSpec = {
 	publish: {
 		group: "page-actions",
 		decision: "external-control",
-		reason: "ShiRone Git publish panel already owns this workflow.",
+		reason: "Inkbloom Git publish panel already owns this workflow.",
 	},
 	changeLocale: {
 		group: "page-actions",
@@ -397,12 +397,12 @@ const hookSpec = {
 	theme: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "Must inherit ShiRone theme; no independent Cherry theme switcher.",
+		reason: "Must inherit Inkbloom theme; no independent Cherry theme switcher.",
 	},
 	codeTheme: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "Must inherit the ShiRone code stylesheet.",
+		reason: "Must inherit the Inkbloom code stylesheet.",
 	},
 	mobilePreview: {
 		group: "page-actions",
@@ -413,22 +413,22 @@ const hookSpec = {
 	proTable: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "Cherry proprietary ECharts table syntax has no ShiRone renderer.",
+		reason: "Cherry proprietary ECharts table syntax has no Inkbloom renderer.",
 	},
 	pdf: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "Cherry PDF insertion/upload is not a ShiRone author syntax.",
+		reason: "Cherry PDF insertion/upload is not a Inkbloom author syntax.",
 	},
 	word: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "Cherry Word upload pipeline has no ShiRone renderer.",
+		reason: "Cherry Word upload pipeline has no Inkbloom renderer.",
 	},
 	drawIo: {
 		group: "page-actions",
 		decision: "exclude",
-		reason: "No ShiRone draw.io runtime.",
+		reason: "No Inkbloom draw.io runtime.",
 	},
 	wordCount: {
 		group: "status",
@@ -452,7 +452,7 @@ for (const hook of hooks) {
 	const spec = hookSpec[hook.key] || {
 		group: "unclassified",
 		decision: "exclude",
-		reason: "No ShiRone capability mapping.",
+		reason: "No Inkbloom capability mapping.",
 	};
 	Object.assign(hook, spec);
 }
@@ -460,13 +460,13 @@ for (const hook of hooks) {
 const submenus = {
 	header: {
 		donor: ["h1", "h2", "h3", "h4", "h5"],
-		shirone: ["h1", "h2", "h3", "h4", "h5", "h6"],
-		note: "H6 is added from the ShiRone catalog.",
+		inkbloom: ["h1", "h2", "h3", "h4", "h5", "h6"],
+		note: "H6 is added from the Inkbloom catalog.",
 	},
 	list: { donor: ["ol", "ul", "checklist"] },
 	panel: {
 		donor: ["tips", "info", "warning", "danger", "success"],
-		shirone: [
+		inkbloom: [
 			"note",
 			"info",
 			"tip",
@@ -475,7 +475,7 @@ const submenus = {
 			"caution",
 			"details",
 		],
-		note: "Adapt donor labels/icons to ShiRone admonition types.",
+		note: "Adapt donor labels/icons to Inkbloom admonition types.",
 	},
 	graph: {
 		donor: [
@@ -486,7 +486,7 @@ const submenus = {
 			"insertPie",
 			"insertGantt",
 		],
-		shironeSyntax: "manifest:mermaid:0",
+		inkbloomSyntax: "manifest:mermaid:0",
 		note: "Templates remain Mermaid fences.",
 	},
 	align: {
@@ -499,7 +499,7 @@ const submenus = {
 			"multiple columns",
 			"tabs",
 		],
-		shirone: ["left", "center", "right", "default"],
+		inkbloom: ["left", "center", "right", "default"],
 		note: "Justify/columns are donor-private; tabs map to option-groups if exposed.",
 	},
 	insert: {
@@ -519,7 +519,7 @@ const submenus = {
 			"pdf",
 			"word",
 		],
-		shirone: [
+		inkbloom: [
 			"image",
 			"audio",
 			"video",
@@ -532,7 +532,7 @@ const submenus = {
 			"syntaxPalette",
 		],
 		excluded: ["toc", "line-table", "bar-table", "pdf", "word"],
-		note: "Keep Cherry submenu shell; replace item source with ShiRone commands.",
+		note: "Keep Cherry submenu shell; replace item source with Inkbloom commands.",
 	},
 };
 
@@ -698,7 +698,7 @@ const output = {
 		float: ["h1", "h2", "h3", "|", "checklist", "quote", "table", "code"],
 		hiddenToolbar: [],
 	},
-	shironeToolbarPlan: {
+	inkbloomToolbarPlan: {
 		leftGroups: [
 			{ id: "history", items: ["undo", "redo"] },
 			{
@@ -719,7 +719,7 @@ const output = {
 					"graph",
 				],
 			},
-			{ id: "shirone", items: ["syntaxPalette"] },
+			{ id: "inkbloom", items: ["syntaxPalette"] },
 			{ id: "tools", items: ["search"] },
 		],
 		rightItems: ["fullScreen", "viewMode", "ai"],
@@ -747,7 +747,7 @@ const output = {
 	},
 	customMenus: {
 		syntaxPalette: {
-			label: "ShiRone 语法",
+			label: "Inkbloom 语法",
 			source: "syntaxCatalog",
 			groups: syntaxGroups,
 			searchable: true,
@@ -755,7 +755,7 @@ const output = {
 			total: catalog.length,
 			emptyGroups: [],
 		},
-		shironeInsert: {
+		inkbloomInsert: {
 			label: "插入",
 			source: "syntaxCatalog",
 			sections: Object.keys(sectionLabels),
@@ -811,7 +811,7 @@ const output = {
 			"$cherry.editor.editor.setSelection": "set anchor/head",
 			"$cherry.editor.editor.requestMeasure": "CodeMirror requestMeasure",
 			"$cherry.editor.editor.view.focus": "restore editor focus",
-			"$cherry.locale": "ShiRone zh-CN command locale",
+			"$cherry.locale": "Inkbloom zh-CN command locale",
 			"$cherry.$event.on/emit/off":
 				"cleanAllSubMenus, toolbarHide, toolbarShow",
 			"$cherry.wrapperDom": "toolbar panel portal root",

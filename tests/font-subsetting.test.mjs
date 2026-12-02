@@ -11,7 +11,7 @@ test("creates a WOFF2 subset without a system Python dependency", async () => {
 		"@fontsource/outfit/files/outfit-latin-400-normal.woff2",
 	);
 	const sourceFont = await readFile(sourcePath);
-	const subset = await createWoff2Subset(sourceFont, "Shirone 123");
+	const subset = await createWoff2Subset(sourceFont, "Inkbloom 123");
 
 	assert.equal(subset.subarray(0, 4).toString("ascii"), "wOF2");
 	assert.ok(subset.length > 0);

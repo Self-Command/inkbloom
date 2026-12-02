@@ -4,7 +4,7 @@
  * Plate supplies the interaction model: a cmdk-style command menu anchored to
  * the writing context, contextual edit/generate commands, a streaming state,
  * and explicit accept/discard/retry controls. The data path and rendered
- * preview stay native to ShiRone: CodeMirror is the editor and the existing
+ * preview stay native to Inkbloom: CodeMirror is the editor and the existing
  * /__studio/preview/ pipeline is the only renderer.
  */
 
@@ -132,7 +132,7 @@ function AiMarkdownPreview({
 				variables[property] = styles.getPropertyValue(property);
 		frame.current?.contentWindow?.postMessage(
 			{
-				type: "shirone:studio-theme",
+				type: "inkbloom:studio-theme",
 				dark: window.document.documentElement.classList.contains("dark"),
 				variables,
 			},
@@ -293,9 +293,9 @@ export function EditorAiMenu({
 
 	useEffect(() => {
 		refreshConnection();
-		window.addEventListener("shirone:ai-connection", refreshConnection);
+		window.addEventListener("inkbloom:ai-connection", refreshConnection);
 		return () => {
-			window.removeEventListener("shirone:ai-connection", refreshConnection);
+			window.removeEventListener("inkbloom:ai-connection", refreshConnection);
 			abort.current?.abort();
 			clearTimeout(copiedTimer.current);
 		};

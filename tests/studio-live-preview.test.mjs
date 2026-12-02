@@ -18,7 +18,7 @@ test("plain Markdown is left to the inline live-preview extensions", () => {
 	);
 });
 
-test("frontmatter becomes a properties block while fenced code and ShiRone containers stay rich", () => {
+test("frontmatter becomes a properties block while fenced code and Inkbloom containers stay rich", () => {
 	const source = [
 		"---",
 		"title: Live preview",
@@ -48,7 +48,7 @@ test("frontmatter becomes a properties block while fenced code and ShiRone conta
 		assert.equal(source.slice(block.from, block.to), block.source);
 });
 
-test("inline ShiRone extensions and MDX blocks are promoted to native previews", () => {
+test("inline Inkbloom extensions and MDX blocks are promoted to native previews", () => {
 	const source = [
 		"# MDX",
 		"",
@@ -89,7 +89,7 @@ test("image widths, spoilers, audio readers and math stay inline previews", () =
 	assert.match(blocks[2].source, /^\*\[SSR\]:/);
 });
 
-test("standalone, inline and caption-only images are owned by ShiRone preview", () => {
+test("standalone, inline and caption-only images are owned by Inkbloom preview", () => {
 	const source = [
 		"![Plain image](/images/albums/AcgExample/07.webp)",
 		"",

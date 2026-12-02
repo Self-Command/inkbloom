@@ -74,7 +74,7 @@ function clean(cwd, args = []) {
  * 造一个贴近真实代码仓的夹具：已提交的 demo 内容、主题自有资产、构建期生成物豁免路径。
  */
 function createFixture({ ejected = false } = {}) {
-	const root = mkdtempSync(join(tmpdir(), "shirone-clean-"));
+	const root = mkdtempSync(join(tmpdir(), "inkbloom-clean-"));
 	fixtures.push(root);
 
 	git(root, ["init", "--initial-branch=main"]);
@@ -434,7 +434,7 @@ describe("content:clean 备份与熔断", () => {
 	});
 
 	it("非 Git 工作区立即熔断，并声明未产生破坏性改动", () => {
-		const root = mkdtempSync(join(tmpdir(), "shirone-clean-nogit-"));
+		const root = mkdtempSync(join(tmpdir(), "inkbloom-clean-nogit-"));
 		fixtures.push(root);
 		write(root, "src/content/posts/keep.md", "# Keep\n");
 
@@ -454,7 +454,7 @@ describe("content:clean 备份与熔断", () => {
 		const root = createFixture();
 		write(
 			root,
-			"shirone.content.json",
+			"inkbloom.content.json",
 			`${JSON.stringify(
 				{
 					source: { type: "path", path: "../content" },

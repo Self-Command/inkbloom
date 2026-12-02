@@ -1,4 +1,4 @@
-# 侧栏系统（SideBar）使用指导 — Shirone 主题
+# 侧栏系统（SideBar）使用指导 — Inkbloom 主题
 
 > 数据驱动的侧栏 widget 容器：单/双栏编排、响应式规则、页框联动与扩展方式。
 > 配套文档：`sidebar-widgets.md`（内置组件逐个文档）、`common-components.md`（新增 widget 流程）、

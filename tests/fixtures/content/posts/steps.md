@@ -1,8 +1,8 @@
 ---
 title: Markdown Steps
 published: 2026-08-27
-description: Present sequential instructions as a compact, accessible step flow in Shirone.
-tags: [Demo, Markdown, Steps, Shirone]
+description: Present sequential instructions as a compact, accessible step flow in Inkbloom.
+tags: [Demo, Markdown, Steps, Inkbloom]
 category: Guides
 lang: en
 draft: false
@@ -21,8 +21,8 @@ Wrap one Markdown ordered list in a `:::steps` container. Each top-level list it
    Clone the repository and enter the project directory.
 
    ```powershell
-   git clone https://github.com/LyraVoid/Shirone.git
-   Set-Location Shirone
+   git clone https://github.com/Self-Command/inkbloom.git
+   Set-Location Inkbloom
    ```
 
 2. **Install dependencies**
@@ -58,8 +58,8 @@ Wrap one Markdown ordered list in a `:::steps` container. Each top-level list it
    Clone the repository and enter the project directory.
 
    ```powershell
-   git clone https://github.com/LyraVoid/Shirone.git
-   Set-Location Shirone
+   git clone https://github.com/Self-Command/inkbloom.git
+   Set-Location Inkbloom
    ```
 
 2. **Install dependencies**

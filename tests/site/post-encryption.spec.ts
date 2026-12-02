@@ -101,7 +101,7 @@ test.describe("文章加密交互与解密流", () => {
 		);
 
 		// 正确密码提交
-		await input.fill("shirone-secret");
+		await input.fill("inkbloom-secret");
 		await submit.click();
 
 		// 验证解密成功，正文呈现
@@ -177,7 +177,7 @@ test.describe("文章加密交互与解密流", () => {
 
 		// 会话存储安全契约：存储解密后载荷供会话继承，绝不存储密码明文字段
 		const sessionRaw = await page.evaluate(() =>
-			sessionStorage.getItem("shirone:protected:v1:post%3Aencrypted-demo"),
+			sessionStorage.getItem("inkbloom:protected:v1:post%3Aencrypted-demo"),
 		);
 		expect(sessionRaw).not.toBeNull();
 		const parsedSession = JSON.parse(sessionRaw || "{}");
@@ -232,7 +232,7 @@ test.describe("文章加密交互与解密流", () => {
 		await expect(panel).not.toHaveClass(/is-open/);
 
 		// 解锁文章
-		await page.locator('input[name="password"]').fill("shirone-secret");
+		await page.locator('input[name="password"]').fill("inkbloom-secret");
 		await page.locator('.password-gate button[type="submit"]').click();
 		await expect(page.locator(".markdown-content")).toBeVisible({
 			timeout: 10000,

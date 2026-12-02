@@ -1,6 +1,6 @@
 # Lighthouse 本地审计
 
-Shirone 的 Lighthouse 审计针对完整生产构建，不针对 Astro dev server。审计由 Lighthouse CI CLI 驱动，使用 astro preview 提供 dist，结果只写入本地报告目录。
+Inkbloom 的 Lighthouse 审计针对完整生产构建，不针对 Astro dev server。审计由 Lighthouse CI CLI 驱动，使用 astro preview 提供 dist，结果只写入本地报告目录。
 
 ## 快速开始
 

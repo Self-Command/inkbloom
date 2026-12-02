@@ -2,7 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
-const DRAFT_PREFIX = "shirone.affine.document.v1.";
+const DRAFT_PREFIX = "inkbloom.affine.document.v1.";
 const EDITOR = "affine-markdown-editor";
 
 const contentRoot = new URL("../../src/content/", import.meta.url).pathname
@@ -61,7 +61,7 @@ async function appendFrontmatterField(page: Page, field: string) {
 	await page.keyboard.insertText(field);
 }
 
-test.describe("real ShiRone content models", () => {
+test.describe("real Inkbloom content models", () => {
 	test("content center exposes every real collection and preserves kind in writer links", async ({
 		page,
 	}) => {

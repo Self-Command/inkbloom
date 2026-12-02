@@ -36,7 +36,7 @@ import {
 const YAML_EXTENSIONS = new Set([".yaml", ".yml"]);
 
 /** 只含该文件的 tsconfig 落点；放进 node_modules 缓存目录，天然不入库。 */
-const TSCONFIG_CACHE = "node_modules/.cache/shirone/user-config.tsconfig.json";
+const TSCONFIG_CACHE = "node_modules/.cache/inkbloom/user-config.tsconfig.json";
 
 /**
  * 最近一次**通过**类型校验的生成物摘要。
@@ -44,7 +44,7 @@ const TSCONFIG_CACHE = "node_modules/.cache/shirone/user-config.tsconfig.json";
  * 没有它的话，一次失败的构建会把非法配置留在磁盘上，
  * 下一次同步因为「文件没变」而跳过校验，破的配置就被静默放行了。
  */
-const VALIDATION_STAMP = "node_modules/.cache/shirone/user-config.ok";
+const VALIDATION_STAMP = "node_modules/.cache/inkbloom/user-config.ok";
 
 /**
  * 没有任何用户覆盖时生成物的内容。

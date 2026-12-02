@@ -8,7 +8,7 @@ import type {
 } from "@/types/album";
 
 const PUBLIC_ROOT =
-	process.env.SHIRONE_PUBLIC_ROOT?.trim() ||
+	process.env.INKBLOOM_PUBLIC_ROOT?.trim() ||
 	path.resolve(process.cwd(), "public");
 const ALBUM_ROOT = path.join(PUBLIC_ROOT, "images", "albums");
 const IMAGE_EXTENSIONS = new Set([

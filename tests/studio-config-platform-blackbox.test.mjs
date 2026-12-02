@@ -18,7 +18,7 @@ import {
 } from "../src/integration/studio-site-config.ts";
 
 async function fixture() {
-	const root = await mkdtemp(join(tmpdir(), "shirone-config-platform-blackbox-"));
+	const root = await mkdtemp(join(tmpdir(), "inkbloom-config-platform-blackbox-"));
 	const contentRoot = join(root, "content");
 	await mkdir(join(contentRoot, "config"), { recursive: true });
 	await writeFile(

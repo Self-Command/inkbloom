@@ -34,7 +34,7 @@ function git(cwd, args) {
 
 /** 造一个已提交的代码仓骨架，包含用户内容、主题自有资产与构建期生成物。 */
 function createFixture() {
-	const base = mkdtempSync(join(tmpdir(), "shirone-eject-"));
+	const base = mkdtempSync(join(tmpdir(), "inkbloom-eject-"));
 	const repo = join(base, "repo");
 	mkdirSync(repo, { recursive: true });
 
@@ -76,7 +76,7 @@ describe("content eject", () => {
 			assert.match(stdout, /\[dry-run\]|dry run/i);
 			assert.ok(!existsSync(fixture.out));
 			assert.equal(git(fixture.repo, ["status", "--porcelain"]), "");
-			assert.ok(!existsSync(join(fixture.repo, "shirone.content.json")));
+			assert.ok(!existsSync(join(fixture.repo, "inkbloom.content.json")));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}
@@ -207,12 +207,12 @@ describe("content eject", () => {
 		}
 	});
 
-	it("--yes 写出指向导出目录的 shirone.content.json", () => {
+	it("--yes 写出指向导出目录的 inkbloom.content.json", () => {
 		const fixture = createFixture();
 		try {
 			runEject(fixture, ["--yes", "--out", fixture.out]);
 			const manifest = JSON.parse(
-				readFileSync(join(fixture.repo, "shirone.content.json"), "utf8"),
+				readFileSync(join(fixture.repo, "inkbloom.content.json"), "utf8"),
 			);
 			assert.equal(manifest.schemaVersion, 1);
 			assert.equal(manifest.source.type, "path");

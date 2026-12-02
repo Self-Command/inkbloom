@@ -1,6 +1,6 @@
 /* AFFiNE detail-page composition, donor 92fa9106. Header/body/sidebar geometry
    is adapted from detail-page.css.ts and detail-page-header.css.ts; colours
-   consume the shared AFFiNE → Shirone token bridge. Editor CSS owns only CM. */
+   consume the shared AFFiNE → Inkbloom token bridge. Editor CSS owns only CM. */
 .as-write { min-width:0; min-height:0; height:100%; display:flex; flex-direction:column; flex:1; color:var(--affine-text-primary-color); background:var(--affine-background-primary-color); font:var(--m3e-type-body-medium); }
 .as-write-status { color:var(--affine-text-secondary-color); font:var(--m3e-type-body-small); white-space:nowrap; margin-left:8px; flex:none; }
 .as-write-layout { display:flex; min-width:0; min-height:0; flex:1; align-items:stretch; }

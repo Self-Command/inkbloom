@@ -81,11 +81,11 @@ Astro 图片优化有两类输入，不能混为一谈：
 
 图标统一走 `atoms/display/Icon.svelte`，不按渲染生命周期分叉：
 
-- 它在构建期从虚拟模块 `virtual:shirone-icons`（摇树后的本地集合）输出内联服务端 SVG，无论页面有没有 hydration 岛，HTML 里都有成品图标。
+- 它在构建期从虚拟模块 `virtual:inkbloom-icons`（摇树后的本地集合）输出内联服务端 SVG，无论页面有没有 hydration 岛，HTML 里都有成品图标。
 - 裸名（无 `prefix:`）指向项目自己的 `src/icons/*.svg`，由该组件回退 `local:` 前缀，调用方无需关心。
 - 禁止业务组件直接导入在线 Iconify 组件，避免首屏访问 Iconify API，也避免 SSR 阶段输出空图标。
 
-`src/integration/vite/icon/collections.ts` 会扫描项目实际使用的图标名，从已安装的 `@iconify-json/*` 集合生成最小本地数据，由 `src/integration/vite/icon/regeneration.ts` 以虚拟模块 `virtual:shirone-icons` 提供，不写入磁盘，源码模式与 npm 包模式走同一条路径。无需手动命令；但**图标名拼错不会自动修复**——未知图标名只会输出一条警告（指出图标名和所在文件）并被跳过，该图标渲染为空，构建不会失败。
+`src/integration/vite/icon/collections.ts` 会扫描项目实际使用的图标名，从已安装的 `@iconify-json/*` 集合生成最小本地数据，由 `src/integration/vite/icon/regeneration.ts` 以虚拟模块 `virtual:inkbloom-icons` 提供，不写入磁盘，源码模式与 npm 包模式走同一条路径。无需手动命令；但**图标名拼错不会自动修复**——未知图标名只会输出一条警告（指出图标名和所在文件）并被跳过，该图标渲染为空，构建不会失败。
 
 图标回归至少应覆盖：
 

@@ -36,7 +36,7 @@ test.describe("frontmatter properties", () => {
 				"image: /images/albums/AcgExample/08.webp",
 				"website: https://example.com",
 				"meta:",
-				'  owner: "ShiRone"',
+				'  owner: "Inkbloom"',
 				'  token: "nested-token-secret"',
 				'customField: "value"',
 				'passwordHash: "hash-secret"',
@@ -49,7 +49,7 @@ test.describe("frontmatter properties", () => {
 
 		await page.getByTestId("as-mode-live").click();
 		const live = page
-			.locator('.as-live-shi-rone-block[data-kind="properties"]')
+			.locator('.as-live-inkbloom-block[data-kind="properties"]')
 			.getByTestId("as-frontmatter-properties");
 		await expect(live).toBeVisible({ timeout: 15_000 });
 		await expect(live).toContainText("标题");
@@ -124,7 +124,7 @@ test.describe("frontmatter properties", () => {
 		expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth + 1);
 		await panel.scrollIntoViewIfNeeded();
 		await page.screenshot({
-			path: "C:/Users/BY9700/AppData/Local/Temp/shirone-frontmatter-verify-mobile.png",
+			path: "C:/Users/BY9700/AppData/Local/Temp/inkbloom-frontmatter-verify-mobile.png",
 		});
 	});
 
@@ -204,7 +204,7 @@ test.describe("frontmatter properties", () => {
 		const draftId = new URL(page.url()).searchParams.get("draft");
 		expect(draftId).toBeTruthy();
 		const saved = await page.evaluate((id) => {
-			const raw = localStorage.getItem(`shirone.affine.document.v1.${id}`);
+			const raw = localStorage.getItem(`inkbloom.affine.document.v1.${id}`);
 			return raw
 				? (JSON.parse(raw) as {
 						title: string;
@@ -261,7 +261,7 @@ test.describe("frontmatter properties", () => {
 		await page.getByTestId("as-save-draft").click();
 		const draftId = new URL(page.url()).searchParams.get("draft");
 		const saved = await page.evaluate((id) => {
-			const raw = localStorage.getItem(`shirone.affine.document.v1.${id}`);
+			const raw = localStorage.getItem(`inkbloom.affine.document.v1.${id}`);
 			return raw ? (JSON.parse(raw) as { frontmatter?: string }) : null;
 		}, draftId);
 		expect(saved?.frontmatter).not.toContain("custom:");

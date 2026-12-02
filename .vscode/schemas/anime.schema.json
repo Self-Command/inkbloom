@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "anime configuration override",
-  "description": "Shirone anime config schema generated from @/types/animeConfig.AnimeConfig",
+  "description": "Inkbloom anime config schema generated from @/types/animeConfig.AnimeConfig",
   "type": "object",
   "properties": {
     "pageSize": {

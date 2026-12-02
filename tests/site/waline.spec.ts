@@ -14,7 +14,7 @@ if (!waline)
 const defaultEmoji = waline.emoji === true || waline.emoji === undefined;
 const ARTICLE = "/posts/guide/";
 const OTHER_ARTICLE = "/posts/markdown-extended/";
-const WRAPPER = "shirone-waline";
+const WRAPPER = "inkbloom-waline";
 
 const SDK = `
 window.__walineLoads = (window.__walineLoads || 0) + 1;

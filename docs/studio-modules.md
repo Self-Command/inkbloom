@@ -1,4 +1,4 @@
-# ShiRone 写作台内容模型注册表
+# Inkbloom 写作台内容模型注册表
 
 审计依据见 [`studio-feature-audit.md`](./studio-feature-audit.md)。实现位于
 `src/components/organisms/affine-studio/studio-modules.ts`，设置页入口为

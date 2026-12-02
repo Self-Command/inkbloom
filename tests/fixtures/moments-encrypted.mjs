@@ -22,7 +22,7 @@ export async function createEncryptedMoment() {
 		"  - src: /images/moments/girls-roll/roll-2.webp",
 		"    alt: Probe photo two",
 		"encrypted: true",
-		'password: "shirone-probe"',
+		'password: "inkbloom-probe"',
 		'passwordHint: "Encrypted moment probe"',
 		"---",
 		"",

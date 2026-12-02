@@ -8,8 +8,8 @@ import type { EditorView } from "@codemirror/view";
 import "@atomic-editor/editor/styles.css";
 import {
 	type LivePreviewContext,
-	shiRoneBlockPreview,
-} from "./shi-rone-block-preview";
+	inkbloomBlockPreview,
+} from "./inkbloom-block-preview";
 import "./live-preview.css";
 
 export type EditorDisplayMode = "live" | "source" | "reading";
@@ -28,7 +28,7 @@ function liveExtensions(context: LivePreviewContext): Extension[] {
 				window.open(href, "_blank", "noopener,noreferrer");
 			},
 		}),
-		shiRoneBlockPreview(context),
+		inkbloomBlockPreview(context),
 	];
 }
 
@@ -63,4 +63,4 @@ export function configureEditorDisplayMode(
 	view.dom.classList.toggle("atomic-cm-editor", mode !== "source");
 }
 
-export type { LivePreviewContext } from "./shi-rone-block-preview";
+export type { LivePreviewContext } from "./inkbloom-block-preview";

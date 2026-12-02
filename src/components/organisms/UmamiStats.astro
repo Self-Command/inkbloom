@@ -17,8 +17,8 @@ const enabled = resolveUmamiOptions(umamiConfig) !== null;
 const pageViewsLabel = i18n(I18nKey.profileStatsPageViews);
 const visitsLabel = i18n(I18nKey.profileStatsVisits);
 const rootClass = [
-	"shirone-umami-stats",
-	`shirone-umami-stats--${variant}`,
+	"inkbloom-umami-stats",
+	`inkbloom-umami-stats--${variant}`,
 	className,
 ]
 	.filter(Boolean)
@@ -29,7 +29,7 @@ const rootClass = [
 	<div
 		class={rootClass}
 		style={style}
-		data-shirone-umami
+		data-inkbloom-umami
 		data-umami-path={path}
 	>
 		{variant === "profile" ? (
@@ -38,19 +38,19 @@ const rootClass = [
 				<div>
 					<Icon icon="material-symbols:visibility-outline-rounded" aria-hidden="true" />
 					<span
-						data-shirone-umami-display
+						data-inkbloom-umami-display
 						aria-live="polite"
 						aria-atomic="true"
 						aria-busy="true"
 					>
-						<span data-shirone-umami-metric>
+						<span data-inkbloom-umami-metric>
 							{pageViewsLabel}
-							<span data-shirone-umami-pageviews data-shirone-umami-value>--</span>
+							<span data-inkbloom-umami-pageviews data-inkbloom-umami-value>--</span>
 						</span>
-						<span class="shirone-umami-stats__separator" aria-hidden="true">·</span>
-						<span data-shirone-umami-metric>
+						<span class="inkbloom-umami-stats__separator" aria-hidden="true">·</span>
+						<span data-inkbloom-umami-metric>
 							{visitsLabel}
-							<span data-shirone-umami-visits data-shirone-umami-value>--</span>
+							<span data-inkbloom-umami-visits data-inkbloom-umami-value>--</span>
 						</span>
 					</span>
 				</div>
@@ -59,19 +59,19 @@ const rootClass = [
 			<>
 				<MetaIcon icon="material-symbols:visibility-outline-rounded" />
 				<span
-					data-shirone-umami-display
+					data-inkbloom-umami-display
 					aria-live="polite"
 					aria-atomic="true"
 					aria-busy="true"
 				>
-					<span data-shirone-umami-metric>
+					<span data-inkbloom-umami-metric>
 						{pageViewsLabel}
-						<span data-shirone-umami-pageviews data-shirone-umami-value>--</span>
+						<span data-inkbloom-umami-pageviews data-inkbloom-umami-value>--</span>
 					</span>
-					<span class="shirone-umami-stats__separator" aria-hidden="true">·</span>
-					<span data-shirone-umami-metric>
+					<span class="inkbloom-umami-stats__separator" aria-hidden="true">·</span>
+					<span data-inkbloom-umami-metric>
 						{visitsLabel}
-						<span data-shirone-umami-visits data-shirone-umami-value>--</span>
+						<span data-inkbloom-umami-visits data-inkbloom-umami-value>--</span>
 					</span>
 				</span>
 			</>

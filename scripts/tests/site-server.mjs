@@ -18,7 +18,7 @@ const child = spawn(
 		env: {
 			...process.env,
 			ASTRO_DEV_BACKGROUND: "false",
-			SHIRONE_PUBLIC_ROOT: join(ROOT, ".tmp", "playwright-public"),
+			INKBLOOM_PUBLIC_ROOT: join(ROOT, ".tmp", "playwright-public"),
 		},
 	},
 );

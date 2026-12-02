@@ -19,7 +19,7 @@ test("giscus iframe shell keeps both color schemes enabled", async () => {
 	const css = await compiledGiscusShellCss();
 
 	// 浏览器偏好暗色而站点为亮色时，light-only 的 iframe 会被 Chromium 强制铺上
-	// 不透明深色画布，评论区出现黑底（Shirone#80）。外壳必须声明 light dark。
+	// 不透明深色画布，评论区出现黑底（Inkbloom#80）。外壳必须声明 light dark。
 	assert.match(css, /\.giscus-frame\s*\{[^}]*color-scheme:\s*light dark\s*;/);
 	assert.doesNotMatch(css, /color-scheme:\s*(?:normal|only light)\s*;/);
 });

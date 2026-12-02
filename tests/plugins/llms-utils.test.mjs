@@ -82,7 +82,7 @@ test("generateLlmsTxt produces standard llms.txt structure", () => {
 			id: "guide",
 			data: {
 				title: "Theme Guide",
-				description: "A comprehensive guide to Shirone.",
+				description: "A comprehensive guide to Inkbloom.",
 				published: new Date("2026-08-20"),
 			},
 		},
@@ -99,20 +99,20 @@ test("generateLlmsTxt produces standard llms.txt structure", () => {
 
 	const txt = generateLlmsTxt({
 		posts,
-		baseUrl: "https://shirone.test",
+		baseUrl: "https://inkbloom.test",
 		config,
-		siteTitle: "Shirone Blog",
+		siteTitle: "Inkbloom Blog",
 		siteSummary: "An M3E theme for Astro.",
 	});
 
-	assert.match(txt, /^# Shirone Blog/);
+	assert.match(txt, /^# Inkbloom Blog/);
 	assert.match(txt, /> An M3E theme for Astro\./);
 	assert.match(txt, /## Core Pages/);
-	assert.match(txt, /- \[Home\]\(https:\/\/shirone\.test\/\): Homepage/);
+	assert.match(txt, /- \[Home\]\(https:\/\/inkbloom\.test\/\): Homepage/);
 	assert.match(txt, /## Articles/);
-	assert.match(txt, /- \[Theme Guide\]\(https:\/\/shirone\.test\/posts\/guide\/\): A comprehensive guide to Shirone\./);
+	assert.match(txt, /- \[Theme Guide\]\(https:\/\/inkbloom\.test\/posts\/guide\/\): A comprehensive guide to Inkbloom\./);
 	assert.match(txt, /## Full Text Dump/);
-	assert.match(txt, /- \[Full Text Archive\]\(https:\/\/shirone\.test\/llms-full\.txt\)/);
+	assert.match(txt, /- \[Full Text Archive\]\(https:\/\/inkbloom\.test\/llms-full\.txt\)/);
 });
 
 test("generateLlmsFullTxt aggregates post metadata and cleaned body into Markdown stream", () => {
@@ -137,14 +137,14 @@ test("generateLlmsFullTxt aggregates post metadata and cleaned body into Markdow
 
 	const fullTxt = generateLlmsFullTxt({
 		posts,
-		baseUrl: "https://shirone.test",
+		baseUrl: "https://inkbloom.test",
 		config,
-		siteTitle: "Shirone",
+		siteTitle: "Inkbloom",
 	});
 
-	assert.match(fullTxt, /^# Shirone - Full Content Archive/);
+	assert.match(fullTxt, /^# Inkbloom - Full Content Archive/);
 	assert.match(fullTxt, /## First Post/);
-	assert.match(fullTxt, /- \*\*URL\*\*: https:\/\/shirone\.test\/posts\/post-1\//);
+	assert.match(fullTxt, /- \*\*URL\*\*: https:\/\/inkbloom\.test\/posts\/post-1\//);
 	assert.match(fullTxt, /- \*\*Category\*\*: Tech/);
 	assert.match(fullTxt, /- \*\*Tags\*\*: Astro, Svelte/);
 	assert.match(fullTxt, /Content of article 1\./);

@@ -145,7 +145,7 @@ export function rehypeCollapseGroups() {
 			}
 			groupIndex += 1;
 			node.properties ||= {};
-			node.properties.dataCollapseGroup = `shirone-collapse-${groupIndex}`;
+			node.properties.dataCollapseGroup = `inkbloom-collapse-${groupIndex}`;
 		});
 	};
 }

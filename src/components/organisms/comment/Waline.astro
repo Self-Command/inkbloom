@@ -50,7 +50,7 @@ const options = {
 
 // 内嵌编译，避免 Astro 将未启用 provider 的样式提升进共享 CSS。
 const walineStylus = `
-.shirone-waline-wrapper
+.inkbloom-waline-wrapper
 	display: block
 	min-width: 0
 	font: var(--m3e-type-body-medium)
@@ -77,7 +77,7 @@ const walineStylus = `
 	--waline-avatar-radius: var(--shape-corner-xs)
 	--waline-box-shadow: none
 	// Twikoo's 2.75rem controls, so both comment providers' editors match.
-	--shirone-waline-control-size: 2.75rem
+	--inkbloom-waline-control-size: 2.75rem
 
 	.waline-loading:not([hidden])
 		display: flex
@@ -272,8 +272,8 @@ const walineStylus = `
 		align-items: center
 		justify-content: center
 		flex-shrink: 0
-		width: var(--shirone-waline-control-size)
-		height: var(--shirone-waline-control-size)
+		width: var(--inkbloom-waline-control-size)
+		height: var(--inkbloom-waline-control-size)
 		margin: 0
 		padding: 0
 		border: none
@@ -377,8 +377,8 @@ const walineStylus = `
 		display: inline-flex
 		align-items: center
 		box-sizing: border-box
-		min-height: var(--shirone-waline-control-size)
-		margin: calc((var(--m3e-space-6) - var(--shirone-waline-control-size)) / 2) 0
+		min-height: var(--inkbloom-waline-control-size)
+		margin: calc((var(--m3e-space-6) - var(--inkbloom-waline-control-size)) / 2) 0
 		padding: 0 var(--m3e-space-2)
 		border-radius: var(--shape-corner-full)
 		color: var(--on-surface-variant)
@@ -510,9 +510,9 @@ const walineStylus = `
 		box-sizing: border-box
 		justify-content: center
 		gap: var(--m3e-space-1)
-		min-width: var(--shirone-waline-control-size)
-		height: var(--shirone-waline-control-size)
-		margin: calc((var(--m3e-space-6) - var(--shirone-waline-control-size)) / 2) 0
+		min-width: var(--inkbloom-waline-control-size)
+		height: var(--inkbloom-waline-control-size)
+		margin: calc((var(--m3e-space-6) - var(--inkbloom-waline-control-size)) / 2) 0
 		padding: 0 var(--m3e-space-2)
 		border-radius: var(--shape-corner-full)
 		color: var(--btn-content)
@@ -527,7 +527,7 @@ const walineStylus = `
 	// instead of filling the touch target, and a clicked or tapped button that
 	// keeps focus does not stay lit; keyboard focus still shows it.
 	.wl-card .wl-comment-actions > .m3-state-layer::before
-		inset: calc((var(--shirone-waline-control-size) - var(--m3e-space-8)) / 2) var(--m3e-space-1)
+		inset: calc((var(--inkbloom-waline-control-size) - var(--m3e-space-8)) / 2) var(--m3e-space-1)
 		border-radius: var(--shape-corner-full)
 
 	.wl-card .wl-comment-actions > .m3-state-layer:focus-within:not(:focus-visible):not(:hover):not(:active)::before
@@ -721,7 +721,7 @@ const walineStylus = `
 		align-items: center
 		gap: var(--m3e-space-2)
 		flex-shrink: 1
-		min-height: var(--shirone-waline-control-size)
+		min-height: var(--inkbloom-waline-control-size)
 		max-width: 100%
 		padding: var(--m3e-space-2)
 		border-radius: var(--shape-corner-m)
@@ -751,7 +751,7 @@ const walineStylus = `
 		justify-content: center
 		box-sizing: border-box
 		min-width: calc(var(--m3e-space-8) * 2)
-		min-height: var(--shirone-waline-control-size)
+		min-height: var(--inkbloom-waline-control-size)
 		margin: 0
 		padding: 0 var(--m3e-space-4)
 		border: none
@@ -777,66 +777,66 @@ const walineStylus = `
 		transition-timing-function: var(--m3e-easing-standard)
 
 @media (max-width: 767px)
-	.shirone-waline-wrapper .wl-header
+	.inkbloom-waline-wrapper .wl-header
 		grid-auto-flow: row
 
 @media (max-width: 600px)
 	// Narrow comments keep the actions beside the name; badges and time wrap below.
-	.shirone-waline-wrapper .wl-card .wl-head .wl-nick
+	.inkbloom-waline-wrapper .wl-card .wl-head .wl-nick
 		order: -2
 		min-width: 0
 		overflow-wrap: anywhere
 
-	.shirone-waline-wrapper .wl-card .wl-head .wl-comment-actions
+	.inkbloom-waline-wrapper .wl-card .wl-head .wl-comment-actions
 		order: -1
 
-	.shirone-waline-wrapper .wl-card .wl-head::after
+	.inkbloom-waline-wrapper .wl-card .wl-head::after
 		content: ''
 		order: -1
 		flex-basis: 100%
 
 	// Phones keep the avatar beside the name row only: the text, meta, reply form
 	// and replies take the card's full width instead of a squeezed column.
-	.shirone-waline-wrapper .wl-card-item
+	.inkbloom-waline-wrapper .wl-card-item
 		display: grid
 		grid-template-columns: auto minmax(0, 1fr)
 		align-items: start
 
-	.shirone-waline-wrapper .wl-card
+	.inkbloom-waline-wrapper .wl-card
 		display: contents
 
-	.shirone-waline-wrapper .wl-card > :not(.wl-head)
+	.inkbloom-waline-wrapper .wl-card > :not(.wl-head)
 		grid-column: 1 / -1
 
 	// The text sits a step further from the name and time, which then read as
 	// the card's header rather than as part of the text.
-	.shirone-waline-wrapper .wl-card .wl-content
+	.inkbloom-waline-wrapper .wl-card .wl-content
 		margin-block-start: var(--m3e-space-3)
 
 	// The buttons take a full-width row of their own, sharing it evenly.
-	.shirone-waline-wrapper .wl-info
+	.inkbloom-waline-wrapper .wl-info
 		flex-basis: 100%
 
-	.shirone-waline-wrapper .wl-info > .wl-btn
+	.inkbloom-waline-wrapper .wl-info > .wl-btn
 		flex: 1 1 auto
 
 @media (pointer: coarse)
-	.shirone-waline-wrapper
-		--shirone-waline-control-size: calc(var(--m3e-space-6) * 2)
+	.inkbloom-waline-wrapper
+		--inkbloom-waline-control-size: calc(var(--m3e-space-6) * 2)
 
 // Touch screens keep hover after a tap; there the actions light only while pressed.
 @media (hover: none)
-	.shirone-waline-wrapper .wl-card .wl-comment-actions > .m3-state-layer:hover:not(:active):not(:focus-visible)::before
+	.inkbloom-waline-wrapper .wl-card .wl-comment-actions > .m3-state-layer:hover:not(:active):not(:focus-visible)::before
 		opacity: 0
 
 /* !important boundary: Waline owns its generated animations/transitions;
-   this integration enforces both Shirone and OS reduced-motion preferences. */
-html.motion-reduced .shirone-waline-wrapper [data-waline] *
+   this integration enforces both Inkbloom and OS reduced-motion preferences. */
+html.motion-reduced .inkbloom-waline-wrapper [data-waline] *
 	animation: none !important
 	transition: none !important
 
 @media (prefers-reduced-motion: reduce)
-	.shirone-waline-wrapper [data-waline] *
+	.inkbloom-waline-wrapper [data-waline] *
 		animation: none !important
 		transition: none !important
 `;
@@ -848,8 +848,8 @@ const walineStyles = await new Promise<string>((resolve, reject) => {
 });
 ---
 
-<shirone-waline
-	class="shirone-waline-wrapper"
+<inkbloom-waline
+	class="inkbloom-waline-wrapper"
 	data-waline-script-url={scriptUrl}
 	data-waline-style-url={styleUrl}
 	data-waline-options={JSON.stringify(options)}
@@ -925,7 +925,7 @@ const walineStyles = await new Promise<string>((resolve, reject) => {
 	<noscript>
 		<p class="waline-noscript">{i18n(I18nKey.commentsRequiresJavaScript)}</p>
 	</noscript>
-</shirone-waline>
+</inkbloom-waline>
 
 <style is:inline set:html={walineStyles}></style>
 

@@ -1,6 +1,6 @@
 # 写作台文章元数据
 
-写作台属性面板直接编辑 ShiRone posts 内容集合的 frontmatter，不再只暴露分类和标签。
+写作台属性面板直接编辑 Inkbloom posts 内容集合的 frontmatter，不再只暴露分类和标签。
 
 ## 覆盖字段
 

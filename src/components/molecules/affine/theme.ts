@@ -1,4 +1,4 @@
-/** AFFiNE token adapter: geometry comes from the donor, color and fonts from Shirone. */
+/** AFFiNE token adapter: geometry comes from the donor, color and fonts from Inkbloom. */
 const legacy: Record<string, string> = {
 	fontXs: "12px",
 	fontSm: "14px",

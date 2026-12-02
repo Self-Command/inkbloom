@@ -1,8 +1,8 @@
-# 关于 Shirone
+# 关于 Inkbloom
 
-欢迎来到 **Shirone**（白音）的演示站点——一款基于 **Material 3 Expressive（M3E）** 设计体系构建的、富有表现力的动漫风博客主题。
+欢迎来到 **Inkbloom**（白音）的演示站点——一款基于 **Material 3 Expressive（M3E）** 设计体系构建的、富有表现力的动漫风博客主题。
 
-::github{repo="LyraVoid/Shirone"}
+::github{repo="Self-Command/inkbloom"}
 
 *[M3E]: Material 3 Expressive，Material 3 中强调表现力与动势的设计分支
 *[HCT]: Hue / Chroma / Tone，Material 3 动态配色所用的色彩空间
@@ -14,7 +14,7 @@
 
 ## ✦ 设计与理念
 
-Shirone 希望把动漫美学中富有表达力的温度，与现代 Web 工程的严谨结合起来：
+Inkbloom 希望把动漫美学中富有表达力的温度，与现代 Web 工程的严谨结合起来：
 
 ::: collapse expand
 - 动态色彩魔法

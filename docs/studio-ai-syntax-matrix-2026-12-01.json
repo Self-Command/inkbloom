@@ -41,7 +41,7 @@
       "form": 2,
       "ok": true,
       "ms": 3482,
-      "output": "> [!TIP]\n> 选择 ShiRone 语法时，请使用本索引中已登记的确切指令名、属性与分隔符；若所需效果没有对应的受支持形式，请改用普通 Markdown，不要自行发明指令。"
+      "output": "> [!TIP]\n> 选择 Inkbloom 语法时，请使用本索引中已登记的确切指令名、属性与分隔符；若所需效果没有对应的受支持形式，请改用普通 Markdown，不要自行发明指令。"
     },
     {
       "family": "artplayer",
@@ -69,7 +69,7 @@
       "form": 0,
       "ok": true,
       "ms": 5298,
-      "output": ":::code-tree{title=\"源码\" entry=\"src/index.ts\"}\n```ts title=\"src/index.ts\"\nexport function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n\nconsole.log(greet(\"Shirone\"));\n```\n:::\n\n```ts title=\"src/utils.ts\"\nexport const ready = true;\n```"
+      "output": ":::code-tree{title=\"源码\" entry=\"src/index.ts\"}\n```ts title=\"src/index.ts\"\nexport function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n\nconsole.log(greet(\"Inkbloom\"));\n```\n:::\n\n```ts title=\"src/utils.ts\"\nexport const ready = true;\n```"
     },
     {
       "family": "code-tree",
@@ -97,7 +97,7 @@
       "form": 0,
       "ok": true,
       "ms": 2563,
-      "output": "使用精确的 ShiRone 语法 [+说明]。\n\n[+说明]: 按需求选用对应语法，并保留其原始属性与形式。"
+      "output": "使用精确的 Inkbloom 语法 [+说明]。\n\n[+说明]: 按需求选用对应语法，并保留其原始属性与形式。"
     },
     {
       "family": "content-annotation",
@@ -118,7 +118,7 @@
       "form": 0,
       "ok": true,
       "ms": 3100,
-      "output": ":::: field-group\n\n::: field title\n@type string\n@required\n@default Shirone\n\n站点标题。\n:::\n\n::: field repo\n@type string\n@optional\n\n仓库标识，格式为 owner/repo。\n:::\n\n::::"
+      "output": ":::: field-group\n\n::: field title\n@type string\n@required\n@default Inkbloom\n\n站点标题。\n:::\n\n::: field repo\n@type string\n@optional\n\n仓库标识，格式为 owner/repo。\n:::\n\n::::"
     },
     {
       "family": "file-tree",

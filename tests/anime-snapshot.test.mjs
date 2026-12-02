@@ -19,7 +19,7 @@ import {
 } from "../scripts/anime/snapshot-store.mjs";
 
 function tempDir() {
-	return mkdtempSync(join(tmpdir(), "shirone-anime-snapshot-"));
+	return mkdtempSync(join(tmpdir(), "inkbloom-anime-snapshot-"));
 }
 
 function writeSnapshot(root, relativePath, contents) {

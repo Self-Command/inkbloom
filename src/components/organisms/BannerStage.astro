@@ -302,7 +302,7 @@ const initialMobileBanner = page === "home";
 
 	declare global {
 		interface Window {
-			__shironeBannerBound?: boolean;
+			__inkbloomBannerBound?: boolean;
 		}
 	}
 
@@ -975,8 +975,8 @@ const initialMobileBanner = page === "home";
 
 	if (stage) {
 		syncBanner();
-		if (!window.__shironeBannerBound) {
-			window.__shironeBannerBound = true;
+		if (!window.__inkbloomBannerBound) {
+			window.__inkbloomBannerBound = true;
 			window.addEventListener(WALLPAPER_MODE_CHANGE_EVENT, () => syncBanner());
 			window.addEventListener(THEME_CHANGE_EVENT, () => syncBanner());
 			window.addEventListener("resize", () => {
