@@ -1,0 +1,53 @@
+---
+import Markdown from "@components/content/Markdown.astro";
+import { loadStudioRepository } from "@components/organisms/affine-studio/repository";
+import Key from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import Layout from "@layouts/Layout.astro";
+import { renderStudioMarkdown } from "@utils/studio-preview";
+import "katex/dist/katex.css";
+export function getStaticPaths() {
+	return import.meta.env.DEV ? [{ params: { document: undefined } }] : [];
+}
+// Only the standalone preview loads the syntax styles. The public site's
+// feature probes and normal on-demand CSS loading are unchanged.
+const packs = import.meta.glob("../../../styles/markdown/*.css", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const mermaidPacks = import.meta.glob("../../../styles/mermaid.css", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const syntaxStyles = [
+	...Object.values(packs),
+	...Object.values(mermaidPacks),
+].join("\n");
+const first = loadStudioRepository().documents[0];
+const initial = await renderStudioMarkdown(
+	first ? `# ${first.title}\n\n${first.markdown}` : "",
+	first?.id,
+);
+---
+<Layout title="Shirone">
+  <meta slot="head" name="robots" content="noindex,nofollow" />
+  <style is:global set:html={syntaxStyles}></style>
+  <main id="studio-native-preview" aria-label={i18n(Key.asEPreview)}><Markdown class="studio-preview-body"><div id="studio-preview-markdown" set:html={`<!--STUDIO_PREVIEW_START-->${initial}<!--STUDIO_PREVIEW_END-->`}></div></Markdown></main>
+</Layout>
+<style is:global>
+  #studio-native-preview{width:100%;padding:24px 28px;background:var(--surface);color:var(--on-surface);min-height:100dvh;font-family:var(--font-sans)}
+  .studio-preview-body{font-family:var(--m3e-font-body-family,var(--font-sans));overflow-wrap:anywhere}
+  #studio-native-preview img{max-width:100%}
+</style>
+<script>
+ import {initMarkdownRuntime} from '@utils/markdown-runtime';
+ const updateTheme=(event:MessageEvent)=>{
+   if(event.source!==parent||event.data?.type!=='shirone:studio-theme')return;
+   document.documentElement.classList.toggle('dark',!!event.data.dark);
+   for(const [name,value] of Object.entries(event.data.variables??{}))if(name.startsWith('--')&&typeof value==='string')document.documentElement.style.setProperty(name,value);
+ };
+ window.addEventListener('message',updateTheme);
+ void initMarkdownRuntime(document);
+</script>

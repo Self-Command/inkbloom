@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -367,4 +377,14 @@ export const vi: Translation = {
 	[Key.lightDarkMode]: "Chế độ sáng/tối",
 	[Key.resetToDefault]: "Đặt lại mặc định",
 	[Key.goToAboutPage]: "Đi đến trang giới thiệu",
+	...affineShellCopy.vi,
+	...affineContentCopy.vi,
+	...affineEditorCopy.vi,
+	...affineSettingsCopy.vi,
+	...affineAiCopy.vi,
+	...affineEditorAiCopy.vi,
+	...affineSyntaxCopy.vi,
+	...affineFileHistoryCopy.vi,
+	...affinePublishCopy.vi,
+	...affineDataCopy.vi,
 };

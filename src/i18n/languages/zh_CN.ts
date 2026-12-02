@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -353,4 +363,14 @@ export const zh_CN: Translation = {
 	[Key.lightDarkMode]: "浅色/深色模式",
 	[Key.resetToDefault]: "恢复默认",
 	[Key.goToAboutPage]: "前往关于页",
+	...affineShellCopy.zh_CN,
+	...affineContentCopy.zh_CN,
+	...affineEditorCopy.zh_CN,
+	...affineSettingsCopy.zh_CN,
+	...affineAiCopy.zh_CN,
+	...affineEditorAiCopy.zh_CN,
+	...affineSyntaxCopy.zh_CN,
+	...affineFileHistoryCopy.zh_CN,
+	...affinePublishCopy.zh_CN,
+	...affineDataCopy.zh_CN,
 };

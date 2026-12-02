@@ -1,0 +1,9 @@
+Cherry Markdown toolbar adaptation
+Source: https://github.com/Tencent/cherry-markdown
+Commit: 4155c2a00e9033e5904bce2c081274de935fffd9
+Version: 0.11.14
+License: Apache-2.0
+
+The ShiRone adaptation retains Cherry's toolbar hierarchy, dropdown/searcher
+interaction and visual geometry. Cherry's editor kernel and preview renderer
+are not bundled or used.

@@ -350,6 +350,7 @@
 			"name": "Audio Reader",
 			"status": "stable",
 			"category": "inline-extension",
+			"studioSection": "media",
 			"source": "shirone",
 			"summary": "Renders a validated audio source as a plain inline label with a compact speaker playback control.",
 			"forms": [
@@ -472,6 +473,7 @@
 			"name": "Code Tree",
 			"status": "stable",
 			"category": "container",
+			"studioSection": "files",
 			"source": "shirone",
 			"summary": "将多文件代码示例或本地目录渲染为可折叠目录导航与可切换代码面板。",
 			"forms": [
@@ -800,6 +802,7 @@
 			"name": "File Tree",
 			"status": "stable",
 			"category": "container",
+			"studioSection": "files",
 			"source": "shirone",
 			"summary": "将嵌套 Markdown 列表或终端 tree 输出转换为可折叠文件树。",
 			"forms": [
@@ -909,6 +912,7 @@
 			"name": "Image Grid",
 			"status": "stable",
 			"category": "container",
+			"studioSection": "media",
 			"source": "shirone",
 			"summary": "将容器内 Markdown 图片渲染为响应式画廊，并按容器隔离灯箱分组。",
 			"forms": [
@@ -958,6 +962,7 @@
 			"name": "Image Width and Caption",
 			"status": "stable",
 			"category": "inline-extension",
+			"studioSection": "media",
 			"source": "shirone",
 			"summary": "在图片 alt 中使用 w-N% 控制独立图片宽度，并将 Markdown title 渲染为可见图注。",
 			"forms": [
@@ -1003,6 +1008,7 @@
 			"name": "File Include",
 			"status": "stable",
 			"category": "inline-extension",
+			"studioSection": "files",
 			"source": "shirone",
 			"summary": "在构建期将仓库内 Markdown 文件或其中的行范围、命名区域展开到当前文章。",
 			"forms": [

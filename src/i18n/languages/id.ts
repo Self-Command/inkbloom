@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -370,4 +380,14 @@ export const id: Translation = {
 	[Key.lightDarkMode]: "Mode terang/gelap",
 	[Key.resetToDefault]: "Atur ulang ke bawaan",
 	[Key.goToAboutPage]: "Buka halaman Tentang",
+	...affineShellCopy.id,
+	...affineContentCopy.id,
+	...affineEditorCopy.id,
+	...affineSettingsCopy.id,
+	...affineAiCopy.id,
+	...affineEditorAiCopy.id,
+	...affineSyntaxCopy.id,
+	...affineFileHistoryCopy.id,
+	...affinePublishCopy.id,
+	...affineDataCopy.id,
 };

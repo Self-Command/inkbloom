@@ -1,0 +1,391 @@
+.as-media-insert-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	pointer-events: auto;
+}
+
+.as-media-insert-card {
+	position: absolute;
+	top: 72px;
+	right: clamp(16px, 4vw, 56px);
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: min(520px, calc(100vw - 32px));
+	max-height: calc(100dvh - 96px);
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--shape-corner-xl);
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	box-shadow: var(--m3e-elevation-3);
+	pointer-events: auto;
+	overflow: hidden;
+	animation: as-media-insert-in var(--m3e-duration-medium)
+		var(--m3e-easing-emphasized-decelerate);
+}
+
+.as-media-insert-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 18px 14px;
+	border-bottom: 1px solid var(--outline-variant);
+}
+
+.as-media-insert-header strong {
+	font: var(--m3e-type-title-medium);
+}
+
+.as-media-insert-header p {
+	margin: 4px 0 0;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+}
+
+.as-media-insert-close {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--shape-corner-s);
+	background: transparent;
+	color: var(--on-surface-variant);
+	cursor: pointer;
+}
+
+.as-media-insert-close:hover {
+	background: var(--surface-container-highest);
+	color: var(--on-surface);
+}
+
+.as-media-insert-kinds {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 4px;
+	margin: 12px 18px 0;
+	padding: 4px;
+	border-radius: var(--shape-corner-l);
+	background: var(--surface-container-low);
+}
+
+.as-media-insert-kinds button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 36px;
+	border: 0;
+	border-radius: var(--shape-corner-m);
+	background: transparent;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-large);
+	cursor: pointer;
+}
+
+.as-media-insert-kinds button:hover {
+	background: color-mix(in oklab, var(--on-surface) 6%, transparent);
+	color: var(--on-surface);
+}
+
+.as-media-insert-kinds button.is-active {
+	background: var(--primary-container);
+	color: var(--on-primary-container);
+}
+
+.as-media-insert-kinds svg,
+.as-media-dropzone svg {
+	width: 17px;
+	height: 17px;
+}
+
+.as-media-insert-scroll {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-height: 0;
+	padding: 16px 18px;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.as-media-dropzone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 7px;
+	min-width: 0;
+	margin: 0;
+	padding: 18px 16px;
+	border: 1px dashed var(--outline);
+	border-radius: var(--shape-corner-l);
+	background: var(--surface-container-low);
+	text-align: center;
+	transition:
+		border-color var(--m3e-duration-short),
+		background-color var(--m3e-duration-short);
+}
+
+.as-media-insert-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.as-media-dropzone.is-dragging {
+	border-color: var(--primary);
+	background: var(--primary-container);
+}
+
+.as-media-dropzone > span {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: var(--shape-corner-l);
+	background: var(--surface-container-high);
+	color: var(--primary);
+}
+
+.as-media-dropzone strong {
+	font: var(--m3e-type-title-small);
+}
+
+.as-media-dropzone p {
+	margin: 0;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+}
+
+.as-media-insert-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.as-media-insert-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.as-media-insert-field > span {
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-medium);
+}
+
+.as-media-insert-field.is-invalid > span:first-child {
+	color: var(--error);
+}
+
+.as-media-insert-field.is-invalid input,
+.as-media-insert-field.is-invalid select {
+	border-color: var(--error) !important;
+}
+
+.as-media-insert-field-error {
+	color: var(--error);
+	font: var(--m3e-type-label-small);
+}
+
+.as-media-insert-fields > .as-media-insert-field:first-child {
+	grid-column: 1 / -1;
+}
+
+.as-media-insert-preview {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 10px;
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--shape-corner-l);
+	background: var(--surface-container-low);
+}
+
+.as-media-insert-preview img {
+	width: 76px;
+	height: 58px;
+	border-radius: var(--shape-corner-m);
+	object-fit: cover;
+	background: var(--surface-container);
+}
+
+.as-media-insert-preview figcaption {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.as-media-insert-player {
+	display: block;
+	width: 100%;
+	max-height: 210px;
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--shape-corner-l);
+	background: var(--surface-container-low);
+}
+
+.as-media-insert-library {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.as-media-insert-library > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font: var(--m3e-type-label-large);
+}
+
+.as-media-insert-library > header span {
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+}
+
+.as-media-insert-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.as-media-insert-grid button {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+	padding: 5px;
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--shape-corner-m);
+	background: var(--surface-container-low);
+	color: var(--on-surface-variant);
+	cursor: pointer;
+}
+
+.as-media-insert-grid button:hover,
+.as-media-insert-grid button.is-selected {
+	border-color: var(--primary);
+	background: var(--primary-container);
+	color: var(--on-primary-container);
+}
+
+.as-media-insert-grid button img,
+.as-media-insert-grid button > svg {
+	display: block;
+	width: 100%;
+	height: 58px;
+	border-radius: var(--shape-corner-s);
+	object-fit: cover;
+}
+
+.as-media-insert-grid button > svg {
+	box-sizing: border-box;
+	padding: 16px;
+	background: var(--surface-container-high);
+	color: var(--primary);
+}
+
+.as-media-insert-grid button span {
+	min-width: 0;
+	overflow: hidden;
+	font: var(--m3e-type-label-small);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.as-media-insert-notice,
+.as-media-insert-error,
+.as-media-insert-library-error {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: var(--shape-corner-m);
+	font: var(--m3e-type-body-small);
+}
+
+.as-media-insert-notice {
+	background: var(--secondary-container);
+	color: var(--on-secondary-container);
+}
+
+.as-media-insert-error {
+	background: var(--error-container);
+	color: var(--on-error-container);
+}
+
+.as-media-insert-library-error {
+	align-items: center;
+	background: var(--surface-container-low);
+	color: var(--on-surface-variant);
+}
+
+.as-media-insert-library-error span {
+	flex: 1;
+}
+
+.as-media-insert-library-error button {
+	border: 0;
+	background: transparent;
+	color: var(--primary);
+	font: var(--m3e-type-label-large);
+	cursor: pointer;
+}
+
+.as-media-insert-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 18px 16px;
+	border-top: 1px solid var(--outline-variant);
+	background: var(--surface-container-high);
+}
+
+@keyframes as-media-insert-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (max-width: 47.99rem) {
+	.as-media-insert-card {
+		inset: auto 8px 8px;
+		width: auto;
+		max-height: min(82dvh, 680px);
+	}
+
+	.as-media-insert-fields {
+		grid-template-columns: 1fr;
+	}
+
+	.as-media-insert-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.as-media-insert-card {
+		animation: none;
+	}
+}

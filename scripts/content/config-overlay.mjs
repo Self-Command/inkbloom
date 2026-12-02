@@ -22,7 +22,7 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
 	CONFIG_DIRECTORY,
@@ -62,6 +62,9 @@ export const EMPTY_MODULE = `/**
  * 放在 \`src/user/\` 而不是 \`src/generated/\` 是有意为之：
  * \`src/integration/vite/icon/collections.ts\` 会跳过 \`src/generated/\`，
  * 只在用户配置里出现的图标（如 \`profile.links[].icon\`）会因此漏扫。
+ *
+ * 已知字段仍有严格类型校验；上游新增、尚未进入当前类型定义的字段会被保留，
+ * 这样内容仓可以先升级，而不会因 Studio/CMS 版本落后阻断同步。
  *
  * 契约见 \`docs/content-separation/config-overlay.md\`。
  */
@@ -295,10 +298,12 @@ export function generateModule(entries) {
 	push(" * 内容来自内容仓的以下文件，改配置请改那边：");
 	for (const entry of entries) push(` * - ${entry.file}`);
 	push(" *");
-	push(
-		" * 每个领域的类型标注让 `tsc` 直接校验用户配置：拼错的键、越界的枚举、填错的类型",
-	);
-	push(" * 都会在这里报错，错误信息里的行号可以对回上面的 YAML 文件。");
+		push(
+			" * 每个领域的类型标注让 `tsc` 直接校验已知字段：越界的枚举、填错的类型",
+		);
+		push(
+			" * 都会在这里报错；上游新增/尚未建模的字段会被保留，避免阻断升级。",
+		);
 	push(" */");
 	push("");
 
@@ -313,7 +318,16 @@ export function generateModule(entries) {
 	}
 	push("");
 
-	if (entries.some((entry) => entry.domain.partial !== false)) {
+	const hasPartialEntry = entries.some(
+		(entry) => entry.domain.partial !== false,
+	);
+	const hasExactEntry = entries.some((entry) => entry.domain.partial === false);
+	if (hasPartialEntry || hasExactEntry) {
+		push(
+			"type WithUnknownObject<T> = T extends object ? T & Record<string, unknown> : T;",
+		);
+	}
+	if (hasPartialEntry) {
 		push("/**");
 		push(" * 用户只需要写想改的键，因此每个领域都按「深度可选」校验。");
 		push(" *");
@@ -324,10 +338,30 @@ export function generateModule(entries) {
 			" * 半个元素没有意义，而且保留完整类型才能让判别联合的 `type` 字段继续生效。",
 		);
 		push(" */");
-		push("type DeepPartial<T> = T extends readonly unknown[]");
-		push("\t? T");
+		push("type DeepPartial<T> = T extends readonly (infer U)[]");
+		push("\t? Array<WithUnknownObject<DeepPartial<U>>>");
 		push("\t: T extends object");
-		push("\t\t? { [K in keyof T]?: DeepPartial<T[K]> }");
+		push(
+			"\t\t? { [K in keyof T]?: DeepPartial<T[K]> } & Record<string, unknown>",
+		);
+		push("\t\t: T;");
+		push("");
+	}
+	if (hasExactEntry) {
+		push("/**");
+		push(
+			" * Whole-replacement domains keep their required known fields while",
+		);
+		push(
+			" * accepting additional keys introduced by a newer content schema.",
+		);
+		push(" */");
+		push("type OpenObject<T> = T extends readonly (infer U)[]");
+		push("\t? Array<WithUnknownObject<OpenObject<U>>>");
+		push("\t: T extends object");
+		push(
+			"\t\t? { [K in keyof T]: OpenObject<T[K]> } & Record<string, unknown>",
+		);
 		push("\t\t: T;");
 		push("");
 	}
@@ -335,7 +369,7 @@ export function generateModule(entries) {
 	for (const entry of entries) {
 		const annotation =
 			entry.domain.partial === false
-				? entry.domain.type
+				? `OpenObject<${entry.domain.type}>`
 				: `DeepPartial<${entry.domain.type}>`;
 		push(`// ${entry.file}`);
 		const body = [];
@@ -366,17 +400,28 @@ export function generateModule(entries) {
 	};
 }
 
-function writeTsconfig(root) {
-	const configPath = join(root, TSCONFIG_CACHE);
+function relativeConfigPath(fromDirectory, target) {
+	const value = relative(fromDirectory, target).replaceAll("\\", "/");
+	return value.startsWith(".") ? value : `./${value}`;
+}
+
+function writeTsconfig(
+	root,
+	targetPath = join(root, GENERATED_CONFIG_FILE),
+	configPath = join(root, TSCONFIG_CACHE),
+) {
 	mkdirSync(dirname(configPath), { recursive: true });
-	// include/extends 都相对本文件所在目录解析，因此要退回仓库根。
-	const toRoot = "../../..";
+	// include/extends 相对 tsconfig 自身解析；生产缓存和测试临时目录都适用。
+	const configDirectory = dirname(configPath);
 	writeFileSync(
 		configPath,
 		`${JSON.stringify(
 			{
-				extends: `${toRoot}/tsconfig.json`,
-				include: [`${toRoot}/${GENERATED_CONFIG_FILE}`],
+				extends: relativeConfigPath(
+					configDirectory,
+					join(root, "tsconfig.json"),
+				),
+				include: [relativeConfigPath(configDirectory, targetPath)],
 				compilerOptions: { noEmit: true, declaration: false, plugins: [] },
 			},
 			null,
@@ -393,7 +438,14 @@ const DIAGNOSTIC_PATTERN = /^(.+?)\((\d+),(\d+)\): error TS\d+: (.+)$/;
  *
  * 只编译一个文件加上 `src/types/` 依赖图，通常 2~3 秒；且仅在生成物内容变化时才会触发。
  */
-export function typeCheckModule(root, lineOwners) {
+export function typeCheckModule(
+	root,
+	lineOwners,
+	{
+		targetPath = join(root, GENERATED_CONFIG_FILE),
+		tsconfigPath = join(root, TSCONFIG_CACHE),
+	} = {},
+) {
 	const tsc = join(root, "node_modules", "typescript", "bin", "tsc");
 	if (!existsSync(tsc)) {
 		fail(
@@ -405,7 +457,13 @@ export function typeCheckModule(root, lineOwners) {
 	try {
 		execFileSync(
 			process.execPath,
-			[tsc, "-p", writeTsconfig(root), "--pretty", "false"],
+			[
+				tsc,
+				"-p",
+				writeTsconfig(root, resolve(targetPath), resolve(tsconfigPath)),
+				"--pretty",
+				"false",
+			],
 			{ cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
 		);
 		return;
@@ -418,9 +476,11 @@ export function typeCheckModule(root, lineOwners) {
 		const match = DIAGNOSTIC_PATTERN.exec(line.trim());
 		if (!match) continue;
 		const [, file, lineNumber, , message] = match;
-		const owner = file.replace(/\\/g, "/").endsWith(GENERATED_CONFIG_FILE)
-			? lineOwners[Number(lineNumber) - 1]
-			: null;
+		const diagnosticPath = resolve(root, file);
+		const owner =
+			diagnosticPath === resolve(targetPath)
+				? lineOwners[Number(lineNumber) - 1]
+				: null;
 		messages.push(
 			owner
 				? `  ${owner.file}'s ${owner.path || "top level"}: ${message}`
@@ -430,7 +490,7 @@ export function typeCheckModule(root, lineOwners) {
 
 	fail(
 		`Content repository configuration failed type checking:\n${messages.join("\n") || `  ${output.trim()}`}\n` +
-			`  (Full context in generated ${GENERATED_CONFIG_FILE})`,
+			`  (Full context in generated ${targetPath})`,
 	);
 }
 
@@ -443,6 +503,10 @@ export function typeCheckModule(root, lineOwners) {
  * @param {boolean} [options.dryRun] 只校验不落盘
  * @param {(message: string) => void} [options.warn]
  * @param {string[]} [options.previousConfigFiles] 上一次 lock 记录的配置文件
+ * @param {string} [options.outputFile] 可注入的生成文件路径，默认为仓库生成物
+ * @param {string} [options.tsconfigFile] 可注入的临时 tsconfig 路径
+ * @param {string} [options.validationStamp] 可注入的校验摘要路径
+ * @param {string} [options.footerTargetFile] 可注入的自定义页脚目标路径
  * @returns {{files: string[], changed: boolean}}
  */
 export function syncUserConfig({
@@ -451,13 +515,24 @@ export function syncUserConfig({
 	dryRun = false,
 	warn,
 	previousConfigFiles = [],
+	outputFile,
+	tsconfigFile,
+	validationStamp,
+	footerTargetFile,
 }) {
 	const configDirectory = join(sourceRoot, CONFIG_DIRECTORY);
 	const entries = readConfigOverrides(configDirectory);
 	const { source, lineOwners } = generateModule(entries);
 
-	const targetPath = join(root, GENERATED_CONFIG_FILE);
-	const stampPath = join(root, VALIDATION_STAMP);
+	const targetPath = outputFile
+		? resolve(root, outputFile)
+		: join(root, GENERATED_CONFIG_FILE);
+	const stampPath = validationStamp
+		? resolve(root, validationStamp)
+		: join(root, VALIDATION_STAMP);
+	const tsconfigPath = tsconfigFile
+		? resolve(root, tsconfigFile)
+		: join(root, TSCONFIG_CACHE);
 	const existedBefore = existsSync(targetPath);
 	const current = existedBefore ? readFileSync(targetPath, "utf8") : "";
 	const digest = createHash("sha256").update(source).digest("hex");
@@ -477,7 +552,10 @@ export function syncUserConfig({
 	try {
 		// 校验读的是磁盘上的文件，所以必须发生在落盘之后。
 		if (needsCheck) {
-			typeCheckModule(root, lineOwners);
+			typeCheckModule(root, lineOwners, {
+				targetPath,
+				tsconfigPath,
+			});
 			if (!dryRun) {
 				mkdirSync(dirname(stampPath), { recursive: true });
 				writeFileSync(
@@ -498,7 +576,9 @@ export function syncUserConfig({
 	const files = entries.map((entry) => entry.file);
 
 	const footerSource = join(configDirectory, FOOTER_HTML_SOURCE);
-	const footerTarget = join(root, FOOTER_HTML_TARGET);
+	const footerTarget = footerTargetFile
+		? resolve(root, footerTargetFile)
+		: join(root, FOOTER_HTML_TARGET);
 	let footerChanged = false;
 	if (existsSync(footerSource)) {
 		const sourceBody = readFileSync(footerSource);

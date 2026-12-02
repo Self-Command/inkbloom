@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import {
+	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	readFileSync,
 	rmSync,
 	writeFileSync,
@@ -201,16 +203,24 @@ describe("读取内容仓配置", () => {
 
 describe("生成覆盖层模块", () => {
 	it("没有覆盖时与仓库里已提交的空模块完全一致", () => {
-		const committed = readFileSync(
-			new URL(`../../${GENERATED_CONFIG_FILE}`, import.meta.url),
-			"utf8",
-		);
 		// 没有这条一致性，local 模式下重新生成就会弄脏 git status。
 		// 比对前抹平换行：Windows 的 core.autocrlf 会把签出的文件变成 CRLF，
 		// 而生成器一律写 LF —— git 自己会归一化，这里也照做。
 		const normalize = (text) => text.split("\r\n").join("\n");
 		assert.equal(generateModule([]).source, EMPTY_MODULE);
-		assert.equal(normalize(committed), EMPTY_MODULE);
+		const contentConfig = fileURLToPath(
+			new URL("../../content/config", import.meta.url),
+		);
+		const hasOverrides =
+			existsSync(contentConfig) &&
+			readdirSync(contentConfig).some((name) => /\.ya?ml$/i.test(name));
+		if (!hasOverrides) {
+			const committed = readFileSync(
+				new URL(`../../${GENERATED_CONFIG_FILE}`, import.meta.url),
+				"utf8",
+			);
+			assert.equal(normalize(committed), EMPTY_MODULE);
+		}
 	});
 
 	it("按领域标注类型，并把类型导入合并去重", () => {
@@ -246,7 +256,10 @@ describe("生成覆盖层模块", () => {
 				value: { links: [{ preset: "Home" }] },
 			},
 		]);
-		assert.match(source, /const navBar: NavBarConfigOverride = \{/);
+		assert.match(
+			source,
+			/const navBar: OpenObject<NavBarConfigOverride> = \{/,
+		);
 		assert.ok(!source.includes("DeepPartial"));
 	});
 
@@ -327,10 +340,10 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 	const generated = join(repoRoot, GENERATED_CONFIG_FILE);
 
 	/**
-	 * 用 `dryRun` 跑真实的生成 + 校验链路。
+	 * 用可注入的临时输出跑真实的生成 + 校验链路。
 	 *
-	 * `dryRun` 会先落盘再还原，因为 `tsc` 读的是磁盘上的文件；
-	 * 每个用例结束后都断言生成物没被改动，避免测试弄脏工作区。
+	 * `tsc` 必须从磁盘读取文件，但这不应让测试写真实生成物：输出、tsconfig
+	 * 和校验摘要都放在临时目录。每个用例结束后仍断言仓库生成物未被改动。
 	 */
 	function validate(files) {
 		const { base, directory } = createConfigDirectory(files);
@@ -339,7 +352,10 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 			return syncUserConfig({
 				root: repoRoot,
 				sourceRoot: dirname(directory),
-				dryRun: true,
+				outputFile: join(base, "generated", "user-config.ts"),
+				tsconfigFile: join(base, "cache", "user-config.tsconfig.json"),
+				validationStamp: join(base, "cache", "user-config.ok"),
+				footerTargetFile: join(base, "generated", "FooterConfig.html"),
 			});
 		} finally {
 			assert.equal(readFileSync(generated, "utf8"), before, "生成物应被还原");
@@ -358,11 +374,11 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 		]);
 	});
 
-	it("拼错的键报错时指出文件、键名与正确写法", () => {
-		expectFailure(
-			() => validate({ "profile.yaml": "name: Me\nbioo: oops\n" }),
-			/config\/profile\.yaml's bioo.*Did you mean to write 'bio'/s,
-		);
+	it("上游新增的顶级和嵌套字段通过校验并保留", () => {
+		const result = validate({
+			"profile.yaml": "name: Me\nbioo: oops\nfutureCard:\n  enabled: true\n",
+		});
+		assert.deepEqual(result.files, ["config/profile.yaml"]);
 	});
 
 	it("越界的枚举值会被拦下", () => {
@@ -390,10 +406,15 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 		);
 	});
 
-	it("非法配置在重复同步时依然报错，不会因为文件没变而被放行", () => {
+	it("未知未来字段不是发布阻断项", () => {
 		const broken = { "license.yaml": "enablee: true\n" };
-		expectFailure(() => validate(broken), /config\/license\.yaml's enablee/);
-		expectFailure(() => validate(broken), /config\/license\.yaml's enablee/);
+		assert.deepEqual(validate(broken).files, ["config/license.yaml"]);
+	});
+
+	it("非法配置在重复同步时依然报错，不会因为文件没变而被放行", () => {
+		const broken = { "post-list.yaml": "pageSize: not-a-number\n" };
+		expectFailure(() => validate(broken), /config\/post-list\.yaml's pageSize/);
+		expectFailure(() => validate(broken), /config\/post-list\.yaml's pageSize/);
 	});
 
 	it("llms.yaml 的合法覆盖通过校验", () => {
@@ -415,14 +436,13 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 		assert.deepEqual(result.files, ["config/llms.yaml"]);
 	});
 
-	it("llms.yaml 拼错的键给出 Did you mean 提示", () => {
-		expectFailure(
-			() => validate({ "llms.yaml": "siteSumary: oops\n" }),
-			/config\/llms\.yaml's siteSumary.*Did you mean to write 'siteSummary'/s,
-		);
-		expectFailure(
-			() => validate({ "llms.yaml": "excludeTagss:\n  - secret\n" }),
-			/config\/llms\.yaml's excludeTagss.*Did you mean to write 'excludeTags'/s,
+	it("llms.yaml 的未来字段通过校验", () => {
+		assert.deepEqual(
+			validate({
+				"llms.yaml":
+					"siteSumary: oops\nexcludeTagss:\n  - secret\nfutureFeed:\n  mode: compact\n",
+			}).files,
+			["config/llms.yaml"],
 		);
 	});
 
@@ -430,9 +450,9 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 		expectFailure(
 			() =>
 				validate({
-					"llms.yaml": "corePages:\n  - title: Home\n    urls: /\n",
+					"llms.yaml": "corePages:\n  - title: Home\n    url: 123\n",
 				}),
-			/config\/llms\.yaml's corePages\[0\]\.urls/,
+			/config\/llms\.yaml's corePages\[0\]\.url/,
 		);
 		expectFailure(
 			() => validate({ "llms.yaml": "descriptionMaxLength: 很长\n" }),
@@ -457,10 +477,13 @@ describe("类型校验（真实 tsc，跑在本仓库上）", () => {
 		assert.deepEqual(result.files, ["config/comment.yaml"]);
 	});
 
-	it("comment.yaml 拼错的键给出 Did you mean 提示", () => {
-		expectFailure(
-			() => validate({ "comment.yaml": "giscus:\n  repoo: owner/repo\n" }),
-			/config\/comment\.yaml's giscus\.repoo.*Did you mean to write 'repo'/s,
+	it("comment.yaml 的未来字段通过校验", () => {
+		assert.deepEqual(
+			validate({
+				"comment.yaml":
+					"giscus:\n  repoo: owner/repo\nfutureThreading:\n  enable: true\n",
+			}).files,
+			["config/comment.yaml"],
 		);
 	});
 

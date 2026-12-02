@@ -17,6 +17,18 @@ const VALID_CATEGORIES = new Set([
 	"text-directive",
 ]);
 const VALID_SOURCES = new Set(["shirone", "integration"]);
+const VALID_STUDIO_SECTIONS = new Set([
+	"basic",
+	"gfm",
+	"inline",
+	"containers",
+	"code",
+	"media",
+	"files",
+	"html",
+	"mdx",
+	"metadata",
+]);
 const VALID_RUNTIME_MODES = new Set([
 	"none",
 	"native",
@@ -158,6 +170,13 @@ for (const syntax of syntaxes) {
 	}
 	if (!VALID_SOURCES.has(syntax.source))
 		fail(`${owner}.source 非法：${syntax.source}`);
+	if (syntax.studioSection !== undefined) {
+		if (!isNonEmptyString(syntax.studioSection)) {
+			fail(`${owner}.studioSection 不能为空`);
+		} else if (!VALID_STUDIO_SECTIONS.has(syntax.studioSection)) {
+			fail(`${owner}.studioSection 非法：${syntax.studioSection}`);
+		}
+	}
 
 	if (!Array.isArray(syntax.forms) || syntax.forms.length === 0) {
 		fail(`${owner}.forms 至少需要一个语法形式`);

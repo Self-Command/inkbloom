@@ -1,0 +1,185 @@
+const zhCN = {
+	lifecycleNewContent: "新建内容",
+	lifecycleNewContentHelp: "选择内容类型并创建真实集合文件。",
+	lifecycleTitle: "标题",
+	lifecycleSlug: "文件 slug",
+	lifecycleCreate: "创建并打开",
+	lifecycleCreating: "正在创建…",
+	lifecycleCreated: "内容已创建，正在打开写作台…",
+	lifecycleCreateFailed: "创建内容失败",
+	lifecycleRename: "重命名",
+	lifecycleRenameHelp: "只修改文件名和公开 slug，不会改写正文中的手工链接。",
+	lifecycleCurrentPath: "当前路径",
+	lifecycleNewName: "新文件名",
+	lifecycleNewPath: "新文件路径",
+	lifecycleRenameAction: "应用重命名",
+	lifecycleRenaming: "正在重命名…",
+	lifecycleRenamed: "文件已重命名",
+	lifecycleRenameFailed: "重命名失败",
+	lifecycleTrash: "回收站",
+	lifecycleTrashHelp: "删除只移动文件，可在这里恢复到原路径。",
+	lifecycleTrashEmpty: "回收站是空的",
+	lifecycleDelete: "移到回收站",
+	lifecycleDeleteConfirm:
+		"这个文件可能被系列、封面或正文链接引用；移动后引用不会自动更新。仍要移到可恢复回收站吗？",
+	lifecycleDeleted: "文件已移入回收站",
+	lifecycleDeleteFailed: "删除失败",
+	lifecycleRestore: "恢复",
+	lifecycleRestored: "文件已恢复",
+	lifecycleRestoreFailed: "恢复失败",
+	lifecycleNewFile: "新建文件",
+	lifecycleNewFileHelp:
+		"只允许在内容、配置、数据或公开资源目录创建 UTF-8 文本文件。",
+	lifecycleFilePath: "文件路径",
+	lifecycleFileContent: "初始内容",
+	lifecycleCreateFile: "创建文件",
+	lifecycleFileCreated: "文件已创建",
+	lifecycleFileCreateFailed: "创建文件失败",
+	lifecycleRestoreVersion: "恢复此版本",
+	lifecycleRestoreVersionHelp:
+		"将当前文件替换为此提交中的内容。只写这一个文件，不会 reset 分支或改动其他文件。",
+	lifecycleRestoreVersionConfirm: "确认恢复此文件",
+	lifecycleRestoreVersionWarning:
+		"当前未提交改动会被覆盖。请先确认 diff；恢复后仍可在历史中再次找回旧内容。",
+	lifecycleRestoreVersionDone: "文件已恢复到该提交版本",
+	lifecycleRestoreVersionFailed: "恢复历史版本失败",
+	lifecyclePreviewDiff: "提交 diff",
+	lifecycleSourceChanged: "文件在预览后发生变化，请重新预览",
+	lifecycleOpen: "打开",
+	lifecycleOpenTrash: "打开回收站",
+	lifecycleRefresh: "刷新",
+	lifecycleConflict: "文件已被其他操作修改，请重新载入后再试。",
+	lifecycleLocalWritable: "本地可写工作区",
+} as const;
+
+const zhTW: Partial<Record<keyof typeof zhCN, string>> = {
+	lifecycleNewContent: "新增內容",
+	lifecycleNewContentHelp: "選擇內容類型並建立真實集合檔案。",
+	lifecycleTitle: "標題",
+	lifecycleSlug: "檔案 slug",
+	lifecycleCreate: "建立並開啟",
+	lifecycleCreating: "正在建立…",
+	lifecycleCreated: "內容已建立，正在開啟寫作台…",
+	lifecycleCreateFailed: "建立內容失敗",
+	lifecycleRename: "重新命名",
+	lifecycleRenameHelp: "只修改檔名與公開 slug，不會改寫正文中的手動連結。",
+	lifecycleCurrentPath: "目前路徑",
+	lifecycleNewName: "新檔名",
+	lifecycleNewPath: "新檔案路徑",
+	lifecycleRenameAction: "套用重新命名",
+	lifecycleRenaming: "正在重新命名…",
+	lifecycleRenamed: "檔案已重新命名",
+	lifecycleRenameFailed: "重新命名失敗",
+	lifecycleTrash: "回收站",
+	lifecycleTrashHelp: "刪除只會移動檔案，可在此還原到原路徑。",
+	lifecycleTrashEmpty: "回收站是空的",
+	lifecycleDelete: "移到回收站",
+	lifecycleDeleteConfirm:
+		"這個檔案可能被系列、封面或正文連結引用；移動後引用不會自動更新。仍要移到可還原回收站嗎？",
+	lifecycleDeleted: "檔案已移入回收站",
+	lifecycleDeleteFailed: "刪除失敗",
+	lifecycleRestore: "還原",
+	lifecycleRestored: "檔案已還原",
+	lifecycleRestoreFailed: "還原失敗",
+	lifecycleNewFile: "新增檔案",
+	lifecycleNewFileHelp:
+		"只允許在內容、設定、資料或公開資源目錄建立 UTF-8 文字檔案。",
+	lifecycleFilePath: "檔案路徑",
+	lifecycleFileContent: "初始內容",
+	lifecycleCreateFile: "建立檔案",
+	lifecycleFileCreated: "檔案已建立",
+	lifecycleFileCreateFailed: "建立檔案失敗",
+	lifecycleRestoreVersion: "還原此版本",
+	lifecycleRestoreVersionHelp:
+		"將目前檔案替換為此提交中的內容。只寫這一個檔案，不會 reset 分支或改動其他檔案。",
+	lifecycleRestoreVersionConfirm: "確認還原此檔案",
+	lifecycleRestoreVersionWarning:
+		"目前未提交改動會被覆蓋。請先確認 diff；還原後仍可在歷史中再次找回舊內容。",
+	lifecycleRestoreVersionDone: "檔案已還原到該提交版本",
+	lifecycleRestoreVersionFailed: "還原歷史版本失敗",
+	lifecyclePreviewDiff: "提交 diff",
+	lifecycleSourceChanged: "檔案在預覽後發生變化，請重新預覽",
+	lifecycleOpen: "開啟",
+	lifecycleOpenTrash: "開啟回收站",
+	lifecycleRefresh: "重新整理",
+	lifecycleConflict: "檔案已被其他操作修改，請重新載入後再試。",
+	lifecycleLocalWritable: "本機可寫工作區",
+};
+
+const en: Partial<Record<keyof typeof zhCN, string>> = {
+	lifecycleNewContent: "New content",
+	lifecycleNewContentHelp:
+		"Choose a content type and create the real collection file.",
+	lifecycleTitle: "Title",
+	lifecycleSlug: "File slug",
+	lifecycleCreate: "Create and open",
+	lifecycleCreating: "Creating…",
+	lifecycleCreated: "Content created. Opening the writer…",
+	lifecycleCreateFailed: "Could not create content",
+	lifecycleRename: "Rename",
+	lifecycleRenameHelp:
+		"Only the file name and public slug change; manual links in prose are not rewritten.",
+	lifecycleCurrentPath: "Current path",
+	lifecycleNewName: "New file name",
+	lifecycleNewPath: "New file path",
+	lifecycleRenameAction: "Apply rename",
+	lifecycleRenaming: "Renaming…",
+	lifecycleRenamed: "File renamed",
+	lifecycleRenameFailed: "Rename failed",
+	lifecycleTrash: "Trash",
+	lifecycleTrashHelp:
+		"Deletion only moves files. Restore them here to their original path.",
+	lifecycleTrashEmpty: "Trash is empty",
+	lifecycleDelete: "Move to trash",
+	lifecycleDeleteConfirm:
+		"This file may be referenced by a series, cover or prose link. References are not rewritten. Move it to the recoverable trash?",
+	lifecycleDeleted: "File moved to trash",
+	lifecycleDeleteFailed: "Delete failed",
+	lifecycleRestore: "Restore",
+	lifecycleRestored: "File restored",
+	lifecycleRestoreFailed: "Restore failed",
+	lifecycleNewFile: "New file",
+	lifecycleNewFileHelp:
+		"Only UTF-8 text files may be created under content, config, data or public assets.",
+	lifecycleFilePath: "File path",
+	lifecycleFileContent: "Initial content",
+	lifecycleCreateFile: "Create file",
+	lifecycleFileCreated: "File created",
+	lifecycleFileCreateFailed: "Could not create file",
+	lifecycleRestoreVersion: "Restore this version",
+	lifecycleRestoreVersionHelp:
+		"Replace only this file with the content from the selected commit. No branch reset or multi-file changes.",
+	lifecycleRestoreVersionConfirm: "Restore this file",
+	lifecycleRestoreVersionWarning:
+		"Uncommitted changes will be overwritten after confirmation. Review the diff first; the previous content remains available in history.",
+	lifecycleRestoreVersionDone: "File restored from the selected commit",
+	lifecycleRestoreVersionFailed: "Could not restore the historical version",
+	lifecyclePreviewDiff: "Commit diff",
+	lifecycleSourceChanged: "The file changed after preview. Preview again.",
+	lifecycleOpen: "Open",
+	lifecycleOpenTrash: "Open trash",
+	lifecycleRefresh: "Refresh",
+	lifecycleConflict: "The file changed elsewhere. Reload before trying again.",
+	lifecycleLocalWritable: "Local writable workspace",
+};
+
+const dictionaries: Partial<
+	Record<string, Partial<Record<keyof typeof zhCN, string>>>
+> = {
+	zh_CN: zhCN,
+	zh_TW: zhTW,
+	en,
+};
+
+export function lifecycleText(
+	lang: string,
+	key: keyof typeof zhCN,
+	values: Record<string, string | number> = {},
+): string {
+	const dictionary = dictionaries[lang] ?? en;
+	const template = dictionary[key] ?? zhCN[key];
+	return Object.entries(values).reduce(
+		(text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
+		template,
+	);
+}

@@ -1,0 +1,95 @@
+.as-editor-statusbar {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	flex: none;
+	height: 27px;
+	padding: 0 12px;
+	border-top: 1px solid var(--affine-border-color);
+	background: var(--surface-container-low);
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-small);
+	font-variant-numeric: tabular-nums;
+}
+.as-selection-ai {
+	position: fixed;
+	z-index: 68;
+	display: flex;
+	align-items: center;
+	width: max-content;
+	max-width: calc(100vw - 16px);
+	height: 36px;
+	padding: 3px 4px;
+	border: 1px solid var(--outline-variant);
+	border-radius: 8px;
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	box-shadow: var(--m3e-elevation-3);
+	font: var(--m3e-type-body-small);
+	animation: as-selection-ai-in 120ms ease-out;
+}
+.as-selection-ai > button {
+	min-height: 26px;
+	padding-inline: 7px;
+	font: var(--m3e-type-body-small);
+}
+.as-selection-ai > .cherry-toolbar-button {
+	width: 28px;
+	min-width: 28px;
+	height: 28px;
+	padding: 0;
+	color: var(--on-surface-variant);
+}
+.as-selection-ai > .cherry-toolbar-button:hover {
+	background: var(--surface-container-highest);
+	color: var(--primary);
+}
+.as-selection-ai > .cherry-toolbar-button > svg {
+	width: 16px;
+	height: 16px;
+}
+.as-editor-upload-toast {
+	position: absolute;
+	z-index: 40;
+	top: 10px;
+	right: 14px;
+	max-width: min(360px, calc(100% - 28px));
+	padding: 8px 11px;
+	border: 1px solid var(--outline-variant);
+	border-radius: 8px;
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	box-shadow: var(--m3e-elevation-2);
+	font: var(--m3e-type-body-small);
+	pointer-events: none;
+}
+.as-editor-upload-toast[data-tone="success"] {
+	border-color: var(--tertiary);
+	color: var(--on-tertiary-container);
+	background: var(--tertiary-container);
+}
+.as-editor-upload-toast[data-tone="error"] {
+	border-color: var(--error);
+	color: var(--on-error-container);
+	background: var(--error-container);
+}
+@keyframes as-selection-ai-in {
+	from {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (max-width: 480px) {
+	.as-selection-ai > button {
+		padding-inline: 6px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.as-selection-ai {
+		animation: none;
+	}
+}

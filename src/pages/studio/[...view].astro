@@ -1,0 +1,33 @@
+---
+import Layout from '@layouts/Layout.astro';
+import StudioApp from '@components/organisms/affine-studio/StudioApp';
+import { loadStudioRepository } from '@components/organisms/affine-studio/repository';
+import {
+  isStudioView,
+  studioStaticRouteEntries,
+} from '@components/organisms/affine-studio/studio-views';
+import Key from '@i18n/i18nKey';
+import { i18n } from '@i18n/translation';
+import { url } from '@utils/url-utils';
+import { loadStudioGitRepository } from '../../integration/studio-git';
+export function getStaticPaths() {
+  // Authoring source is local development data; never serialize drafts or
+  // protected source into the deployed static website.
+  if (!import.meta.env.DEV) return [];
+  return studioStaticRouteEntries();
+}
+const requestedView = Astro.props.view;
+if (!isStudioView(requestedView)) {
+  return new Response('Not found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+const view = requestedView;
+const data=loadStudioRepository();
+const gitData = view === 'files' || view === 'history' ? await loadStudioGitRepository() : null;
+---
+<Layout title={i18n(Key.asTitle)}>
+  <meta slot="head" name="robots" content="noindex,nofollow" />
+  <StudioApp client:load view={view} {...data} {...(gitData??{})} previewUrl={url('/studio/preview/')} />
+</Layout>

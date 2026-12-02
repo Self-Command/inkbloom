@@ -1,0 +1,136 @@
+.as-sveltemark-editor,
+.as-sveltemark-editor .editor-container {
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+}
+
+.as-sveltemark-editor .editor-container {
+	display: flex;
+	flex-direction: column;
+}
+
+.as-sveltemark-editor .cm-editor {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	font-family: var(--font-sans);
+	background: var(--affine-background-primary-color);
+	color: var(--affine-text-primary-color);
+}
+
+.as-sveltemark-editor .cm-editor.cm-focused {
+	outline: none;
+}
+
+.as-sveltemark-editor .cm-scroller,
+.as-sveltemark-editor .cm-content,
+.as-sveltemark-editor .cm-tooltip,
+.as-sveltemark-editor .cm-tooltip-autocomplete,
+.as-sveltemark-editor .cm-panels,
+.as-sveltemark-editor .cm-search {
+	font-family: var(--font-sans);
+}
+
+.as-sveltemark-editor .cm-scroller {
+	scrollbar-width: thin;
+	scrollbar-color: var(--outline) transparent;
+}
+
+.as-sveltemark-editor .cm-scroller::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+.as-sveltemark-editor .cm-scroller::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.as-sveltemark-editor .cm-scroller::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--on-surface-variant) 38%, transparent);
+	background-clip: padding-box;
+}
+
+.as-sveltemark-editor .cm-scroller::-webkit-scrollbar-thumb:hover {
+	background: color-mix(in oklab, var(--on-surface-variant) 58%, transparent);
+	background-clip: padding-box;
+}
+
+.as-sveltemark-editor .editor-context-menu,
+.as-sveltemark-editor .editor-context-submenu {
+	background: var(--surface-container-low) !important;
+	border-color: var(--outline-variant) !important;
+	color: var(--on-surface) !important;
+	box-shadow: var(--m3e-elevation-3, 0 8px 24px rgb(0 0 0 / 18%)) !important;
+	font-family: var(--font-sans) !important;
+}
+
+.as-sveltemark-editor .context-item,
+.as-sveltemark-editor .category-btn {
+	color: var(--on-surface) !important;
+	font-family: var(--font-sans) !important;
+}
+
+.as-sveltemark-editor .context-item:hover,
+.as-sveltemark-editor .category-btn:hover,
+.as-sveltemark-editor .category-wrapper:hover > .category-btn {
+	background: var(--surface-container-high) !important;
+	color: var(--on-surface) !important;
+}
+
+.as-sveltemark-editor .item-shortcut,
+.as-sveltemark-editor .category-label,
+.as-sveltemark-editor .arrow {
+	color: var(--on-surface-variant) !important;
+}
+
+.as-sveltemark-editor .context-separator {
+	background: var(--outline-variant) !important;
+}
+
+.as-sveltemark-editor .help-overlay {
+	background: color-mix(in oklab, var(--on-surface) 28%, transparent) !important;
+	font-family: var(--font-sans) !important;
+}
+
+.as-sveltemark-editor .help-content {
+	background: var(--surface-container-low) !important;
+	border-color: var(--outline-variant) !important;
+	color: var(--on-surface) !important;
+	box-shadow: var(--m3e-elevation-3, 0 8px 24px rgb(0 0 0 / 18%)) !important;
+}
+
+.as-sveltemark-editor .help-header,
+.as-sveltemark-editor .help-footer {
+	background: var(--surface-container) !important;
+	border-color: var(--outline-variant) !important;
+	color: var(--on-surface) !important;
+}
+
+.as-sveltemark-editor .help-header-icon,
+.as-sveltemark-editor .help-section-icon,
+.as-sveltemark-editor .help-footer-icon,
+.as-sveltemark-editor .help-desc,
+.as-sveltemark-editor .help-footer-content {
+	color: var(--on-surface-variant) !important;
+}
+
+.as-sveltemark-editor .help-close,
+.as-sveltemark-editor .help-key {
+	background: var(--surface-container-high) !important;
+	color: var(--on-surface) !important;
+	border-color: var(--outline-variant) !important;
+	font-family: var(--m3e-font-mono-family) !important;
+}
+
+.as-sveltemark-editor .help-section {
+	border-color: var(--outline-variant) !important;
+}
+
+.as-sveltemark-editor .cm-search label,
+.as-sveltemark-editor .cm-search .cm-search-stats {
+	color: var(--on-surface) !important;
+}

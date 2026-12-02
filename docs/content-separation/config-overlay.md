@@ -1,6 +1,6 @@
 # 内容分离：配置覆盖机制与合并规则
 
-> 本文约定内容仓 `config/` 目录下 YAML 配置文件的覆盖语法、合并规则、配置领域映射表以及 TypeScript 类型安全校验机制。  
+> 本文约定内容仓 `config/` 目录下 YAML 配置文件的覆盖语法、合并规则、配置领域映射表以及 TypeScript 类型安全校验机制。
 > 顶层总纲见 [内容分离总览](README.md)；主题原生配置定义与逐项注释见 `src/config/README.md`。
 
 ---
@@ -104,22 +104,19 @@ customSections:
 
 ## 智能配置纠错与类型安全检查
 
-在日常编辑 YAML 配置文件时，难免会遇到字段拼错、类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Shirone 提供了严格的**自动拼写与语法体检机制**。
+在日常编辑 YAML 配置文件时，难免会遇到类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Shirone 对**已知字段**提供严格的自动类型体检；同时保留当前版本尚未建模的字段，避免内容仓升级后必须等待 CMS/主题同步发版。
 
-### 1. 拼写错误与智能提示
+### 1. 已知字段类型检查与上游字段兼容
 
-当配置项存在拼写错误、非法类型或超出可选范围的值时，同步命令会立即拦截并给出明确的修改建议：
+当已知配置项存在非法类型或超出可选范围的值时，同步命令会立即拦截并给出明确提示：
 
 ```text
 [content] Content repository configuration failed type checking:
-  config/profile.yaml's bioo: Object literal may only specify known properties,
-    but 'bioo' does not exist in type '{ avatar?: ...; name?: ...; bio?: ... }'.
-    Did you mean to write 'bio'?
   config/post-list.yaml's layout.mode: Type '"gird"' is not assignable to type 'PostListMode'.
   (Full context in generated src/user/user-config.ts)
 ```
 
-系统会精准定位到是哪个文件、哪个字段写错了，并贴心提供 `Did you mean ...?` 的纠错建议。
+系统会精准定位到文件、字段和 YAML 行号。上游新增的顶级、嵌套和数组元素字段会被视为兼容数据并保留；它们不会因为当前 Studio 表单尚未提供控件而阻断同步。
 
 ### 2. 常见手滑与格式防呆
 
@@ -129,6 +126,8 @@ customSections:
 - **配置文件名拼写错误**：例如误将文件名保存为 `config/sidbar.yaml`，系统会提示 `Did you mean sidebar.yaml?` 并列出所有合法的配置文件名；
 - **文件名冲突**：同一个配置领域同时存在了 `.yaml` 与 `.yml` 两份文件；
 - **循环引用**：YAML 语法锚点造成的递归死循环。
+
+字段名拼写不再作为硬错误，因为无法在“允许未来字段”和“拒绝所有拼错字段”之间同时做到。需要额外检查时，请以主题类型的 JSON Schema、编辑器提示和 Studio 的已知字段表单为准。
 
 ---
 
@@ -140,7 +139,7 @@ customSections:
 
 在 `config/nav-bar.yaml` 中，每个导航链接支持以下三种写法：
 
-- **写法一：直接引用内置预设（最常用）**  
+- **写法一：直接引用内置预设（最常用）**
   只需声明 `preset: 预设名`，系统会自动绑定对应的标准路由、多语言名称和官方图标：
 
   ```yaml
@@ -149,7 +148,7 @@ customSections:
   - preset: Moments    # 动态说说
   ```
 
-- **写法二：基于预设进行局部属性覆盖**  
+- **写法二：基于预设进行局部属性覆盖**
   在保留预设多语言与图标的同时，覆盖特定属性（例如修改 GitHub 开源仓库地址）：
 
   ```yaml
@@ -157,7 +156,7 @@ customSections:
     url: https://github.com/your-username/your-repo
   ```
 
-- **写法三：完全自定义独立菜单项与二级下拉菜单**  
+- **写法三：完全自定义独立菜单项与二级下拉菜单**
   自由定义名称、路径与图标（支持 Material Symbols 或 Iconify 图标库），并可通过 `children` 创建二级子菜单（子菜单递归支持以上所有写法）：
 
   ```yaml
@@ -217,11 +216,15 @@ customSections:
 
 ### 注意事项与保障机制
 
-1. **请勿手动修改该文件**  
+1. **请勿手动修改该文件**
    所有配置项均应在外部内容仓的 YAML 文件中维护。手动编辑该文件会在下一次执行 `content:sync` 时被自动生成的最新内容直接覆盖；
-2. **全自动图标扫描与打包**  
+2. **全自动图标扫描与打包**
    你在 YAML 配置中声明的所有图标（如社交链接、自定义导航项图标），构建系统会自动扫描此文件并完成离线图标的打包与内嵌，无需手动注册图标组件；
-3. **中文字体子集抽取保障**  
+3. **中文字体子集抽取保障**
    你在配置文件中填写的各类中文文本（站点标题、副标题、全站公告、个人简介等），中文字体子集抽取工具会自动提取其中的汉字字形，确保打包出的轻量中文字体完整不缺字；
-4. **单仓模式零污染**  
+4. **单仓模式零污染**
    在默认的单仓模式下，该文件保持为空覆盖且与仓库追踪状态完全一致，日常开发或构建不会在 Git 工作区产生任何未提交的脏文件。
+5. **测试隔离**
+   `syncUserConfig()` 的生成文件、tsconfig、校验摘要和页脚目标都支持路径注入。
+   `tests/content/content-config.test.mjs` 全部写入临时目录并执行真实 `tsc`，不会占用或污染仓库中的
+   `src/user/user-config.ts`，因此可以和开发服务器并行运行。

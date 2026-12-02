@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -364,4 +374,14 @@ export const ja: Translation = {
 	[Key.lightDarkMode]: "ライト/ダークモード",
 	[Key.resetToDefault]: "既定に戻す",
 	[Key.goToAboutPage]: "About ページへ",
+	...affineShellCopy.ja,
+	...affineContentCopy.ja,
+	...affineEditorCopy.ja,
+	...affineSettingsCopy.ja,
+	...affineAiCopy.ja,
+	...affineEditorAiCopy.ja,
+	...affineSyntaxCopy.ja,
+	...affineFileHistoryCopy.ja,
+	...affinePublishCopy.ja,
+	...affineDataCopy.ja,
 };

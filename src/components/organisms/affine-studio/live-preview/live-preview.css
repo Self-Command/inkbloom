@@ -1,0 +1,141 @@
+/*
+ * Atomic Editor live-preview styles are provided by its MIT package.
+ * Only ShiRone theme mappings and block widgets live here.
+ */
+.as-write .cm-editor {
+	--atomic-editor-measure: 100%;
+	--atomic-editor-font: var(--font-sans);
+	--atomic-editor-font-mono: var(--m3e-font-mono-family, ui-monospace, monospace);
+	--atomic-editor-body-size: 16px;
+	--atomic-editor-body-leading: 1.75;
+	--atomic-editor-fg: var(--on-surface);
+	--atomic-editor-fg-muted: var(--on-surface-variant);
+	--atomic-editor-fg-faint: var(--outline);
+	--atomic-editor-bg: var(--surface);
+	--atomic-editor-bg-panel: var(--surface-container-high);
+	--atomic-editor-bg-surface: var(--surface-container-high);
+	--atomic-editor-border: var(--outline-variant);
+	--atomic-editor-link: var(--primary);
+	--atomic-editor-link-hover: var(--primary);
+	--atomic-editor-accent: var(--primary);
+	--atomic-editor-accent-soft: var(--primary-container);
+	--atomic-editor-accent-bright: var(--primary);
+	--atomic-editor-code-bg: var(--surface-container-low);
+	--atomic-editor-code-rail: var(--outline-variant);
+	--atomic-editor-selection-bg: var(--primary-container);
+	--atomic-editor-search-bg: var(--primary-container);
+	--atomic-editor-search-bg-active: var(--primary);
+	--atomic-editor-initial-reveal-bg: var(--primary-container);
+	--atomic-editor-initial-reveal-bg-strong: var(--primary);
+	--atomic-editor-radius: var(--shape-corner-m);
+	--atomic-editor-hl-keyword: var(--primary);
+	--atomic-editor-hl-string: var(--tertiary);
+	--atomic-editor-hl-number: var(--secondary);
+	--atomic-editor-hl-comment: var(--on-surface-variant);
+	--atomic-editor-hl-type: var(--primary);
+	--atomic-editor-hl-function: var(--primary);
+	--atomic-editor-hl-property: var(--primary);
+	--atomic-editor-hl-regexp: var(--error);
+	--atomic-editor-hl-escape: var(--tertiary);
+	--atomic-editor-hl-tag: var(--error);
+	--atomic-editor-hl-variable: var(--on-surface);
+	--atomic-editor-hl-operator: var(--on-surface-variant);
+	--atomic-editor-hl-invalid: var(--error);
+}
+
+.as-write .cm-editor .cm-content {
+	min-width: 0;
+}
+
+.as-write .cm-editor .cm-line {
+	overflow-wrap: anywhere;
+}
+
+.as-write .cm-editor .cm-cursor,
+.as-write .cm-editor .cm-dropCursor {
+	border-left-color: var(--primary);
+	border-left-width: 2px;
+}
+
+.as-write .cm-editor .cm-selectionBackground,
+.as-write .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+	background: var(--primary-container);
+}
+
+.as-write[data-editor-mode="live"] .cm-gutters,
+.as-write[data-editor-mode="reading"] .cm-gutters {
+	display: none;
+}
+
+.as-write[data-editor-mode="live"] .cm-activeLine,
+.as-write[data-editor-mode="reading"] .cm-activeLine {
+	background: transparent;
+}
+
+.as-write[data-editor-mode="live"] .cm-content {
+	padding-inline: 28px;
+}
+
+.as-write[data-editor-mode="reading"] .cm-content {
+	padding-inline: 36px;
+}
+
+.as-live-shi-rone-block {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	overflow: visible;
+	cursor: default;
+}
+
+.as-live-shi-rone-block:focus-visible {
+	outline: 1px solid color-mix(in srgb, var(--primary) 70%, transparent);
+	outline-offset: 3px;
+}
+
+.as-live-shi-rone-state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 72px;
+	padding: 16px;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+}
+
+.as-live-shi-rone-frame {
+	display: block;
+	width: 100%;
+	height: 72px;
+	min-height: 72px;
+	border: 0;
+	background: transparent;
+}
+
+.as-live-shi-rone-block[data-kind="inline"] {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	overflow: visible;
+}
+
+.as-live-shi-rone-block[data-kind="inline"] .as-live-shi-rone-frame {
+	height: 24px;
+	min-height: 0;
+	background: transparent;
+}
+
+.as-live-shi-rone-block[data-kind="inline"] .as-live-shi-rone-state {
+	min-height: 32px;
+	padding: 0 4px;
+	justify-content: flex-start;
+}
+
+.as-write[data-editor-mode="live"] .cm-atomic-task-done {
+	opacity: 0.72;
+}

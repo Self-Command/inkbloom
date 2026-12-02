@@ -1,0 +1,180 @@
+.as-librechat-page {
+	display: block;
+	padding: 0;
+}
+
+.as-librechat-host,
+.as-librechat-panel {
+	position: relative;
+	display: flex;
+	flex: 1;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--surface);
+	color: var(--on-surface);
+	font-family: var(--font-sans);
+}
+
+.as-librechat-host > iframe,
+.as-librechat-panel > iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	border: 0;
+	background: var(--surface);
+}
+
+.as-librechat-status {
+	position: absolute;
+	z-index: 4;
+	top: 12px;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: calc(100% - 24px);
+	padding: 7px 8px 7px 14px;
+	border: 1px solid var(--outline-variant);
+	border-radius: 999px;
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	box-shadow: var(--m3e-elevation-2);
+	font: var(--m3e-type-body-small);
+	transform: translateX(-50%);
+}
+
+.as-librechat-status button {
+	min-height: 28px;
+	padding: 4px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--primary);
+	color: var(--on-primary);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+}
+
+.as-librechat-service-state {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 16px;
+	width: min(680px, calc(100% - 40px));
+	height: max-content;
+	max-height: calc(100% - 40px);
+	margin: auto;
+	padding: 22px;
+	overflow: auto;
+	border: 1px solid var(--outline-variant);
+	border-radius: 20px;
+	background: var(--surface-container);
+	color: var(--on-surface);
+	box-shadow: var(--m3e-elevation-2);
+	font: var(--m3e-type-body-medium);
+}
+
+.as-librechat-service-icon {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	background: var(--primary-container);
+	color: var(--on-primary-container);
+}
+
+.as-librechat-service-copy {
+	display: grid;
+	gap: 7px;
+	min-width: 0;
+}
+
+.as-librechat-service-copy h1,
+.as-librechat-service-copy h2 {
+	margin: 0;
+	color: var(--on-surface);
+	font: var(--m3e-type-title-medium);
+	overflow-wrap: anywhere;
+}
+
+.as-librechat-service-copy h2 {
+	font: var(--m3e-type-title-small);
+}
+
+.as-librechat-service-copy p,
+.as-librechat-service-copy small {
+	margin: 0;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-body-small);
+	overflow-wrap: anywhere;
+}
+
+.as-librechat-service-command {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.as-librechat-service-command span {
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-medium);
+}
+
+.as-librechat-service-command code {
+	min-width: 0;
+	padding: 2px 7px;
+	border: 1px solid var(--outline-variant);
+	border-radius: 7px;
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	font-family: var(--m3e-font-mono-family, ui-monospace, monospace);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.as-librechat-service-state--compact {
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px;
+	width: calc(100% - 24px);
+	padding: 16px;
+	border-radius: 16px;
+}
+
+.as-librechat-service-state--compact .as-librechat-service-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+}
+
+.as-librechat-service-state--compact > button {
+	grid-column: 2;
+	justify-self: start;
+}
+
+@media (max-width: 720px) {
+	.as-librechat-status {
+		top: 8px;
+		white-space: normal;
+	}
+
+	.as-librechat-service-state {
+		grid-template-columns: auto minmax(0, 1fr);
+		width: calc(100% - 24px);
+		padding: 16px;
+	}
+
+	.as-librechat-service-state > button {
+		grid-column: 2;
+		justify-self: start;
+	}
+}

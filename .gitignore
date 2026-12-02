@@ -29,7 +29,9 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+!.env.ci
 
 # macOS-specific files
 .DS_Store
@@ -63,6 +65,12 @@ public/assets/moments/thumbnails/*
 .zcode/
 .codex-*.log
 research/
+tools/references/
+tools/librechat/
+tools/editor-ai-donor/
+tools/toolbar-candidates/
+.tmp/
+.astro.pre-sveltemark/
 
 # playwright
 .playwright-cli/
@@ -71,9 +79,16 @@ playwright-report/
 tests/site/visual.spec.ts-snapshots/
 
 # Lighthouse local reports
+artifacts/*
+!artifacts/lighthouse/
 artifacts/lighthouse/*
 !artifacts/lighthouse/.gitkeep
 .lighthouseci/
 
 # generated AI skills plugin packages
 artifacts/shirone-ai-*
+.studio-trash/
+.studio-ai/
+tools/librechat/.data/
+tools/librechat/uploads/
+tools/librechat/librechat.yaml

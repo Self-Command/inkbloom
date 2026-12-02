@@ -89,7 +89,10 @@ function fileDate(filePath: string): string {
 	}
 }
 
-function resolveLocalPhotoFiles(albumDir: string): string[] {
+function resolveLocalPhotoFiles(
+	albumDir: string,
+	coverFileName: string,
+): string[] {
 	const files = fs
 		.readdirSync(albumDir, { withFileTypes: true })
 		.filter(
@@ -98,7 +101,7 @@ function resolveLocalPhotoFiles(albumDir: string): string[] {
 				IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase()),
 		)
 		.map((entry) => entry.name)
-		.filter((name) => !/^cover\.(?:webp|jpg)$/i.test(name));
+		.filter((name) => name !== coverFileName);
 	const names = new Set(files);
 	return files
 		.filter((name) => {
@@ -110,19 +113,57 @@ function resolveLocalPhotoFiles(albumDir: string): string[] {
 		.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
-function localPhotos(albumId: string, albumDir: string): AlbumPhoto[] {
-	return resolveLocalPhotoFiles(albumDir).map((fileName, index) => {
+function localPhotos(
+	albumId: string,
+	albumDir: string,
+	coverFileName: string,
+	raw: RawAlbum,
+): AlbumPhoto[] {
+	const files = resolveLocalPhotoFiles(albumDir, coverFileName);
+	const configuredOrder = stringArray(raw.photoOrder);
+	const ordered = [
+		...new Set(configuredOrder.filter((name) => files.includes(name))),
+		...files.filter((name) => !configuredOrder.includes(name)),
+	];
+	const rawMetadata =
+		raw.photoMetadata && typeof raw.photoMetadata === "object"
+			? (raw.photoMetadata as RawPhoto)
+			: {};
+	return ordered.map((fileName, index) => {
 		const parsed = parseFileName(fileName);
+		const meta =
+			rawMetadata[fileName] && typeof rawMetadata[fileName] === "object"
+				? (rawMetadata[fileName] as RawPhoto)
+				: {};
+		const title = stringValue(meta.title, parsed.title);
+		const alt = stringValue(meta.alt, title);
+		const customTags = stringArray(meta.tags);
 		const relative = `${albumId}/${fileName}`;
 		return {
 			id: `${albumId}-photo-${index + 1}`,
 			src: toPublicPath(relative),
-			alt: parsed.title,
-			title: parsed.title,
-			tags: parsed.tags,
+			alt,
+			title,
+			tags: customTags.length ? customTags : parsed.tags,
 			date: fileDate(path.join(albumDir, fileName)),
 		};
 	});
+}
+
+function localCoverName(albumDir: string, raw: RawAlbum): string {
+	const configured = path.basename(stringValue(raw.cover));
+	if (
+		configured &&
+		configured !== "." &&
+		configured !== ".." &&
+		IMAGE_EXTENSIONS.has(path.extname(configured).toLowerCase()) &&
+		fs.existsSync(path.join(albumDir, configured))
+	)
+		return configured;
+	for (const fallback of ["cover.webp", "cover.jpg"]) {
+		if (fs.existsSync(path.join(albumDir, fallback))) return fallback;
+	}
+	return "";
 }
 
 function externalPhotos(albumId: string, rawPhotos: unknown): AlbumPhoto[] {
@@ -169,20 +210,19 @@ function scanAlbumDirectory(entry: fs.Dirent): AlbumGroup | null {
 		return null;
 	}
 	const external = raw.mode === "external";
+	const coverName = localCoverName(albumDir, raw);
 	const cover = external
 		? stringValue(raw.cover)
-		: fs.existsSync(path.join(albumDir, "cover.webp"))
-			? toPublicPath(`${id}/cover.webp`)
-			: fs.existsSync(path.join(albumDir, "cover.jpg"))
-				? toPublicPath(`${id}/cover.jpg`)
-				: "";
+		: coverName
+			? toPublicPath(`${id}/${coverName}`)
+			: "";
 	if (!cover) {
 		console.warn(`[albums] Skipping ${id}: cover is missing`);
 		return null;
 	}
 	const photos = external
 		? externalPhotos(id, raw.photos)
-		: localPhotos(id, albumDir);
+		: localPhotos(id, albumDir, coverName, raw);
 	return {
 		id,
 		title: stringValue(raw.title, id),

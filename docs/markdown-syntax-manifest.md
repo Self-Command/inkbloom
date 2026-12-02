@@ -53,6 +53,7 @@ $manifest.syntaxes | Where-Object id -eq "file-tree" | ConvertTo-Json -Depth 10
 | `name` | 便于检索的展示名称，不是组件内用户文案 |
 | `status` | `stable`、`legacy` 或 `deprecated` |
 | `category` | 语法入口类型，例如 container、fence、text directive 或 fence metadata |
+| `studioSection` | 可选。仅当解析类别不能在写作台中表达正确信息架构时，指定 `inline`、`containers`、`code`、`media`、`files`、`html`、`mdx` 或 `metadata`；新增语法不填时按 `category` 自动归类，无需修改 Studio 组件 |
 | `source` | `shirone` 或 `integration` |
 | `summary` | 一句话说明作者输入和结果 |
 | `forms` | 每种受支持输入的 `kind`、`pattern` 和可直接理解的 `example` |
@@ -77,6 +78,22 @@ $manifest.syntaxes | Where-Object id -eq "file-tree" | ConvertTo-Json -Depth 10
 5. 在功能已经可用后添加 manifest 条目，并按 `id` 排序；
 6. 运行 `pnpm.cmd check:markdown-manifest` 和完整的 `pnpm.cmd check:manifest`；
 7. 按 `docs/markdown-extensions.md` 完成缓存刷新、Playwright、a11y、Astro check 与构建验证。
+
+写作台的语法目录、斜杠命令、语法手册和 AI 作者索引都从 manifest 派生。
+新增 family 或 form 会自动进入目录；工具栏数量和命令面板不维护固定计数。
+解析类别到写作台分组的映射为：
+
+| `category` | 默认 Studio 分组 |
+| --- | --- |
+| `container` | 容器与导航 |
+| `leaf-directive` | 图片、音频与视频 |
+| `fence` / `fence-meta` | 代码与图表 |
+| `text-directive` / `inline-extension` | 行内增强与公式 |
+
+若某个跨类别语法需要不同分组，只在上游 manifest 声明
+`studioSection`，不要在 `syntax-catalog.ts`、工具栏或测试里增加 family ID
+白名单。新增条目即使暂时没有人工中文标题，也会获得安全的中文名称和说明
+兜底；人工中文覆盖应作为后续质量增强，而不是升级阻断项。
 
 不得为了迁移计划或目录整齐预建 manifest 条目。计划中的 Details、Steps、Code Group 等只有生产实现与文档落地后才能进入正式清单。
 

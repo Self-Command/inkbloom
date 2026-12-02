@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -367,4 +377,14 @@ export const es: Translation = {
 	[Key.lightDarkMode]: "Modo claro/oscuro",
 	[Key.resetToDefault]: "Restablecer valores predeterminados",
 	[Key.goToAboutPage]: "Ir a la página Acerca de",
+	...affineShellCopy.es,
+	...affineContentCopy.es,
+	...affineEditorCopy.es,
+	...affineSettingsCopy.es,
+	...affineAiCopy.es,
+	...affineEditorAiCopy.es,
+	...affineSyntaxCopy.es,
+	...affineFileHistoryCopy.es,
+	...affinePublishCopy.es,
+	...affineDataCopy.es,
 };

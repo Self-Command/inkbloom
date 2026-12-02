@@ -41,6 +41,18 @@ import {
 	type OverrideRegistryRef,
 } from "./resolve/registry.ts";
 import { collectRoutes, filterRoutes } from "./routes.ts";
+import { registerStudioAi } from "./studio-ai.ts";
+import { registerStudioAiGateway } from "./studio-ai-proxy.ts";
+import { registerStudioAiSession } from "./studio-ai-session.ts";
+import { registerStudioAiStatus } from "./studio-ai-status.ts";
+import { registerStudioContentOps } from "./studio-content-ops.ts";
+import { registerStudioData } from "./studio-data.ts";
+import { registerStudioGit } from "./studio-git.ts";
+import { studioMdxPreviewPlugin } from "./studio-mdx.ts";
+import { registerStudioMedia } from "./studio-media.ts";
+import { registerStudioPreview } from "./studio-preview.ts";
+import { registerStudioPublish } from "./studio-publish.ts";
+import { registerStudioSiteConfig } from "./studio-site-config.ts";
 import type { ResolvedShironesPaths, ShironesOptions } from "./types.ts";
 import {
 	reportPeerViolations,
@@ -49,6 +61,7 @@ import {
 import { shironesFallbackResolver } from "./vite/fallback-resolver.ts";
 import { shironesIconRegeneration } from "./vite/icon/regeneration.ts";
 import { shironesOverlay } from "./vite/overlay.ts";
+import { shironesStudioAuthoringReloadGuard } from "./vite/studio-authoring-reload-guard.ts";
 import { shironesSsrNodeShims } from "./vite/ssr-node-shims.ts";
 import { shironesThumbnailsRegeneration } from "./vite/thumbnails/regeneration.ts";
 
@@ -420,7 +433,13 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 							// Layout.astro resolves the default color scheme at build
 							// time; this package ships extensionless ESM imports that
 							// Node cannot load when externalized, so Vite bundles it.
-							noExternal: ["@material/material-color-utilities"],
+							noExternal: [
+								"@material/material-color-utilities",
+								"@atomic-editor/editor",
+							],
+						},
+						ssr: {
+							noExternal: ["@atomic-editor/editor"],
 						},
 						// `as never`: DeepPartial<AstroConfig> maps arrays into a
 						// partial element type, which no precisely typed PluginOption[]
@@ -446,8 +465,13 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 								...plugins.iconSources,
 							]),
 							shironesThumbnailsRegeneration(paths),
+							shironesStudioAuthoringReloadGuard(),
 							shironesSsrNodeShims(),
 							createMusicSidebarPlugin(paths, musicEnabled),
+							...(command === "dev" ? [studioMdxPreviewPlugin()] : []),
+							(
+								await import("@vanilla-extract/vite-plugin")
+							).vanillaExtractPlugin(),
 							(await import("@tailwindcss/vite")).default(),
 						] as never,
 						optimizeDeps: {
@@ -455,7 +479,12 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 							// resolve. Under pnpm's strict layout these are nested
 							// inside the package, and listing an unresolvable id makes
 							// Vite log a warning for every one of them on every build.
-							include: prebundleCandidates(paths, prebundleSpecifiers),
+							// The published package uses extensionless relative ESM
+							// imports that Vite must prebundle in development.
+							include: [
+								"@atomic-editor/editor",
+								...prebundleCandidates(paths, prebundleSpecifiers),
+							],
 							// Package mode only — see `prebundleExclude`.
 							exclude: prebundleExclude(paths),
 						},
@@ -510,6 +539,19 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 			},
 
 			"astro:server:setup": ({ server }) => {
+				if (server.config.command === "serve") {
+					registerStudioAiGateway(server);
+				}
+				registerStudioPreview(server, paths.packageSrc);
+				registerStudioAiStatus(server);
+				registerStudioAiSession(server, paths.projectRoot);
+				registerStudioAi(server, paths.projectRoot);
+				registerStudioContentOps(server, paths.projectRoot);
+				registerStudioData(server, paths.projectRoot);
+				registerStudioSiteConfig(server, paths.projectRoot);
+				registerStudioGit(server, paths.projectRoot);
+				registerStudioPublish(server, paths.projectRoot);
+				registerStudioMedia(server, paths.projectRoot);
 				// Editing a config file must invalidate the Node-side bundle
 				// cache in every mode.
 				server.watcher.on("all", (_event, file) => {
@@ -745,6 +787,7 @@ async function createBundledIntegrations(
 			filter: (page: string) => sitemapFilter(page),
 		}),
 		mdx(mdxOptions),
+		(await import("@astrojs/react")).default(),
 	];
 }
 

@@ -87,6 +87,7 @@ function isActive(link: (typeof links)[number]): boolean {
 			})}
 		</nav>
 		<div class="flex-1"></div>
+		{import.meta.env.DEV && <div data-no-swup><IconButton href={url('/studio/')} label={i18n(I18nKey.asTitle)}><Icon icon="material-symbols:edit-square-outline-rounded" class="text-[1.25rem]" /></IconButton></div>}
 		<Search client:only="svelte"></Search>
 		{!siteConfig.themeColor.fixed && (
 			<IconButton id="display-settings-switch" label={i18n(I18nKey.displaySettings)} class="shrink-0">

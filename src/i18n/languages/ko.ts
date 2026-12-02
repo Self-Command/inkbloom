@@ -1,3 +1,13 @@
+import { affineFileHistoryCopy } from "../affine-file-history";
+import { affineSyntaxCopy } from "../affine-syntax";
+import { affineEditorAiCopy } from "../affine-editor-ai";
+import { affineAiCopy } from "../affine-ai";
+import { affineShellCopy } from "../affine-shell";
+import { affineContentCopy } from "../affine-content";
+import { affineEditorCopy } from "../affine-editor";
+import { affineSettingsCopy } from "../affine-settings";
+import { affinePublishCopy } from "../affine-publish";
+import { affineDataCopy } from "../affine-data";
 import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
@@ -364,4 +374,14 @@ export const ko: Translation = {
 	[Key.lightDarkMode]: "라이트/다크 모드",
 	[Key.resetToDefault]: "기본값으로 재설정",
 	[Key.goToAboutPage]: "소개 페이지로 이동",
+	...affineShellCopy.ko,
+	...affineContentCopy.ko,
+	...affineEditorCopy.ko,
+	...affineSettingsCopy.ko,
+	...affineAiCopy.ko,
+	...affineEditorAiCopy.ko,
+	...affineSyntaxCopy.ko,
+	...affineFileHistoryCopy.ko,
+	...affinePublishCopy.ko,
+	...affineDataCopy.ko,
 };

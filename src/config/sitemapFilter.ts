@@ -34,6 +34,12 @@ export function getDisabledPages(): string[] {
  * 排除被关闭页面（例如 /skills/, /skills/index.html 等）以及 404 跳转存根。
  */
 export function isSitemapPageAllowed(pageUrl: string): boolean {
+	if (
+		/\/studio(?:\/|$)/.test(
+			new URL(pageUrl, "https://shirone.invalid").pathname,
+		)
+	)
+		return false;
 	const disabled = getDisabledPages();
 	for (const p of disabled) {
 		if (

@@ -1,0 +1,250 @@
+{
+  "coverage": {
+    "fingerprint": "b1c2f6cb883e447b",
+    "familyCount": 23,
+    "formCount": 34,
+    "authoringExamples": 183,
+    "authoringDigest": "a0e5e33771343025",
+    "indexCharacters": 3102
+  },
+  "results": [
+    {
+      "family": "abbreviation",
+      "form": 0,
+      "ok": true,
+      "ms": 2488,
+      "output": "*[SSR]: Server-Side Rendering\n\nSSR 输出可直接阅读。"
+    },
+    {
+      "family": "acfun",
+      "form": 0,
+      "ok": true,
+      "ms": 10894,
+      "output": "::acfun{acid=\"ac123456\" title=\"测试视频\"}"
+    },
+    {
+      "family": "admonition",
+      "form": 0,
+      "ok": true,
+      "ms": 4327,
+      "output": ":::tip[提示]\n正文\n:::"
+    },
+    {
+      "family": "admonition",
+      "form": 1,
+      "ok": true,
+      "ms": 3762,
+      "output": "::: warning 请注意\n正文\n:::"
+    },
+    {
+      "family": "admonition",
+      "form": 2,
+      "ok": true,
+      "ms": 3482,
+      "output": "> [!TIP]\n> 选择 ShiRone 语法时，请使用本索引中已登记的确切指令名、属性与分隔符；若所需效果没有对应的受支持形式，请改用普通 Markdown，不要自行发明指令。"
+    },
+    {
+      "family": "artplayer",
+      "form": 0,
+      "ok": true,
+      "ms": 3030,
+      "output": "::artplayer{src=\"https://example.com/demo.mp4\" title=\"演示\"}"
+    },
+    {
+      "family": "audio-reader",
+      "form": 0,
+      "ok": true,
+      "ms": 4169,
+      "output": ":audio-reader[朗读]{src=\"/assets/audio/Baka.wav\"}"
+    },
+    {
+      "family": "bilibili",
+      "form": 0,
+      "ok": true,
+      "ms": 3934,
+      "output": "::bilibili{bvid=\"BV1xx411c7mD\" title=\"示例\" p=1}"
+    },
+    {
+      "family": "code-tree",
+      "form": 0,
+      "ok": true,
+      "ms": 5298,
+      "output": ":::code-tree{title=\"源码\" entry=\"src/index.ts\"}\n```ts title=\"src/index.ts\"\nexport function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n\nconsole.log(greet(\"Shirone\"));\n```\n:::\n\n```ts title=\"src/utils.ts\"\nexport const ready = true;\n```"
+    },
+    {
+      "family": "code-tree",
+      "form": 1,
+      "ok": true,
+      "ms": 5090,
+      "output": "@[code-tree title=\"站点配置\" entry=\"siteConfig.ts\"](/src/config)"
+    },
+    {
+      "family": "collapse-panels",
+      "form": 0,
+      "ok": true,
+      "ms": 6473,
+      "output": "::: collapse\n- :+ 可展开面板\n\n  这里是面板正文。\n:::"
+    },
+    {
+      "family": "collapse-panels",
+      "form": 1,
+      "ok": true,
+      "ms": 3844,
+      "output": ":::collapse{accordion=true expand=true}\n- 面板一\n\n  第一个面板内容。\n\n- 面板二\n\n  第二个面板内容。\n:::"
+    },
+    {
+      "family": "content-annotation",
+      "form": 0,
+      "ok": true,
+      "ms": 2563,
+      "output": "使用精确的 ShiRone 语法 [+说明]。\n\n[+说明]: 按需求选用对应语法，并保留其原始属性与形式。"
+    },
+    {
+      "family": "content-annotation",
+      "form": 1,
+      "ok": true,
+      "ms": 3511,
+      "output": "[+补充]: 在这里写入需要按需展开的补充说明内容。"
+    },
+    {
+      "family": "expressive-code",
+      "form": 0,
+      "ok": true,
+      "ms": 2566,
+      "output": "```js title=\"app.js\" showLineNumbers\nconst app = true;\nconsole.log(app);\n```"
+    },
+    {
+      "family": "fields",
+      "form": 0,
+      "ok": true,
+      "ms": 3100,
+      "output": ":::: field-group\n\n::: field title\n@type string\n@required\n@default Shirone\n\n站点标题。\n:::\n\n::: field repo\n@type string\n@optional\n\n仓库标识，格式为 owner/repo。\n:::\n\n::::"
+    },
+    {
+      "family": "file-tree",
+      "form": 0,
+      "ok": true,
+      "ms": 2505,
+      "output": ":::file-tree{title=\"项目结构\"}\n- src/\n  - index.ts\n:::"
+    },
+    {
+      "family": "file-tree",
+      "form": 1,
+      "ok": true,
+      "ms": 2030,
+      "output": "```file-tree title=\"项目结构\"\nsrc\n└── index.ts\n```"
+    },
+    {
+      "family": "github-card",
+      "form": 0,
+      "ok": true,
+      "ms": 1891,
+      "output": "::github{repo=\"owner/repo\"}"
+    },
+    {
+      "family": "image-grid",
+      "form": 0,
+      "ok": true,
+      "ms": 2031,
+      "output": ":::grid{columns=\"2\"}\n![图片一](https://picsum.photos/seed/one/800/500)\n![图片二](https://picsum.photos/seed/two/800/500)\n:::"
+    },
+    {
+      "family": "image-presentation",
+      "form": 0,
+      "ok": true,
+      "ms": 1829,
+      "output": "![示例图片 w-50%](https://picsum.photos/seed/presentation/800/500 \"示例图片\")"
+    },
+    {
+      "family": "include",
+      "form": 0,
+      "ok": true,
+      "ms": 2379,
+      "output": "<!-- @include: src/content/posts/guide/index.md -->"
+    },
+    {
+      "family": "include",
+      "form": 1,
+      "ok": true,
+      "ms": 2330,
+      "output": "<!-- @include: src/content/posts/guide/index.md{1-3} -->"
+    },
+    {
+      "family": "include",
+      "form": 2,
+      "ok": true,
+      "ms": 2865,
+      "output": "<!-- @include: src/content/posts/guide/index.md#demo -->"
+    },
+    {
+      "family": "marker",
+      "form": 0,
+      "ok": true,
+      "ms": 2791,
+      "output": "==重点内容=="
+    },
+    {
+      "family": "marker",
+      "form": 1,
+      "ok": true,
+      "ms": 1938,
+      "output": "使用 ==主题主色强调=={.primary} 标记核心结论。"
+    },
+    {
+      "family": "math",
+      "form": 0,
+      "ok": true,
+      "ms": 1878,
+      "output": "$x^2$"
+    },
+    {
+      "family": "math",
+      "form": 1,
+      "ok": true,
+      "ms": 1843,
+      "output": "$$\nx^2\n$$"
+    },
+    {
+      "family": "mermaid",
+      "form": 0,
+      "ok": true,
+      "ms": 2718,
+      "output": "```mermaid\nflowchart LR\n  A --> B\n```"
+    },
+    {
+      "family": "option-groups",
+      "form": 0,
+      "ok": true,
+      "ms": 1973,
+      "output": "::: tabs\n\n@tab 选项一\n\n选项一的正文内容。\n\n@tab 选项二\n\n选项二的正文内容。\n\n:::"
+    },
+    {
+      "family": "spoiler",
+      "form": 0,
+      "ok": true,
+      "ms": 2215,
+      "output": ":spoiler[结局]"
+    },
+    {
+      "family": "steps",
+      "form": 0,
+      "ok": true,
+      "ms": 2113,
+      "output": ":::steps{title=\"流程\" start=1}\n1. **第一步**\n\n   说明第一步的内容。\n2. **第二步**\n\n   说明第二步的内容。\n:::"
+    },
+    {
+      "family": "steps",
+      "form": 1,
+      "ok": true,
+      "ms": 1836,
+      "output": ":::steps[流程]\n1. 第一步\n2. 第二步\n:::"
+    },
+    {
+      "family": "youtube",
+      "form": 0,
+      "ok": true,
+      "ms": 1572,
+      "output": "::youtube{id=\"dQw4w9WgXcQ\" title=\"示例\"}"
+    }
+  ]
+}
