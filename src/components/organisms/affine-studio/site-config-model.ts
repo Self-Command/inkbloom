@@ -150,6 +150,16 @@ export const siteConfigDomainDefinitions = [
 		},
 	},
 	{
+		id: "anime",
+		file: "anime.yaml",
+		path: "config/anime.yaml",
+		label: { zh_CN: "番剧页面", en: "Anime page" },
+		description: {
+			zh_CN: "番剧页启用状态、标题与说明。",
+			en: "Anime page visibility, title and description.",
+		},
+	},
+	{
 		id: "albums",
 		file: "albums.yaml",
 		path: "config/albums.yaml",
@@ -385,8 +395,8 @@ export function permalinkSample(format: string): string {
 		minute: "08",
 		second: "30",
 		post_id: "42",
-		postname: "shirone-guide",
-		raw_postname: "Shirone-Guide",
+		postname: "space-do",
+		raw_postname: "SpaceDo-Blog",
 		category: "notes",
 	};
 	const rendered = format

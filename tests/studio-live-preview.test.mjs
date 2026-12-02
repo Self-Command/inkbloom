@@ -89,6 +89,32 @@ test("image widths, spoilers, audio readers and math stay inline previews", () =
 	assert.match(blocks[2].source, /^\*\[SSR\]:/);
 });
 
+test("standalone, inline and caption-only images are owned by ShiRone preview", () => {
+	const source = [
+		"![Plain image](/images/albums/AcgExample/07.webp)",
+		"",
+		'Before ![Inline image](/images/albums/AcgExample/08.webp "Caption") after.',
+		"",
+		"![Caption-only reference][photo]",
+		"",
+		"[photo]: /images/albums/AcgExample/09.webp",
+	].join("\n");
+	const blocks = scanAdvancedBlocks(source);
+	assert.deepEqual(
+		blocks.map((block) => block.kind),
+		["inline", "inline", "container", "definition"],
+	);
+});
+
+test("tables with images remain owned by the Atomic table widget", () => {
+	const source = [
+		"| Image | Note |",
+		"| --- | --- |",
+		"| ![Cell](/images/albums/AcgExample/01.webp) | inline |",
+	].join("\n");
+	assert.deepEqual(scanAdvancedBlocks(source), []);
+});
+
 test("GFM tables, task lists and common Markdown remain in Atomic inline preview", () => {
 	const source = [
 		"| Name | Value |",
@@ -193,7 +219,6 @@ test("every advanced catalog example is detected or intentionally handled by Ato
 	);
 	const atomicOrSourceOnly = new Set([
 		"manifest:marker:0",
-		"variant:image-presentation:caption-only",
 		"html:comment",
 	]);
 	const undetected = index.entries

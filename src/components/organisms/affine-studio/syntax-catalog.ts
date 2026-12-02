@@ -987,7 +987,7 @@ const mdx: SyntaxCatalogEntry[] = [
 	[
 		"image-import",
 		"Imported local asset",
-		'import avatar from "@assets/images/demo-avatar.webp";\n\n<img src={avatar.src} alt="A local avatar" width={avatar.width} height={avatar.height} />',
+		'import avatar from "@assets/images/avatar.webp";\n\n<img src={avatar.src} alt="A local avatar" width={avatar.width} height={avatar.height} />',
 	],
 	[
 		"astro-component",
@@ -1013,7 +1013,7 @@ const mdx: SyntaxCatalogEntry[] = [
 			"src/config/integrationsConfig.ts",
 			"src/integration/index.ts",
 			"src/integration/studio-mdx.ts",
-			"src/content/posts/mdx-showcase.mdx",
+			"src/content/posts/**/*.mdx",
 		],
 	});
 });

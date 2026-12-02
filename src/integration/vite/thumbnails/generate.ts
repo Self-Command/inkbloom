@@ -114,13 +114,21 @@ export interface MomentThumbnailResult {
  */
 export async function generateMomentThumbnails({
 	projectRoot,
-	sourceDir = "public/images/moments",
-	outputDir = "public/assets/moments/thumbnails",
+	sourceDir,
+	outputDir,
 	prune = true,
 	cachePath: cachePathOption,
 }: MomentThumbnailOptions): Promise<MomentThumbnailResult> {
-	const sourceRoot = path.resolve(projectRoot, sourceDir);
-	const outputRoot = path.resolve(projectRoot, outputDir);
+	const publicRoot =
+		process.env.SHIRONE_PUBLIC_ROOT?.trim() || path.join(projectRoot, "public");
+	const sourceRoot = path.resolve(
+		projectRoot,
+		sourceDir ?? path.join(publicRoot, "images", "moments"),
+	);
+	const outputRoot = path.resolve(
+		projectRoot,
+		outputDir ?? path.join(publicRoot, "assets", "moments", "thumbnails"),
+	);
 	// Never inside `outputRoot`: that directory is published verbatim, so a
 	// cache file there would be served at a guessable URL and would disclose
 	// the content directory's shape along with each image's digest.

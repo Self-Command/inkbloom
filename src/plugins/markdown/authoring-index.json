@@ -1,7 +1,7 @@
 {
 	"schema": 1,
 	"manifestSchema": 1,
-	"digest": "a0e5e33771343025",
+	"digest": "35e3135eb1c36ac4",
 	"counts": {
 		"entries": 183,
 		"families": 23,
@@ -1993,7 +1993,7 @@
 			"name": "Imported local asset",
 			"description": "Compiled by the site's native Astro MDX integration, with real imports and expressions.",
 			"section": "mdx",
-			"source": "import avatar from \"@assets/images/demo-avatar.webp\";\n\n<img src={avatar.src} alt=\"A local avatar\" width={avatar.width} height={avatar.height} />",
+			"source": "import avatar from \"@assets/images/avatar.webp\";\n\n<img src={avatar.src} alt=\"A local avatar\" width={avatar.width} height={avatar.height} />",
 			"format": "mdx",
 			"manifestId": null,
 			"manifestFormIndex": null,

@@ -1,0 +1,13 @@
+enable: true
+generateFull: true
+siteSummary: "Hua Luo Shen 的个人博客，记录写作、笔记与持续构建的过程。"
+corePages:
+  - title: 首页
+    url: /
+    description: 最新文章与站点入口。
+  - title: 归档
+    url: /archive/
+    description: 按时间浏览全部文章。
+  - title: 关于
+    url: /about/
+    description: 关于作者与本站。

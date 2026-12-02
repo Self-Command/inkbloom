@@ -2728,6 +2728,7 @@ export type PageModuleDomain =
 	| "about"
 	| "friends"
 	| "moments"
+	| "anime"
 	| "albums"
 	| "compass"
 	| "series"
@@ -2763,6 +2764,7 @@ const pageModuleLabels: Record<PageModuleDomain, SiteSettingsKey> = {
 	about: "pageAbout",
 	friends: "pageFriends",
 	moments: "pageMoments",
+	anime: "pageAnime",
 	albums: "pageAlbums",
 	compass: "pageCompass",
 	series: "pageSeries",

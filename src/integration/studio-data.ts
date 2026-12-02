@@ -321,10 +321,10 @@ function validateItems(
 	definition: StudioDataModuleDefinition,
 	items: unknown[],
 ): void {
-	if (!Array.isArray(items) || items.length === 0 || items.length > MAX_ITEMS)
+	if (!Array.isArray(items) || items.length > MAX_ITEMS)
 		throw new StudioDataError(
 			"invalid-data",
-			`items must contain between 1 and ${MAX_ITEMS} entries`,
+			`items must contain between 0 and ${MAX_ITEMS} entries`,
 			422,
 		);
 	const fields = fieldDefinitionsFor(definition);

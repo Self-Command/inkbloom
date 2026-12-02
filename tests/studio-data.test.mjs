@@ -82,6 +82,66 @@ test("AST write changes only the data initializer and preserves imports, types a
 	assert.notEqual(result.hash, projects.hash);
 });
 
+test("an entire dataset can be cleared and saved as an empty array", async () => {
+	const root = await fixture();
+	const service = createStudioData(root);
+	const friends = (await service.load()).find(
+		(module) => module.id === "friends",
+	);
+	assert.ok(friends);
+	const result = await service.write({
+		id: "friends",
+		items: [],
+		expectedHash: friends.hash,
+	});
+	assert.deepEqual(result.items, []);
+	const after = await readFile(
+		join(root, "src", "data", "friends.ts"),
+		"utf8",
+	);
+	assert.match(after, /export const friendsData: FriendItem\[\] = \[\]/);
+	const reloaded = (await service.load()).find(
+		(module) => module.id === "friends",
+	);
+	assert.ok(reloaded);
+	assert.deepEqual(reloaded.items, []);
+	assert.equal(reloaded.hash, result.hash);
+});
+
+test("anime and music local datasets are editable through the same AST contract", async () => {
+	const root = await fixture();
+	const service = createStudioData(root);
+	const loaded = await service.load();
+	const anime = loaded.find((module) => module.id === "anime");
+	const music = loaded.find((module) => module.id === "music");
+	assert.ok(anime);
+	assert.ok(music);
+	const nextAnime = structuredClone(anime.items);
+	nextAnime[0].title = "Anime Edited";
+	const animeResult = await service.write({
+		id: "anime",
+		items: nextAnime,
+		expectedHash: anime.hash,
+	});
+	assert.equal(animeResult.items[0].title, "Anime Edited");
+	assert.match(
+		await readFile(join(root, "src", "data", "anime.ts"), "utf8"),
+		/"title": "Anime Edited"/,
+	);
+	const nextMusic = structuredClone(music.items);
+	nextMusic[0].title = "Track Edited";
+	const musicResult = await service.write({
+		id: "music",
+		items: nextMusic,
+		expectedHash: music.hash,
+	});
+	assert.equal(musicResult.items[0].title, "Track Edited");
+	assert.match(
+		await readFile(join(root, "src", "data", "music.ts"), "utf8"),
+		/"title": "Track Edited"/,
+	);
+});
+
 test("schema validation rejects invalid or duplicate entries without changing the file", async () => {
 	const root = await fixture();
 	const service = createStudioData(root);

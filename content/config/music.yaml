@@ -1,0 +1,11 @@
+enable: true
+provider: custom
+tracks:
+  - id: cl
+    title: "春雷の頃"
+    artist: "22/7"
+    cover: "/logo/icon.webp"
+    source: "/assets/music/url/cl.mp3"
+    duration: 242
+defaultVolume: 0.7
+defaultMode: sequence

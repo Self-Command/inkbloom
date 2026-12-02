@@ -7,7 +7,10 @@ import type {
 	AlbumPhoto,
 } from "@/types/album";
 
-const ALBUM_ROOT = path.resolve(process.cwd(), "public/images/albums");
+const PUBLIC_ROOT =
+	process.env.SHIRONE_PUBLIC_ROOT?.trim() ||
+	path.resolve(process.cwd(), "public");
+const ALBUM_ROOT = path.join(PUBLIC_ROOT, "images", "albums");
 const IMAGE_EXTENSIONS = new Set([
 	".jpg",
 	".jpeg",

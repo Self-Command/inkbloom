@@ -1,5 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Button from "@components/atoms/action/Button.svelte";
+import Card from "@components/atoms/display/Card.svelte";
+import Icon from "@iconify/svelte";
 import { getPostUrl } from "@utils/url-utils";
 import { POST_CARD_MIN_WIDTH, postListConfig } from "@/config/postListConfig";
 import PostCard from "./PostCard.astro";
@@ -12,9 +15,24 @@ const interval = 50;
 const { mode, cover, cardWidth } = postListConfig.layout;
 ---
 
-<!-- 卡片间留白分隔（gap = --m3e-space-4，无容器底色 / 无虚线）。
-     容器承载布局模式：m3e-post-list--list / --grid（PostCard 原子经
-     :global 祖先钩子联动形态），--cover-left 仅 list 模式生效。 -->
+{page.data.length === 0 ? (
+    <Card variant="outlined" class="home-empty">
+        <div class="home-empty__content">
+            <span class="home-empty__icon" aria-hidden="true">
+                <Icon icon="material-symbols:article-outline-rounded" />
+            </span>
+            <h2>还没有文章</h2>
+            <p>从写作台开始，写下第一篇属于你的内容。</p>
+            {import.meta.env.DEV && (
+                <Button
+                    href="/studio/write/"
+                    label="打开写作台"
+                    icon="material-symbols:edit-square-outline-rounded"
+                />
+            )}
+        </div>
+    </Card>
+) : (
 <div class:list={["m3e-post-list-shell", `m3e-post-list-shell--${cardWidth}`]}>
     <div
         id="post-list"
@@ -45,9 +63,44 @@ const { mode, cover, cardWidth } = postListConfig.layout;
         ))}
     </div>
 </div>
+)}
 
 <style lang="stylus">
 @import "../../styles/breakpoints.styl"
+.home-empty
+	display: block
+
+	&__content
+		display: flex
+		flex-direction: column
+		align-items: center
+		justify-content: center
+		gap: var(--m3e-space-3)
+		min-height: 18rem
+		padding: var(--m3e-space-8) var(--m3e-space-6)
+		text-align: center
+
+	&__icon
+		display: inline-flex
+		align-items: center
+		justify-content: center
+		width: 3.5rem
+		height: 3.5rem
+		border-radius: var(--shape-corner-full)
+		background: var(--secondary-container)
+		color: var(--on-secondary-container)
+		font-size: 1.75rem
+
+	h2
+		margin: 0
+		font: var(--m3e-type-title-large)
+		color: var(--on-surface)
+
+	p
+		margin: 0 0 var(--m3e-space-2)
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-large)
+
 .m3e-post-list-shell
 	container: post-list-layout / inline-size
 

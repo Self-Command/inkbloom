@@ -287,7 +287,9 @@ export function createStudioMediaAssetService(
 	overrides: Partial<StudioMediaAssetLimits> = {},
 ): StudioMediaAssetService {
 	const projectRoot = resolve(root);
-	const uploadRoot = join(projectRoot, "public", "assets", "uploads");
+	const publicRoot =
+		process.env.SHIRONE_PUBLIC_ROOT?.trim() || join(projectRoot, "public");
+	const uploadRoot = join(publicRoot, "assets", "uploads");
 	const limits: StudioMediaAssetLimits = { ...defaultLimits, ...overrides };
 
 	async function list(kind?: StudioMediaKind): Promise<StudioInsertAsset[]> {

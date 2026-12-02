@@ -1242,7 +1242,7 @@ function disabledList(value: unknown, path: string): void {
 
 function validatePageDomain(
 	value: Record<string, unknown>,
-	domain: "about" | "friends" | "moments" | "albums" | "compass",
+	domain: "about" | "friends" | "moments" | "anime" | "albums" | "compass",
 ): void {
 	optionalPageMeta(value, domain, domain === "friends" ? ["pageSize"] : []);
 	if (domain === "friends" && "pageSize" in value)
@@ -1701,6 +1701,7 @@ const validators: Record<
 	about: (value) => validatePageDomain(value, "about"),
 	friends: (value) => validatePageDomain(value, "friends"),
 	moments: (value) => validatePageDomain(value, "moments"),
+	anime: (value) => validatePageDomain(value, "anime"),
 	albums: (value) => validatePageDomain(value, "albums"),
 	compass: (value) => validatePageDomain(value, "compass"),
 	series: validateSeries,

@@ -1,5 +1,4 @@
 import {
-	imageBlocks,
 	inlinePreview,
 	readOnlyExtension,
 	tables,
@@ -24,7 +23,6 @@ function liveExtensions(context: LivePreviewContext): Extension[] {
 				window.open(href, "_blank", "noopener,noreferrer");
 			},
 		}),
-		imageBlocks(),
 		tables({
 			onLinkClick: (href) => {
 				window.open(href, "_blank", "noopener,noreferrer");

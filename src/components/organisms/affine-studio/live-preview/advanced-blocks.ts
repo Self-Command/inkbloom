@@ -44,7 +44,7 @@ const blockLevelTriggers: readonly RegExp[] = [
 const inlineTriggers: readonly RegExp[] = [
 	/<[A-Z][\w.]*(?:\s|\/?>)/u,
 	/<(?:kbd|sub|sup|mark|span|abbr|br|img|a)\b/iu,
-	/!\[[^\]]*w-\d+%?\]\(/iu,
+	/!\[[^\]]*\](?:\([^)\n]*\)|\[[^\]\n]*\])/u,
 	/:spoiler\[|:audio-reader\[/iu,
 	/\[\+[^\]]+\]/u,
 	/\[\^[^\]]+\]/u,
@@ -107,6 +107,8 @@ function blockHasAdvancedSyntax(source: string): {
 	advanced: boolean;
 	inlineOnly: boolean;
 } {
+	const isTable = source.split("\n").some((line) => /^\s*\|/.test(line));
+	if (isTable) return { advanced: false, inlineOnly: false };
 	const blockLevel = blockLevelTriggers.some((pattern) => pattern.test(source));
 	const inline = inlineTriggers.some((pattern) => pattern.test(source));
 	const contextual = hasContextualSyntax(source);
@@ -294,9 +296,10 @@ export function scanAdvancedBlocks(source: string): AdvancedBlock[] {
 			.map((line) => line.text)
 			.join("\n");
 		const classification = blockHasAdvancedSyntax(blockSource);
+		const tableBlock = /^\s*\|/m.test(blockSource);
 		if (
-			classification.advanced ||
-			referencesDefinition(blockSource)
+			!tableBlock &&
+			(classification.advanced || referencesDefinition(blockSource))
 		) {
 			const first = lines[index];
 			const last = lines[end];

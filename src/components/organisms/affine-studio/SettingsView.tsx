@@ -27,6 +27,7 @@ import {
 import {
 	aboutConfig,
 	albumsConfig,
+	animeConfig,
 	compassConfig,
 	contextMenuConfig,
 	devicesConfig,
@@ -179,6 +180,7 @@ const pageConfigDomains = [
 	"about",
 	"friends",
 	"moments",
+	"anime",
 	"albums",
 	"compass",
 	"series",
@@ -193,6 +195,7 @@ const pageDomainLabelKeys = {
 	about: "pageAbout",
 	friends: "pageFriends",
 	moments: "pageMoments",
+	anime: "pageAnime",
 	albums: "pageAlbums",
 	compass: "pageCompass",
 	series: "pageSeries",
@@ -235,6 +238,7 @@ interface ConfigBundle {
 	about: typeof aboutConfig;
 	friends: typeof friendsConfig;
 	moments: typeof momentsConfig;
+	anime: typeof animeConfig;
 	albums: typeof albumsConfig;
 	compass: typeof compassConfig;
 	series: typeof seriesConfig;
@@ -319,6 +323,7 @@ const configKeyByDomain: Record<SiteConfigDomainId, ConfigDomainKey> = {
 	about: "about",
 	friends: "friends",
 	moments: "moments",
+	anime: "anime",
 	albums: "albums",
 	compass: "compass",
 	series: "series",
@@ -391,6 +396,7 @@ function createConfigBundle(): ConfigBundle {
 		about: cloneConfigValue(aboutConfig),
 		friends: cloneConfigValue(friendsConfig),
 		moments: cloneConfigValue(momentsConfig),
+		anime: cloneConfigValue(animeConfig),
 		albums: cloneConfigValue(albumsConfig),
 		compass: cloneConfigValue(compassConfig),
 		series: cloneConfigValue(seriesConfig),

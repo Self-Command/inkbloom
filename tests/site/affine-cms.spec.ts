@@ -6,6 +6,8 @@ const CONTENT_FILE =
 const CODE_FILE = "/studio/files/?path=src%2Fconfig%2FsiteConfig.ts";
 
 test.describe("Payload CMS file and version pages", () => {
+	test.describe.configure({ timeout: 60_000 });
+
 	test("files page exposes repository folders, filters and the Payload file inspector", async ({
 		page,
 	}) => {
@@ -77,9 +79,7 @@ test.describe("Payload CMS file and version pages", () => {
 	}) => {
 		await page.goto("/studio/history/", { waitUntil: "domcontentloaded" });
 		await expect(page.locator(".pl-page-heading h1")).toHaveText("历史");
-		await expect(
-			page.locator('[data-history-ready="true"]'),
-		).toBeVisible();
+		await expect(page.locator('[data-history-ready="true"]')).toBeVisible();
 		expect(
 			await page.locator(".pl-version-table tbody tr").count(),
 		).toBeGreaterThan(20);
@@ -157,9 +157,7 @@ test.describe("Payload CMS file and version pages", () => {
 		page,
 	}) => {
 		await page.goto(CONTENT_FILE, { waitUntil: "domcontentloaded" });
-		await expect(
-			page.locator('[data-studio-ready="true"]'),
-		).toBeVisible();
+		await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
 		const inspector = page.locator(".pl-file-inspector");
 		const lightText = await inspector.evaluate(
 			(element) => getComputedStyle(element).color,

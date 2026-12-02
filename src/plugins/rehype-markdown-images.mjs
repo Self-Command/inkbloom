@@ -151,7 +151,10 @@ async function readImageDimensions(src, filePath) {
 	if (!src || /^(?:https?:|data:|\/\/)/i.test(src)) return undefined;
 	const candidates = [];
 	if (src.startsWith("/")) {
-		candidates.push(path.join(process.cwd(), "public", src.slice(1)));
+		const publicRoot =
+			process.env.SHIRONE_PUBLIC_ROOT?.trim() ||
+			path.join(process.cwd(), "public");
+		candidates.push(path.join(publicRoot, src.slice(1)));
 	} else if (filePath) {
 		candidates.push(path.resolve(path.dirname(filePath), src));
 	}

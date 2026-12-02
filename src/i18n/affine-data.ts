@@ -2,7 +2,7 @@
 const english = {
 	asDataTitle: "Data",
 	asDataSubtitle:
-		"Edit the structured sources behind Friends, Projects, Skills, Devices, Games, Timeline and Compass.",
+		"Edit the structured sources behind Friends, Projects, Skills, Devices, Games, Timeline, Compass, Anime and Music.",
 	asDataModules: "Data modules",
 	asDataModuleHelp: "Each module writes to its own TypeScript source.",
 	asDataItemsCount: "{count} entries",
@@ -81,6 +81,9 @@ const english = {
 	asDFieldSiteurl: "Site URL",
 	asDFieldDesc: "Short description",
 	asDFieldDeveloper: "Developer",
+	asDFieldArtist: "Artist",
+	asDFieldGenres: "Genres",
+	asDFieldStudio: "Studio",
 	asDFieldPlatform: "Platform",
 	asDFieldRating: "Rating",
 	asDFieldHours: "Hours played",
@@ -97,7 +100,7 @@ const english = {
 const zhCN = {
 	asDataTitle: "结构化数据",
 	asDataSubtitle:
-		"直接维护友链、项目、技能、设备、游戏、时间线和罗盘背后的真实数据源。",
+		"直接维护友链、项目、技能、设备、游戏、时间线、罗盘、番剧和音乐背后的真实数据源。",
 	asDataModules: "数据模块",
 	asDataModuleHelp: "每个模块只会写回自己对应的 TypeScript 数据文件。",
 	asDataItemsCount: "{count} 条记录",
@@ -174,6 +177,9 @@ const zhCN = {
 	asDFieldSiteurl: "站点地址",
 	asDFieldDesc: "简短描述",
 	asDFieldDeveloper: "开发商",
+	asDFieldArtist: "艺术家",
+	asDFieldGenres: "题材",
+	asDFieldStudio: "制作公司",
 	asDFieldPlatform: "平台",
 	asDFieldRating: "评分",
 	asDFieldHours: "游玩时长",
@@ -191,7 +197,7 @@ const zhTW = {
 	...zhCN,
 	asDataTitle: "結構化資料",
 	asDataSubtitle:
-		"直接維護友鏈、專案、技能、設備、遊戲、時間線和羅盤背後的實際資料來源。",
+		"直接維護友鏈、專案、技能、設備、遊戲、時間線、羅盤、番劇和音樂背後的實際資料來源。",
 	asDataModules: "資料模組",
 	asDataModuleHelp: "每個模組只會寫回自己對應的 TypeScript 資料檔案。",
 	asDataItemsCount: "{count} 筆記錄",

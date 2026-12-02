@@ -48,6 +48,10 @@ const MAX_UPLOAD_BYTES = 16 * 1024 * 1024;
 const MAX_UPLOAD_BODY = 24 * 1024 * 1024;
 const MAX_PIXELS = 50_000_000;
 
+function publicRoot(root: string): string {
+	return process.env.SHIRONE_PUBLIC_ROOT?.trim() || join(root, "public");
+}
+
 type RawAlbum = Record<string, unknown>;
 
 export interface StudioMediaAsset {
@@ -339,7 +343,7 @@ async function localAlbum(
 export async function loadStudioMediaAlbums(
 	root: string,
 ): Promise<StudioMediaAlbum[]> {
-	const albumRoot = join(root, "public", "images", "albums");
+	const albumRoot = join(publicRoot(root), "images", "albums");
 	let entries: Dirent[] = [];
 	try {
 		entries = await readdir(albumRoot, { withFileTypes: true });
@@ -370,7 +374,7 @@ export async function loadStudioMediaAlbums(
 async function loadStudioMediaTargets(
 	root: string,
 ): Promise<StudioMediaTarget[]> {
-	const albumRoot = join(root, "public", "images", "albums");
+	const albumRoot = join(publicRoot(root), "images", "albums");
 	let entries: Dirent[] = [];
 	try {
 		entries = await readdir(albumRoot, { withFileTypes: true });
@@ -405,7 +409,7 @@ async function loadStudioMediaTargets(
 }
 
 async function loadManagedAlbums(root: string): Promise<StudioManagedAlbum[]> {
-	const albumRoot = join(root, "public", "images", "albums");
+	const albumRoot = join(publicRoot(root), "images", "albums");
 	let entries: Dirent[] = [];
 	try {
 		entries = await readdir(albumRoot, { withFileTypes: true });
@@ -651,7 +655,7 @@ async function existingMediaSnapshot(
 
 export function createStudioMediaService(root: string): StudioMediaService {
 	const projectRoot = resolve(root);
-	const albumRoot = join(projectRoot, "public", "images", "albums");
+	const albumRoot = join(publicRoot(projectRoot), "images", "albums");
 	const trashRoot = join(projectRoot, ".studio-trash", "media");
 	const albumTrashRoot = join(projectRoot, ".studio-trash", "media-albums");
 

@@ -1,0 +1,24 @@
+links:
+  - preset: Home
+  - preset: Archive
+  - preset: Friends
+  - preset: Moments
+  - preset: Anime
+  - preset: Compass
+    name: 罗盘
+  - preset: Albums
+  - name: $t:more
+    icon: material-symbols:apps-rounded
+    children:
+      - preset: Timeline
+      - preset: Projects
+      - preset: Devices
+        name: 设备
+      - preset: Games
+      - preset: Skills
+      - preset: Categories
+      - preset: Tags
+      - preset: Series
+      - preset: About
+      - preset: GitHub
+        url: https://github.com/Self-Command/Shirone

@@ -93,7 +93,7 @@ export async function loadStudioGitRepository(
 	}
 	const visiblePaths = [
 		...new Set(`${tracked}\0${untracked}`.split("\0").filter(Boolean)),
-	];
+	].filter((path) => !path.startsWith("tests/fixtures/"));
 	const files = await Promise.all(
 		visiblePaths.map(async (path): Promise<StudioFile | null> => {
 			try {

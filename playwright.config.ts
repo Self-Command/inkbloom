@@ -7,6 +7,7 @@ import { defineConfig } from "@playwright/test";
  */
 export default defineConfig({
 	testDir: "./tests",
+	globalTeardown: "./tests/global-teardown.mjs",
 	timeout: 30_000,
 	expect: { timeout: 5_000 },
 	// 截图命名去掉平台/项目后缀（-win32），且随 spec 文件旁存放
@@ -26,11 +27,15 @@ export default defineConfig({
 		{
 			command:
 				process.platform === "win32"
-					? "pnpm.cmd astro dev --port 4321 --host"
-					: "pnpm astro dev --port 4321 --host",
+					? "node scripts/tests/site-server.mjs"
+					: "node scripts/tests/site-server.mjs",
 			url: "http://127.0.0.1:4321",
-			reuseExistingServer: true,
+			reuseExistingServer: false,
 			timeout: 120_000,
+			gracefulShutdown: {
+				signal: "SIGTERM",
+				timeout: 10_000,
+			},
 			env: {
 				ASTRO_DEV_BACKGROUND: "false",
 			},

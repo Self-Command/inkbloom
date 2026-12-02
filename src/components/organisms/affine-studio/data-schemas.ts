@@ -13,9 +13,14 @@ export const studioDataModuleIds = [
 	"games",
 	"timeline",
 	"compass",
+	"anime",
+	"music",
 ] as const;
 
 export type StudioDataModuleId = (typeof studioDataModuleIds)[number];
+export type StudioDataExportName =
+	| `${Exclude<StudioDataModuleId, "music">}Data`
+	| "musicTracks";
 
 export type StudioDataFieldType =
 	| "text"
@@ -44,7 +49,7 @@ export interface StudioDataFieldDefinition {
 export interface StudioDataModuleDefinition {
 	id: StudioDataModuleId;
 	sourcePath: `src/data/${StudioDataModuleId}.ts`;
-	exportName: `${StudioDataModuleId}Data`;
+	exportName: StudioDataExportName;
 	titleField: string;
 	fields: readonly StudioDataFieldDefinition[];
 }
@@ -248,6 +253,42 @@ export const studioDataModules: readonly StudioDataModuleDefinition[] = [
 					{ key: "image", type: "media", mediaKind: "image" },
 				],
 			},
+		],
+	},
+	{
+		id: "anime",
+		sourcePath: "src/data/anime.ts",
+		exportName: "animeData",
+		titleField: "title",
+		fields: [
+			{ key: "title", type: "text", required: true },
+			{ key: "cover", type: "media", mediaKind: "image" },
+			{ key: "link", type: "url" },
+			{ key: "status", type: "text", required: true },
+			{ key: "rating", type: "number", min: 0, max: 10 },
+			{ key: "description", type: "textarea" },
+			{ key: "year", type: "text", required: true },
+			{ key: "studio", type: "text" },
+			{ key: "genres", type: "string-array", required: true },
+		],
+	},
+	{
+		id: "music",
+		sourcePath: "src/data/music.ts",
+		exportName: "musicTracks",
+		titleField: "title",
+		fields: [
+			{ key: "id", type: "text", required: true },
+			{ key: "title", type: "text", required: true },
+			{ key: "artist", type: "text" },
+			{
+				key: "source",
+				type: "media",
+				mediaKind: "audio",
+				required: true,
+			},
+			{ key: "cover", type: "media", mediaKind: "image" },
+			{ key: "duration", type: "number", min: 0 },
 		],
 	},
 ];

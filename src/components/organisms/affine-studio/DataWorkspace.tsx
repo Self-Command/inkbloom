@@ -82,6 +82,16 @@ const moduleMeta: Record<
 		description: Key.compassBanner,
 		icon: "filter",
 	},
+	anime: {
+		label: Key.anime,
+		description: Key.animeBanner,
+		icon: "play",
+	},
+	music: {
+		label: Key.musicPlayerTitle,
+		description: Key.musicPlayerTitle,
+		icon: "music",
+	},
 };
 
 const fieldLabels: Record<string, Key> = {
@@ -123,6 +133,7 @@ const fieldLabels: Record<string, Key> = {
 	siteurl: Key.asDFieldSiteurl,
 	desc: Key.asDFieldDesc,
 	developer: Key.asDFieldDeveloper,
+	artist: Key.asDFieldArtist,
 	platform: Key.asDFieldPlatform,
 	rating: Key.asDFieldRating,
 	hours: Key.asDFieldHours,
@@ -132,6 +143,8 @@ const fieldLabels: Record<string, Key> = {
 	value: Key.asDFieldValue,
 	url: Key.asDFieldUrl,
 	note: Key.asDFieldNote,
+	genres: Key.asDFieldGenres,
+	studio: Key.asDFieldStudio,
 };
 
 const fieldLabel = (field: StudioDataFieldDefinition | string): string => {
@@ -245,7 +258,7 @@ function draftIsValid(
 	module: DataModulePayload,
 	items: Record<string, unknown>[],
 ): boolean {
-	if (!items.length) return false;
+	if (!items.length) return true;
 	const titleField = studioDataModuleDefinition(module.id).titleField;
 	return items.every((item) => {
 		if (!String(item[titleField] ?? "").trim()) return false;

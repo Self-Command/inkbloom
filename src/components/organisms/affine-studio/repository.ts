@@ -210,12 +210,6 @@ export function loadStudioRepository(): {
 			kind: "config",
 			size: new TextEncoder().encode(content).length,
 		});
-	documents.sort((a, b) =>
-		a.slug === "guide"
-			? -1
-			: b.slug === "guide"
-				? 1
-				: a.title.localeCompare(b.title),
-	);
+	documents.sort((a, b) => a.title.localeCompare(b.title));
 	return { documents, files };
 }

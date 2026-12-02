@@ -175,6 +175,31 @@ test("creates an absent domain file atomically from a validated patch", async ()
 	assert.equal(syncCount(), 1);
 });
 
+test("writes anime page metadata as a first-class page domain", async () => {
+	const { service, contentRoot, syncCount } = await fixture();
+	const anime = (await service.load()).domains.find(
+		(domain) => domain.id === "anime",
+	);
+	assert.ok(anime);
+	const result = await service.write({
+		domain: "anime",
+		patch: {
+			enable: true,
+			title: "追番记录",
+			description: "正在看与看过的番剧。",
+		},
+		expectedHash: anime.hash,
+	});
+	assert.equal(result.present, true);
+	const source = await readFile(
+		join(contentRoot, "config", "anime.yaml"),
+		"utf8",
+	);
+	assert.match(source, /enable: true/);
+	assert.match(source, /追番记录/);
+	assert.equal(syncCount(), 1);
+});
+
 test("writes article, list, license, permalink and footer domains", async () => {
 	const { service, contentRoot, syncCount } = await fixture();
 	const initial = await service.load();

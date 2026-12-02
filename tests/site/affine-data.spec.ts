@@ -10,7 +10,7 @@ test.describe("Structured data workspace", () => {
 		await expect(
 			workspace.getByRole("heading", { name: "结构化数据" }),
 		).toBeVisible();
-		await expect(page.locator("[data-module-id]")).toHaveCount(7);
+		await expect(page.locator("[data-module-id]")).toHaveCount(9);
 		await expect(page.locator('[data-module-id="friends"]')).toHaveAttribute(
 			"data-active",
 			"true",
@@ -61,12 +61,37 @@ test.describe("Structured data workspace", () => {
 			"games",
 			"timeline",
 			"compass",
+			"anime",
+			"music",
 		]);
 		for (const module of body.modules) {
 			expect(module.sourcePath).toBe(`src/data/${module.id}.ts`);
 			expect(module.hash).toMatch(/^[a-f0-9]{64}$/);
 			expect(module.items.length).toBeGreaterThan(0);
 		}
+	});
+
+	test("exposes anime and music local datasets alongside the original modules", async ({
+		page,
+	}) => {
+		await page.goto("/studio/data/", { waitUntil: "domcontentloaded" });
+		await expect(page.getByTestId("studio-data")).toBeVisible();
+		await page.locator('[data-module-id="anime"]').click();
+		await expect(page.locator('[data-module-id="anime"]')).toHaveAttribute(
+			"data-active",
+			"true",
+		);
+		await expect(page.locator(".as-data-row")).toHaveCount(5);
+		await expect(page.locator(".as-data-row").first()).toContainText(
+			"Lycoris Recoil",
+		);
+		await page.locator('[data-module-id="music"]').click();
+		await expect(page.locator('[data-module-id="music"]')).toHaveAttribute(
+			"data-active",
+			"true",
+		);
+		await expect(page.locator(".as-data-row")).toHaveCount(4);
+		await expect(page.locator('[data-field="source"]')).toBeVisible();
 	});
 
 	test("fits the mobile viewport and follows the ShiRone dark theme", async ({

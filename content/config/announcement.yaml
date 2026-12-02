@@ -1,0 +1,8 @@
+title: "欢迎"
+content: "欢迎来到 SpaceDo's Blog。这里会持续记录写作、笔记与构建过程。"
+closable: true
+link:
+  enable: false
+  text: ""
+  url: ""
+  external: false

@@ -158,7 +158,7 @@ test.describe("Site configuration settings", () => {
 		).toBeVisible();
 		await format.fill("%year%/%monthnum%/%day%/%postname%");
 		await expect(page.locator(".ahs-permalink-preview code")).toHaveText(
-			"/2026/11/30/shirone-guide/",
+			"/2026/11/30/space-do/",
 		);
 
 		await page.locator('[data-settings-section="footer"]').click();
@@ -201,7 +201,7 @@ test.describe("Site configuration settings", () => {
 		await openSettings(page);
 
 		await page.locator('[data-settings-section="pages"]').click();
-		await expect(page.locator("[data-page-config]")).toHaveCount(11);
+		await expect(page.locator("[data-page-config]")).toHaveCount(12);
 		await page.locator('[data-page-config="projects"]').click();
 		await expect(page.getByRole("button", { name: "新增分类" })).toBeVisible();
 		await expect(page.getByLabel("页面标题", { exact: true })).toBeVisible();

@@ -64,7 +64,7 @@ export async function renderStudioMarkdown(
 	// Only a source found in the repository manifest can select a filesystem
 	// context. Arbitrary paths supplied by an editing client are never opened.
 	const fileURL = new URL(
-		matching ?? "../content/posts/guide/index.md",
+		matching ?? "../content/posts/.studio-preview.md",
 		import.meta.url,
 	);
 	const result = await (await renderer).render(markdown, { fileURL });
