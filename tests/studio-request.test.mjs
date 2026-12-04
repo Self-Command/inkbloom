@@ -41,3 +41,36 @@ test("authoring endpoints accept only loopback hosts and matching loopback origi
 		true,
 	);
 });
+
+test("authoring endpoints accept an explicitly configured remote studio origin", () => {
+	const previous = process.env.INKBLOOM_STUDIO_TRUSTED_ORIGIN;
+	process.env.INKBLOOM_STUDIO_TRUSTED_ORIGIN = "https://blog.spacedo.org";
+	try {
+		assert.equal(
+			isLoopbackStudioRequest(request("blog.spacedo.org")),
+			true,
+		);
+		assert.equal(
+			isLoopbackStudioRequest(request("attacker.example")),
+			false,
+		);
+		assert.equal(
+			isSameLoopbackOrigin(
+				request("blog.spacedo.org", "https://blog.spacedo.org"),
+				"https://blog.spacedo.org",
+			),
+			true,
+		);
+		assert.equal(
+			isSameLoopbackOrigin(
+				request("blog.spacedo.org", "https://attacker.example"),
+				"https://attacker.example",
+			),
+			false,
+		);
+	} finally {
+		if (previous === undefined)
+			delete process.env.INKBLOOM_STUDIO_TRUSTED_ORIGIN;
+		else process.env.INKBLOOM_STUDIO_TRUSTED_ORIGIN = previous;
+	}
+});

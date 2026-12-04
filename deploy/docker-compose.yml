@@ -23,3 +23,61 @@ services:
         max-file: "3"
     security_opt:
       - no-new-privileges:true
+
+  studio:
+    image: ghcr.io/self-command/inkbloom:studio
+    container_name: inkbloom-studio
+    pull_policy: always
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      INKBLOOM_STUDIO_WORKSPACE: /workspace
+      CONTENT_DIR: /workspace/content
+      ASTRO_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:18089:4321"
+    volumes:
+      - /opt/inkbloom/workspace:/workspace
+      - /opt/inkbloom/git/id_ed25519:/run/inkbloom-git/id_ed25519:ro
+      - /opt/inkbloom/git/known_hosts:/run/inkbloom-git/known_hosts:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4321/studio/write/"]
+      interval: 30s
+      timeout: 8s
+      start_period: 45s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+
+  studio-auth:
+    image: ghcr.io/self-command/inkbloom:studio
+    container_name: inkbloom-studio-auth
+    pull_policy: always
+    restart: unless-stopped
+    command: ["node", "/app/scripts/studio/auth-server.mjs"]
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:18090:18090"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18090/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true

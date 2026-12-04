@@ -36,7 +36,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate image metadata
+      - name: Generate static image metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
@@ -45,13 +45,35 @@ jobs:
             type=raw,value=latest
             type=sha,prefix=sha-
 
-      - name: Build and push
+      - name: Generate Studio image metadata
+        id: studio-meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/self-command/inkbloom
+          tags: |
+            type=raw,value=studio
+            type=sha,prefix=studio-sha-
+
+      - name: Build and push static image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfile
+          target: runtime
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=static
+          cache-to: type=gha,mode=max,scope=static
+
+      - name: Build and push Studio image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: studio
+          push: true
+          tags: ${{ steps.studio-meta.outputs.tags }}
+          labels: ${{ steps.studio-meta.outputs.labels }}
+          cache-from: type=gha,scope=studio
+          cache-to: type=gha,mode=max,scope=studio
