@@ -32,6 +32,10 @@ docker compose pull
 docker compose up -d
 ```
 
+The compose services use `pull_policy: missing` so a restart does not
+unexpectedly download a multi-gigabyte Studio image. Run `docker compose pull`
+explicitly during a planned update and keep at least 8 GB free first.
+
 ## Health
 
 ```bash

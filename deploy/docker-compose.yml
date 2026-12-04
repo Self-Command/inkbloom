@@ -4,7 +4,7 @@ services:
   web:
     image: ghcr.io/self-command/inkbloom:${INKBLOOM_IMAGE_TAG:-latest}
     container_name: inkbloom
-    pull_policy: always
+    pull_policy: missing
     restart: unless-stopped
     ports:
       - "127.0.0.1:18088:80"
@@ -27,7 +27,7 @@ services:
   studio:
     image: ghcr.io/self-command/inkbloom:studio
     container_name: inkbloom-studio
-    pull_policy: always
+    pull_policy: missing
     restart: unless-stopped
     env_file:
       - .env
@@ -58,7 +58,7 @@ services:
   studio-auth:
     image: ghcr.io/self-command/inkbloom:studio
     container_name: inkbloom-studio-auth
-    pull_policy: always
+    pull_policy: missing
     restart: unless-stopped
     command: ["node", "/app/scripts/studio/auth-server.mjs"]
     env_file:
