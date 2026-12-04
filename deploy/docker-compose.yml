@@ -65,6 +65,8 @@ services:
       - .env
     ports:
       - "127.0.0.1:18090:18090"
+    volumes:
+      - /opt/inkbloom/workspace/scripts/studio/auth-server.mjs:/app/scripts/studio/auth-server.mjs:ro
     read_only: true
     tmpfs:
       - /tmp:size=16m,noexec,nosuid,nodev

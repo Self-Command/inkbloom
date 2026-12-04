@@ -12,7 +12,9 @@ const password = process.env.INKBLOOM_STUDIO_PASSWORD ?? "";
 const sessionSecret = process.env.INKBLOOM_STUDIO_SESSION_SECRET ?? "";
 const publicOrigin = (
 	process.env.INKBLOOM_STUDIO_PUBLIC_ORIGIN ?? "https://blog.spacedo.org"
-).replace(/\/+$/, "");
+)
+	.trim()
+	.replace(/\/+$/, "");
 const sessionCookie = "inkbloom_studio_session";
 const csrfCookie = "inkbloom_studio_csrf";
 const sessionMaxAge = 7 * 24 * 60 * 60;
@@ -218,7 +220,7 @@ function setSecurityHeaders(res, contentType = "text/html; charset=utf-8") {
 	res.setHeader("Cache-Control", "no-store, max-age=0");
 	res.setHeader("Pragma", "no-cache");
 	res.setHeader("X-Content-Type-Options", "nosniff");
-	res.setHeader("Referrer-Policy", "no-referrer");
+	res.setHeader("Referrer-Policy", "same-origin");
 	res.setHeader("X-Frame-Options", "DENY");
 	res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 	res.setHeader(
@@ -324,12 +326,27 @@ const server = createServer(async (req, res) => {
 
 	if (url.pathname === "/login" && req.method === "POST") {
 		setSecurityHeaders(res);
-		const origin = req.headers.origin;
+		const originHeader = req.headers.origin;
 		const referer = req.headers.referer;
-		if (
-			(origin && origin !== publicOrigin) ||
-			(!origin && referer && !referer.startsWith(`${publicOrigin}/`))
-		) {
+		let requestOrigin = null;
+		let requestReferer = null;
+		try {
+			if (originHeader) requestOrigin = new URL(originHeader.trim());
+		} catch {}
+		try {
+			if (referer) requestReferer = new URL(referer.trim());
+		} catch {}
+		const originAllowed = originHeader
+			? requestOrigin !== null &&
+				requestOrigin.host.toLowerCase() === publicUrl.host.toLowerCase()
+			: referer
+				? requestReferer !== null &&
+					requestReferer.host.toLowerCase() === publicUrl.host.toLowerCase()
+				: true;
+		if (!originAllowed) {
+			console.warn(
+				`[studio-auth] origin rejected host=${req.headers.host ?? ""} origin=${originHeader ?? ""} referer=${referer ?? ""}`,
+			);
 			res.statusCode = 403;
 			res.end("Request origin rejected");
 			return;
