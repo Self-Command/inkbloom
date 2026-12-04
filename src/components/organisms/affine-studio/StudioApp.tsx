@@ -31,6 +31,7 @@ import {
 } from "./studio-views";
 import type { StudioPageProps, StudioView } from "./types";
 import "./studio.css";
+import "./studio-signout.css";
 export default function StudioApp({
 	view,
 	...data
@@ -228,6 +229,9 @@ export default function StudioApp({
 							icon={<Icon name="info" size={18} />}
 							onClick={() => setHelp((v) => !v)}
 						/>
+						<a className="as-signout" href={url("/studio/logout")}>
+							退出
+						</a>
 					</div>
 				</div>
 			</aside>

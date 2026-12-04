@@ -6,7 +6,7 @@
 
 **写作、整理，以及让想法慢慢长成自己的样子。**
 
-Hua Luo Shen 的个人博客与本地写作台。
+Hua Luo Shen 的个人博客与写作台。
 
 [线上站点](https://blog.spacedo.org/) · [写作台文档](./docs/affine-studio.md) · [报告问题](https://github.com/Self-Command/inkbloom/issues)
 
@@ -20,7 +20,7 @@ Hua Luo Shen 的个人博客与本地写作台。
 ## 项目简介
 
 Inkbloom 不是一套对外分发的博客主题，而是这个个人网站本身。公开站点使用 Astro
-构建为静态页面；写作、内容管理、实时预览、AI 协作和 Git 发布都在本地写作台中完成。
+构建为静态页面；写作、内容管理、实时预览和 Git 发布由独立认证的 Studio 容器提供。
 
 整个工作流围绕一个原则：**写作台看到的 Markdown，就是站点最终发布的 Markdown**。
 实时预览、阅读模式和正式页面共用同一套 Markdown 渲染管线，不维护第二套语法实现。
@@ -69,8 +69,9 @@ pnpm dev
 - 写作台：`http://127.0.0.1:4321/studio/write/`
 - AI 工作区：`http://127.0.0.1:4321/studio/ai/`
 
-写作台和 AI 工作区只面向本机开发环境，通过同一个 `4321` 入口访问。AI 的内部服务
-不暴露为第二个用户端口，也不需要单独登录。
+本机开发时写作台和 AI 工作区通过同一个 `4321` 入口访问。公网写作台位于
+`https://blog.spacedo.org/studio/write/`，必须先登录；内部 Studio、认证服务与 API
+端口都只绑定服务器回环地址。
 
 ## 写作工作流
 
@@ -119,8 +120,10 @@ pnpm content:sync
 - `deploy/docker-compose.yml`：服务器宿主机 Nginx 反向代理的持久化容器
 - `dist/`：生产构建输出，不提交到仓库
 
-写作台依赖本地文件系统和 Git，只存在于开发环境。线上静态站点不会暴露写作台后端、
-AI 网关或本机凭据。
+生产环境的静态站点、Studio、认证服务和 Nginx 使用同一台宿主机部署。Studio 运行在
+独立容器中，只允许经过签名的 HttpOnly 会话访问；工作区是服务器上的持久化 Git
+checkout，发布使用专用 Deploy Key。AI 服务需要另行配置 LibreChat 运行环境，不属于
+基础静态镜像。
 
 ## 文档
 
